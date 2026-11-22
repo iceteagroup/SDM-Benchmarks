@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The System.Drawing suites of the desktop runner (../../SystemDrawing/*.cs, linked, unchanged) compiled against the
+    prebuilt new SDM (../../lib/sdm/System.Drawing.Managed.dll, net8.0 AnyCPU, managed only), as the sdmdll flavour does.
+    A plain library: the Android app references it, and its benchmark classes share their names with Cases.Skia.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BenchCases.Sdm</AssemblyName>
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM;BENCH_ENCODER_PARAMETERS;BENCH_SDM_SVG;BENCH_ANDROID</DefineConstants>
+    <SdmDll Condition="'$(SdmDll)' == ''">$(BenchSource)lib/sdm/System.Drawing.Managed.dll</SdmDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet.Annotations" Version="0.15.8" />
+    <!-- As in the sdmdll flavour: SDM references System.Drawing.Common at run time only. -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
+    <!-- Referenced through a copy without its satellite folders (de/, fr/, ...: localised messages only), which the
+         Android packaging otherwise expects next to every build of this library. -->
+    <Reference Include="System.Drawing.Managed">
+      <HintPath>$(MSBuildThisFileDirectory)obj/sdm/System.Drawing.Managed.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Compile Include="$(BenchSource)SystemDrawing/Common.cs;$(BenchSource)SystemDrawing/DrawingBenchmarks.cs;$(BenchSource)SystemDrawing/ImagingBenchmarks.cs;$(BenchSource)SystemDrawing/Throughput.cs;$(BenchSource)SystemDrawing/UiFrame.cs" LinkBase="SystemDrawing" />
+    <Compile Include="$(BenchSource)Infrastructure/Inputs.cs;$(BenchSource)Infrastructure/Scenes.cs;$(BenchSource)Infrastructure/WorkerPool.cs;$(BenchSource)Infrastructure/UiScene.cs" LinkBase="Infrastructure" />
+    <Compile Include="../Shared/Shim.cs;HostInit.cs" />
+  </ItemGroup>
+  <Target Name="CopySdmDll" BeforeTargets="ResolveAssemblyReferences">
+    <Copy SourceFiles="$(SdmDll)" DestinationFolder="$(MSBuildThisFileDirectory)obj/sdm/" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

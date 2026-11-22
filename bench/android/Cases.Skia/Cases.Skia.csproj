@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The comparator suites of the desktop runner (../../Comparators/*.cs, linked) for SkiaSharp on Android. The sources
+    also hold the Magick.NET, NetVips and MagicScaler variants: their managed packages are referenced so
+    that the files compile unchanged, but only the SkiaSharp methods are run (Magick.NET, NetVips and MagicScaler have
+    no Android native libraries; BENCH_ANDROID skips their native set-up in GlobalSetup).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BenchCases.Skia</AssemblyName>
+    <DefineConstants>$(DefineConstants);BENCH_COMPARATORS;BENCH_ANDROID</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet.Annotations" Version="0.15.8" />
+    <PackageReference Include="SkiaSharp" Version="4.154.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.0.0" ExcludeAssets="native;build;buildTransitive" />
+    <PackageReference Include="NetVips" Version="3.2.0" />
+    <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+    <PackageReference Include="PhotoSauce.NativeCodecs.Libjpeg" Version="3.2.0-preview1" ExcludeAssets="native;build;buildTransitive" />
+    <Compile Include="$(BenchSource)Comparators/Common.cs;$(BenchSource)Comparators/DrawingBenchmarks.cs;$(BenchSource)Comparators/ImagingBenchmarks.cs;$(BenchSource)Comparators/Throughput.cs;$(BenchSource)Comparators/UiFrame.cs" LinkBase="Comparators" />
+    <Compile Include="$(BenchSource)Infrastructure/Inputs.cs;$(BenchSource)Infrastructure/Scenes.cs;$(BenchSource)Infrastructure/WorkerPool.cs;$(BenchSource)Infrastructure/UiScene.cs" LinkBase="Infrastructure" />
+    <Compile Include="../Shared/Shim.cs;HostInit.cs" />
+  </ItemGroup>
+</Project>

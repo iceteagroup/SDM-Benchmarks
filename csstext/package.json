@@ -1,0 +1,6 @@
+{
+  "name": "csstext",
+  "private": true,
+  "description": "Browser text layout measurements for the CSS text layout of System.Drawing.Managed",
+  "dependencies": { "playwright": "1.63.0" }
+}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Desktop host of the Android harness's runner (Shared/CaseRunner.cs), to try the case libraries and the timer on a
+    workstation: build, then run BenchLocalHost.dll sdm|skia (inputs dir) (font file) [suites]
+    Not used by the workflow.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>BenchLocalHost</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;../Shared/CaseRunner.cs" />
+    <ProjectReference Include="../Cases.Sdm/Cases.Sdm.csproj" />
+    <ProjectReference Include="../Cases.Skia/Cases.Skia.csproj" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.154.0" />
+  </ItemGroup>
+</Project>

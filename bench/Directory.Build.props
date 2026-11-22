@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Per-target bin/obj folders (see System.Drawing.Benchmarks.csproj), so that the sdm, gdiplus and comparators builds
+    do not share restore state. A run against another SDM checkout (-p:SdmRoot=...) also gets its own folders.
+  -->
+  <PropertyGroup>
+    <BenchTarget Condition="'$(BenchTarget)' == ''">sdm</BenchTarget>
+    <BenchFlavour Condition="'$(BenchFlavour)' == ''">$(BenchTarget)</BenchFlavour>
+    <BaseIntermediateOutputPath>obj/$(BenchFlavour)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin/$(BenchFlavour)/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

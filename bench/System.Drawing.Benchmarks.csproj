@@ -1,0 +1,148 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    System.Drawing benchmark suite (README.md). One set of sources, three runner flavours selected with
+    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf>, because System.Drawing.Managed and System.Drawing.Common define the same
+    type names and cannot live in one assembly:
+
+      sdm          SystemDrawing/*.cs against System.Drawing.Managed, built from $(SdmRoot) (default: this worktree).
+                   run.sh builds it twice: the new SDM (this worktree) and SDM 4.2 (a read-only export of the 4.2 branch),
+                   each with its own -p:BenchFlavour so that the outputs do not collide.
+      gdiplus      the same SystemDrawing/*.cs against System.Drawing.Common (real GDI+). Windows only at run time.
+      comparators  Comparators/*.cs: SkiaSharp, Magick.NET, NetVips, MagicScaler as black-box packages.
+      direct2d     Direct2D/*.cs: Direct2D (on a D3D11 device, hardware or WARP), DirectWrite and WIC through the Vortice
+                   bindings. net8.0-windows (Windows only at run time; EnableWindowsTargeting lets it compile elsewhere).
+      wpf          Wpf/*.cs: WPF (DrawingVisual into a RenderTargetBitmap, software; and the on-screen wpf-window command,
+                   Direct3D 9 or software, with SDM presented through a WriteableBitmap). net8.0-windows, UseWPF.
+
+    Infrastructure/*.cs (inputs, job, result export, report) is shared by all flavours and uses only the BCL.
+    This project is a test tool and is never packed or shipped.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <Optimize>true</Optimize>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <RootNamespace>DrawingBenchmarks</RootNamespace>
+    <AssemblyName>DrawingBenchmarks</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <!-- CS0436: SDM and System.Drawing.Common both define System.Drawing types. CA1416: Windows-only API (gdiplus). -->
+    <NoWarn>$(NoWarn);CS0436;CA1416;CS1591;NU1608</NoWarn>
+    <SdmRoot Condition="'$(SdmRoot)' == ''">$(MSBuildThisFileDirectory)../../</SdmRoot>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <Compile Include="Program.cs;Infrastructure/**/*.cs" />
+  </ItemGroup>
+
+  <!-- System.Drawing API benchmarks: SDM (new or 4.2) or System.Drawing.Common. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'sdm'">
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM</DefineConstants>
+    <!-- SDM 4.2 has no EncoderParameters (Image.Save(stream, ImageFormat) only); the new SDM and GDI+ have them. -->
+    <DefineConstants Condition="Exists('$(SdmRoot)Shared/System/Drawing/Imaging/EncoderParameters.cs')">$(DefineConstants);BENCH_ENCODER_PARAMETERS</DefineConstants>
+    <!-- The SVG renderer exists only in the new SDM. -->
+    <DefineConstants Condition="Exists('$(SdmRoot)Shared/System/Drawing/Svg/SvgDocument.cs')">$(DefineConstants);BENCH_SDM_SVG</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'sdm'">
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
+    <ProjectReference Include="$(SdmRoot)System.Drawing.Managed.csproj" />
+    <Compile Include="SystemDrawing/**/*.cs" />
+    <None Include="$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- sdmdll: the same System.Drawing benchmarks against a prebuilt System.Drawing.Managed.dll (lib/sdm/), for the
+       Windows job, where no SDM source checkout is available. The DLL is the new SDM (clean-room engine), built from
+       the System.Drawing.Managed branch named in lib/sdm/BUILD.txt. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'sdmdll'">
+    <SdmDll Condition="'$(SdmDll)' == ''">$(MSBuildThisFileDirectory)lib/sdm/System.Drawing.Managed.dll</SdmDll>
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM;BENCH_ENCODER_PARAMETERS;BENCH_SDM_SVG</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'sdmdll'">
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
+    <Reference Include="System.Drawing.Managed">
+      <HintPath>$(SdmDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="$(MSBuildThisFileDirectory)lib/sdm/**/*.resources.dll" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="SystemDrawing/**/*.cs" />
+    <None Include="$(MSBuildThisFileDirectory)lib/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(BenchTarget)' == 'gdiplus'">
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_GDIPLUS;BENCH_ENCODER_PARAMETERS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'gdiplus'">
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <Compile Include="SystemDrawing/**/*.cs" />
+  </ItemGroup>
+
+  <!-- Comparators: black-box NuGet packages, public API only. Licences are listed in README.md. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'comparators'">
+    <DefineConstants>$(DefineConstants);BENCH_COMPARATORS</DefineConstants>
+    <!-- CS0618: SkiaSharp 4 marks the mutable SKPath API obsolete; it is still the common API across Skia versions. -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'comparators'">
+    <PackageReference Include="SkiaSharp" Version="4.154.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.154.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.0.0" />
+    <PackageReference Include="NetVips" Version="3.2.0" />
+    <PackageReference Include="NetVips.Native.linux-x64" Version="8.18.7" />
+    <PackageReference Include="NetVips.Native.win-x64" Version="8.18.7" />
+    <PackageReference Include="NetVips.Native.osx-arm64" Version="8.18.7" />
+    <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+    <PackageReference Include="PhotoSauce.NativeCodecs.Libjpeg" Version="3.2.0-preview1" />
+    <Compile Include="Comparators/**/*.cs" />
+    <!-- The SVG scene of the memory suite's SvgRender (Magick.NET, NetVips): from the repository, or lib/ in an export. -->
+    <None Include="$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg')" />
+    <None Include="$(MSBuildThisFileDirectory)lib/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg') And Exists('$(MSBuildThisFileDirectory)lib/4-stress.svg')" />
+  </ItemGroup>
+
+  <!-- direct2d: Direct2D 1.1 on a D3D11 device (BENCH_D2D_DEVICE=hardware|warp|auto), DirectWrite and WIC, through the
+       Vortice bindings (Vortice.Direct2D1 carries the Vortice.DirectWrite and Vortice.WIC namespaces). A separate
+       flavour so that the cross-platform comparators build is not touched. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'direct2d'">
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DefineConstants>$(DefineConstants);BENCH_DIRECT2D</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'direct2d'">
+    <PackageReference Include="Vortice.Direct2D1" Version="3.8.3" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+    <PackageReference Include="Vortice.DXGI" Version="3.8.3" />
+    <Compile Include="Direct2D/**/*.cs" />
+  </ItemGroup>
+
+  <!-- wpf: WPF (PresentationCore: DrawingVisual, RenderTargetBitmap; milcore renders on Direct3D 9 on screen, or its
+       software rasterizer in RenderTargetBitmap). net8.0-windows with UseWPF (Windows only at run time;
+       EnableWindowsTargeting lets it compile elsewhere). It also carries the SDM DLL and the System.Drawing UI painter
+       (SystemDrawing/UiFrame.cs and Common.cs, their benchmark classes excluded with BENCH_WPF) for the on-screen
+       comparison of the wpf-window command: SDM draws into a Bitmap that is blitted into a WPF window. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'wpf'">
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <SdmDll Condition="'$(SdmDll)' == ''">$(MSBuildThisFileDirectory)lib/sdm/System.Drawing.Managed.dll</SdmDll>
+    <DefineConstants>$(DefineConstants);BENCH_WPF;BENCH_WPF_SDM</DefineConstants>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'wpf'">
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
+    <Reference Include="System.Drawing.Managed">
+      <HintPath>$(SdmDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="$(MSBuildThisFileDirectory)lib/sdm/**/*.resources.dll" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="Wpf/**/*.cs" />
+    <Compile Include="SystemDrawing/UiFrame.cs;SystemDrawing/Common.cs" />
+  </ItemGroup>
+</Project>

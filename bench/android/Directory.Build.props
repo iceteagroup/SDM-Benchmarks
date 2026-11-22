@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    The Android harness (README in ../README.md, "Android"). This file stops MSBuild from importing ../Directory.Build.props
+    (the per-flavour bin/obj folders of the desktop runners).
+  -->
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>DrawingBenchmarks</RootNamespace>
+    <!-- CS0436: SDM and System.Drawing.Primitives define the same types. CS0618: SkiaSharp 4 obsolete SKPath API (as the desktop suite).
+         CA1416: platform analyser. -->
+    <NoWarn>$(NoWarn);CS0436;CS0618;CS1591;CA1416;NU1608</NoWarn>
+    <BenchSource>$(MSBuildThisFileDirectory)../</BenchSource>
+  </PropertyGroup>
+</Project>

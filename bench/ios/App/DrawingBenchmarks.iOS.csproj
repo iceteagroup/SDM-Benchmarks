@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    iOS harness of the benchmark suite (../../README.md, "iOS"): the Android harness's case libraries
+    (../../android/Cases.Sdm: the System.Drawing suites against the prebuilt new SDM; ../../android/Cases.Skia: the
+    SkiaSharp suites) and timer (../../android/Shared/CaseRunner.cs) in a small UIKit app. At launch it runs one library
+    and suite (launch arguments, see AppDelegate.cs) on a background thread, writes one result row per case to
+    Documents/<run>.log (ROW lines: the results-*.json shape the desktop runner's `report` command reads) and exits.
+
+    Build (simulator): dotnet build App -c Release [-p:BenchConfig=aot]
+    Build (iPhone):    dotnet build App -c Release -p:RuntimeIdentifier=ios-arm64 -p:CodesignKey="Apple Development: ..."
+                       -p:CodesignProvision="..." (see ../../README.md, "iOS", "On an iPhone")
+      BenchConfig=default      the SDK's Release defaults (Mono; AOT on a device and on the arm64 simulator, JIT on the x64 one)
+      BenchConfig=jit          _RunAotCompiler=false: Mono JIT only (the simulator default on x64, not on arm64)
+      BenchConfig=interpreter  UseInterpreter=true: the Mono interpreter for every assembly
+      BenchConfig=aot          Mono AOT without LLVM, as device builds (_RunAotCompiler=true forces it on the simulator)
+      BenchConfig=llvm         aot through LLVM (MtouchUseLlvm=true)
+      BenchConfig=nativeaot    PublishAot=true: NativeAOT (build with -p:_IsPublishing=true, or publish)
+    The inputs are bundled from ../../inputs (prepare.py's output, plus fonts/DejaVuSans.ttf) and ../../lib/4-stress.svg.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">iossimulator-arm64</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>DrawingBenchmarks.iOS</AssemblyName>
+    <ApplicationId>com.sdmbench.ios</ApplicationId>
+    <ApplicationTitle>SDM bench</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <BenchConfig Condition="'$(BenchConfig)' == ''">default</BenchConfig>
+    <BenchInputs Condition="'$(BenchInputs)' == ''">$(BenchSource)inputs/</BenchInputs>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(BenchConfig)' == 'jit'">
+    <_RunAotCompiler>false</_RunAotCompiler>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchConfig)' == 'interpreter'">
+    <UseInterpreter>true</UseInterpreter>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchConfig)' == 'aot'">
+    <_RunAotCompiler>true</_RunAotCompiler>
+    <MtouchUseLlvm>false</MtouchUseLlvm>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchConfig)' == 'llvm'">
+    <_RunAotCompiler>true</_RunAotCompiler>
+    <MtouchUseLlvm>true</MtouchUseLlvm>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchConfig)' == 'nativeaot'">
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs;../../android/Shared/CaseRunner.cs" />
+    <ProjectReference Include="../../android/Cases.Sdm/Cases.Sdm.csproj" />
+    <ProjectReference Include="../../android/Cases.Skia/Cases.Skia.csproj" />
+    <!-- The net10.0-ios asset group of SkiaSharp brings SkiaSharp.NativeAssets.iOS (libSkiaSharp.framework). -->
+    <PackageReference Include="SkiaSharp" Version="4.154.0" />
+    <!-- The cases are found by reflection: keep them (and the libraries they call) whole. -->
+    <TrimmerRootAssembly Include="BenchCases.Sdm" RootMode="All" />
+    <TrimmerRootAssembly Include="BenchCases.Skia" RootMode="All" />
+    <TrimmerRootAssembly Include="System.Drawing.Managed" RootMode="All" />
+  </ItemGroup>
+
+  <!-- The inputs, read in place from the app bundle (inputs/...), and 4-stress.svg next to the app (ComplexVector). -->
+  <ItemGroup>
+    <BundleResource Include="$(BenchInputs)lrs/**" LogicalName="inputs/lrs/%(RecursiveDir)%(Filename)%(Extension)" />
+    <BundleResource Include="$(BenchInputs)jpeg/**" LogicalName="inputs/jpeg/%(RecursiveDir)%(Filename)%(Extension)" />
+    <BundleResource Include="$(BenchInputs)geo/**" LogicalName="inputs/geo/%(RecursiveDir)%(Filename)%(Extension)" />
+    <BundleResource Include="$(BenchInputs)fonts/DejaVuSans.ttf" LogicalName="inputs/fonts/DejaVuSans.ttf" />
+    <BundleResource Include="$(BenchInputs)manifest.json" LogicalName="inputs/manifest.json" />
+    <BundleResource Include="$(BenchSource)lib/4-stress.svg" LogicalName="4-stress.svg" />
+  </ItemGroup>
+
+  <!-- The build settings that decide the code generation, reported by the app (META build) and in meta.txt. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>BenchConfig</_Parameter1><_Parameter2>$(BenchConfig)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>Configuration</_Parameter1><_Parameter2>$(Configuration)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>TargetFramework</_Parameter1><_Parameter2>$(TargetFramework)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>RuntimeIdentifier</_Parameter1><_Parameter2>$(RuntimeIdentifier)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>UseMonoRuntime</_Parameter1><_Parameter2>$(UseMonoRuntime)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>UseInterpreter</_Parameter1><_Parameter2>$(UseInterpreter)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchInterpreter</_Parameter1><_Parameter2>$(MtouchInterpreter)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>_RunAotCompiler</_Parameter1><_Parameter2>$(_RunAotCompiler)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchUseLlvm</_Parameter1><_Parameter2>$(MtouchUseLlvm)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishAot</_Parameter1><_Parameter2>$(PublishAot)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>_IsPublishing</_Parameter1><_Parameter2>$(_IsPublishing)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchLink</_Parameter1><_Parameter2>$(MtouchLink)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishTrimmed</_Parameter1><_Parameter2>$(PublishTrimmed)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>TrimMode</_Parameter1><_Parameter2>$(TrimMode)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchDebug</_Parameter1><_Parameter2>$(MtouchDebug)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>Optimize</_Parameter1><_Parameter2>$(Optimize)</_Parameter2></AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- Prints the same settings at the end of the build (the workflow copies them into meta.txt). -->
+  <Target Name="BenchPrintSettings" AfterTargets="Build">
+    <Message Importance="high" Text="BENCHSETTINGS BenchConfig=$(BenchConfig) Configuration=$(Configuration) TargetFramework=$(TargetFramework) RuntimeIdentifier=$(RuntimeIdentifier) UseMonoRuntime=$(UseMonoRuntime) UseInterpreter=$(UseInterpreter) MtouchInterpreter=$(MtouchInterpreter) _RunAotCompiler=$(_RunAotCompiler) MtouchUseLlvm=$(MtouchUseLlvm) PublishAot=$(PublishAot) _IsPublishing=$(_IsPublishing) MtouchLink=$(MtouchLink) PublishTrimmed=$(PublishTrimmed) TrimMode=$(TrimMode) MtouchDebug=$(MtouchDebug) Optimize=$(Optimize) _SdkIsSimulator=$(_SdkIsSimulator)" />
+  </Target>
+</Project>

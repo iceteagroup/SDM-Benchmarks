@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    The scenarios in the browser with System.Drawing.Managed (lib/sdm/). dotnet publish: the interpreter;
+    dotnet publish -p:RunAOTCompilation=true: compiled ahead of time to WebAssembly (needs the wasm-tools workload of
+    .NET 8: wasm-tools on the .NET 8 SDK, wasm-tools-net8 on later SDKs).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <WasmEnableSIMD>true</WasmEnableSIMD>
+    <!-- CS0436: SDM defines System.Drawing types that the shared framework also has (Color, Rectangle, ...). -->
+    <NoWarn>$(NoWarn);CS0436;NU1608</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The dependency of the prebuilt DLL, as the SDM package would bring it. -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
+    <Reference Include="System.Drawing.Managed" HintPath="../lib/sdm/System.Drawing.Managed.dll" />
+    <Compile Include="../shared/Scenarios.cs" />
+    <EmbeddedResource Include="../svg/2-mandala.svg;../svg/3-dashboard.svg;../svg/4-stress.svg" LogicalName="%(Filename)%(Extension)" />
+    <!-- One thread, like the browser, so that native and WebAssembly are compared on equal terms. -->
+    <RuntimeHostConfigurationOption Include="System.Drawing.Managed.DisableParallelRendering" Value="true" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+System.Drawing.Managed (new SDM, clean-room engine)
+branch: 42/wasm
+commit: c876342
+build: dotnet build System.Drawing.Managed.csproj -c Release -f net8.0
+sha256: 94f31868eff05338190e6738174cd92c3ba80a7057009633dfbf7316a5937719

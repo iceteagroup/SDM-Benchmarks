@@ -1,0 +1,13 @@
+Draw scene 800x600	5.36	188.36	e261da4ec7351e0e
+Draw text (60 lines)	8.04	15.98	cf1d8fd5949c8db6
+Fill 1000 rectangles	6.46	13.84	b7d87a5957ee38a5
+Encode PNG 2000x1500	54.24	81.85	-
+Decode PNG 2000x1500	40.82	106.13	75746a5f6fc21828
+Encode JPEG 2000x1500	8.03	8.54	-
+Decode JPEG 2000x1500	35.08	34.87	b2d25e85321d4b96
+Resize 2000x1500 to 400x300 bicubic	36.15	40.19	6a2a171ccf4af85b
+Rotate 2000x1500 by 30 degrees	148.47	149.83	e1c46933b312bd25
+SVG 2-mandala at 800x600	n/a		-
+SVG 3-dashboard at 800x600	n/a		-
+SVG 4-stress at 800x600	n/a		-
+Metafile record and play	2.56	55.08	b4c7300b84e94a63
