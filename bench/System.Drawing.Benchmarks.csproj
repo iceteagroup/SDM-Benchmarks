@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     System.Drawing benchmark suite (README.md). One set of sources, three runner flavours selected with
-    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf>, because System.Drawing.Managed and System.Drawing.Common define the same
+    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf|impeller>, because System.Drawing.Managed and System.Drawing.Common define the same
     type names and cannot live in one assembly:
 
       sdm          SystemDrawing/*.cs against System.Drawing.Managed, built from $(SdmRoot) (default: this worktree).
@@ -13,6 +13,9 @@
                    bindings. net8.0-windows (Windows only at run time; EnableWindowsTargeting lets it compile elsewhere).
       wpf          Wpf/*.cs: WPF (DrawingVisual into a RenderTargetBitmap, software; and the on-screen wpf-window command,
                    Direct3D 9 or software, with SDM presented through a WriteableBitmap). net8.0-windows, UseWPF.
+      impeller     Impeller/*.cs: Impeller, Flutter's renderer, through its standalone SDK's C API (libimpeller from
+                   Flutter's prebuilt impeller_sdk.zip, tools/get-impeller.sh), on an offscreen OpenGL ES framebuffer
+                   (EGL; a GPU, or Mesa's llvmpipe in software). Linux only at run time.
 
     Infrastructure/*.cs (inputs, job, result export, report) is shared by all flavours and uses only the BCL.
     This project is a test tool and is never packed or shipped.
@@ -105,6 +108,16 @@
     <!-- The SVG scene of the memory suite's SvgRender (Magick.NET, NetVips): from the repository, or lib/ in an export. -->
     <None Include="$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg')" />
     <None Include="$(MSBuildThisFileDirectory)lib/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('$(MSBuildThisFileDirectory)../../samples/svg/4-stress.svg') And Exists('$(MSBuildThisFileDirectory)lib/4-stress.svg')" />
+  </ItemGroup>
+
+  <!-- impeller: Impeller (Flutter's 2D renderer) through the standalone SDK's C API (impeller.h), P/Invoke only, no
+       NuGet package. libimpeller.so comes from Flutter's prebuilt impeller_sdk.zip (tools/get-impeller.sh puts it in
+       lib/impeller/<rid>/; IMPELLER_SDK overrides) and renders on OpenGL ES through EGL. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'impeller'">
+    <DefineConstants>$(DefineConstants);BENCH_IMPELLER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'impeller'">
+    <Compile Include="Impeller/**/*.cs" />
   </ItemGroup>
 
   <!-- direct2d: Direct2D 1.1 on a D3D11 device (BENCH_D2D_DEVICE=hardware|warp|auto), DirectWrite and WIC, through the

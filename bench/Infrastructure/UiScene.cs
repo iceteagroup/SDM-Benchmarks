@@ -840,6 +840,8 @@ public static class FrameStats
 				? "different implementations: Direct2D built-in Shadow and GaussianBlur effects"
 				: r.Impl.StartsWith("WPF", StringComparison.Ordinal)
 				? "different implementations: WPF DropShadowEffect and BlurEffect (pixel shaders, run by the software renderer in a RenderTargetBitmap), the backdrop redrawn through VisualBrushes under the blur"
+				: r.Impl.StartsWith("Impeller", StringComparison.Ordinal)
+				? "different implementations: Impeller blur mask filter on the offset shape (drop shadow) and SaveLayer backdrop blur filter"
 				: r.Impl.StartsWith("SkiaSharp", StringComparison.Ordinal)
 					? "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop)"
 					: "different implementations: System.Drawing has no blur, so a managed 3-pass box blur on LockBits pixels";

@@ -21,6 +21,7 @@ namespace DrawingBenchmarks;
 /// DrawingBenchmarks memory --out dir [--label L] [--libraries a,b] [--workloads a,b] [--workers 1,4,16] [--iterations n]
 ///                          [--idle 15,60] [--overlap n] [--server-gc true] [--meta file]   process memory suite (one child per case)
 /// DrawingBenchmarks memory-report --out dir [--meta file] memory-*.json ...   merge memory results into memory-report.md/json
+/// DrawingBenchmarks impeller-info                                             (impeller flavour) print the Impeller SDK and its GL device
 /// DrawingBenchmarks d2d-info                                                  (direct2d flavour) print the Direct2D device
 /// DrawingBenchmarks wpf-info                                                  (wpf flavour) print the WPF runtime and rendering tier
 /// DrawingBenchmarks wpf-window --out dir [--cases a,b] [--modes hardware,software,sdm] [--frames 300] [--warmup 60] [--capture dir]
@@ -39,6 +40,8 @@ public static class Program
 		"direct2d";
 #elif BENCH_WPF
 		"wpf";
+#elif BENCH_IMPELLER
+		"impeller";
 #else
 		"comparators";
 #endif
@@ -70,6 +73,12 @@ public static class Program
 					bc.Parameters.Items.ToDictionary(p => p.Name, p => (object?)p.Value));
 				Console.WriteLine("Direct2D device: " + D2D.Describe());
 #endif
+#if BENCH_IMPELLER
+				BenchConfig.JobId = "Bench-Impeller-" + ImpellerInfo.Kind;
+				BenchConfig.CaseFilter = bc => ImpellerCases.Applies(
+					bc.Descriptor.Type.Name,
+					bc.Parameters.Items.ToDictionary(p => p.Name, p => (object?)p.Value));
+#endif
 				var config = BenchConfig.Create(Path.Combine(outDir, "artifacts-" + Slug(label)));
 				var summaries = BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(bdnArgs.ToArray(), config).ToList();
 				var rows = Results.FromSummaries(summaries, label);
@@ -79,6 +88,9 @@ public static class Program
 #endif
 #if BENCH_WPF
 				WpfCases.Finish(rows);
+#endif
+#if BENCH_IMPELLER
+				ImpellerCases.Finish(rows, label);
 #endif
 #if BENCH_SYSTEM_DRAWING && !BENCH_ENCODER_PARAMETERS
 				foreach (var r in rows.Where(r => r.Suite is "JpegEncode" or "LoadResizeSave"))
@@ -141,6 +153,13 @@ public static class Program
 				return 0;
 
 #endif
+#if BENCH_IMPELLER
+			case "impeller-info":
+				// The Impeller SDK and the OpenGL ES device it renders on, for the report meta.
+				Console.WriteLine("impeller: " + ImpellerInfo.Describe());
+				return 0;
+
+#endif
 #if BENCH_WPF
 			case "wpf-info":
 				Console.WriteLine("wpf:      " + WpfInfo.Describe());
@@ -178,6 +197,7 @@ public static class Program
 		"gdiplus" => "GDI+",
 		"direct2d" => "Direct2D",
 		"wpf" => "WPF",
+		"impeller" => "Impeller",
 		_ => "Comparators",
 	};
 
@@ -240,6 +260,12 @@ public static class Program
 
 #if BENCH_DIRECT2D
 					if (!D2DCases.Applies(type.Name, method.Name, parameters))
+					{
+						continue;
+					}
+#endif
+#if BENCH_IMPELLER
+					if (!ImpellerCases.Applies(type.Name, parameters))
 					{
 						continue;
 					}

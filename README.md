@@ -1,7 +1,7 @@
 # SDM-Benchmarks
 
 These are the benchmarks for **System.Drawing.Managed (SDM)**, the fully managed System.Drawing. They compare it with
-GDI+ (System.Drawing.Common on Windows), SkiaSharp, Magick.NET, NetVips and MagicScaler on Windows,
+GDI+ (System.Drawing.Common on Windows), SkiaSharp, Impeller (Flutter's renderer), Magick.NET, NetVips and MagicScaler on Windows,
 Linux x64/ARM64, macOS, Android and iOS.
 
 ## Latest results
@@ -23,6 +23,7 @@ Linux x64/ARM64, macOS, Android and iOS.
 | macOS ARM64 (vs SkiaSharp) | [image](results/images/sdm-bench-macos.png) | [report](results/reports/macos/report.md) |
 | Android, emulator (vs SkiaSharp) | [image](results/images/sdm-bench-android.png) | [reports](results/reports/android/) |
 | iOS, Simulator on Apple Silicon (vs SkiaSharp) | [image](results/images/sdm-bench-ios.png) | [reports](results/reports/ios/) |
+| Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
 
 [results/README.md](results/README.md) explains how to read the ratios, the machines used and the caveats.
 
@@ -31,8 +32,8 @@ Linux x64/ARM64, macOS, Android and iOS.
   run it.
   - `System.Drawing.Benchmarks.csproj`: the BenchmarkDotNet suites and the process-memory suite. It builds one
     runner per target: `sdmdll` (the SDM DLL under test), `gdiplus` (System.Drawing.Common, Windows only) and
-    `comparators` (the other libraries), `direct2d` (Direct2D, DirectWrite and WIC, Windows only) and `wpf` (WPF,
-    Windows only).
+    `comparators` (the other libraries), `direct2d` (Direct2D, DirectWrite and WIC, Windows only), `wpf` (WPF,
+    Windows only) and `impeller` (Impeller, Flutter's renderer, through its C API on OpenGL ES; Linux only).
   - `lib/sdm/`: the prebuilt SDM DLL under test, with `BUILD.txt` (branch, commit and SHA-256).
   - `prepare.py`: downloads and generates the inputs into `bench/inputs` (needs Python with Pillow).
   - `android/`: the Android app, plus a desktop host that runs the same cases.
@@ -45,7 +46,8 @@ Linux x64/ARM64, macOS, Android and iOS.
   - `bench-direct2d.yml`: SDM, GDI+ and Direct2D on one Windows runner (WARP, no GPU there).
   - `bench-wpf.yml`: UiFrame and the Throughput UI workloads for SDM, GDI+, Direct2D (WARP) and WPF (software).
   - `bench-wasm.yml`: `wasm/run.ps1`: GDI+ vs SDM native vs SDM WebAssembly AOT in Chromium, with a screenshot.
-- `tools/`: `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
+- `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
+  SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.
 - `results/`: the images and markdown reports of the latest round.
 
@@ -116,6 +118,19 @@ The last line runs only the on-screen WPF measurement.
   report's Scaling table gives fps (workers / round time) and the parallel efficiency, fps(n) / (n x fps(1)), per
   engine; with more workers than cores the efficiency is bounded by cores / workers. See `bench/README.md`, "UI
   throughput" and "Direct2D".
+
+## Impeller
+`tools/run-impeller.sh` runs Impeller (Flutter's 2D renderer, through the standalone SDK's C API that Flutter publishes
+as a prebuilt `impeller_sdk.zip`) against SDM and SkiaSharp on Linux and writes `out/impeller/report.md`. Impeller
+needs a GPU API; the runner draws offscreen through OpenGL ES on a headless EGL context, so it uses the GPU when the
+machine has one and Mesa's llvmpipe (software) otherwise (`LIBGL_ALWAYS_SOFTWARE=1` forces it). The suites are
+UiFrame, DrawShapes, DrawText, FillPolygon and MapRender, each in a draw-only and a readback variant like Direct2D.
+bench/README.md, "Impeller", lists what is measured and what is not applicable.
+
+```
+tools/run-impeller.sh
+LIBGL_ALWAYS_SOFTWARE=1 SUITES="UiFrame" tools/run-impeller.sh
+```
 
 ## UI frame suite
 `UiFrame` measures what a WPF or Direct2D UI draws per frame: a window of about 300 controls at 1080p and 4K, the same
