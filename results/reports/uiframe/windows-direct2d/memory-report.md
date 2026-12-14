@@ -2,7 +2,7 @@
 
 ```
 commit:   4ce5f6a0007e90dc82167557f9215df638323dee
-run:      https://github.com/lucapivato/SDM-Benchmarks/actions/runs/44013330286
+run:      GitHub Actions run 44013330286 (made before the repository moved to iceteagroup)
 machine:  AMD EPYC 9V45 96-Core Processor                , 2 logical cores, Microsoft Windows Server 2025 Datacenter 10.0.26100
 display:  Microsoft Hyper-V Video (driver 10.0.26100.1150)
 direct2d: WARP (BENCH_D2D_DEVICE=warp): Microsoft Basic Render Driver, vendor 0x1414 device 0x008c, driver 10.0.26100.33648, feature level Level_11_1
