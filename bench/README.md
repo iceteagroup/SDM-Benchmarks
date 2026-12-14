@@ -19,6 +19,7 @@ tests/System.Drawing.Benchmarks/
   Infrastructure/                    inputs, scenes, job, worker pool, result export, report, memory suite (BCL + BenchmarkDotNet)
   SystemDrawing/                     the suites written against the System.Drawing API
   Comparators/                       the same suites for SkiaSharp, Magick.NET, NetVips, MagicScaler
+  Impeller/                          the drawing and UI frame suites for Impeller (C API through P/Invoke, OpenGL ES)
   prepare.py                         downloads and generates the inputs (Python 3 + Pillow)
   run.sh                             builds and runs everything, writes the combined report
   github/                            the Windows (GDI+) job, exported like the corpus golden job
@@ -33,6 +34,7 @@ builds one runner per target from shared sources:
 | `gdiplus` | `-p:BenchTarget=gdiplus` | `SystemDrawing/` | System.Drawing.Common 8.0.0 (GDI+, Windows only at run time) |
 | `comparators` | `-p:BenchTarget=comparators` | `Comparators/` | not referenced |
 | `direct2d` | `-p:BenchTarget=direct2d` | `Direct2D/` | not referenced (Direct2D, DirectWrite, WIC; `net8.0-windows`, Windows only at run time) |
+| `impeller` | `-p:BenchTarget=impeller` | `Impeller/` | not referenced (Impeller through its C API on OpenGL ES/EGL; Linux only at run time; `tools/get-impeller.sh` fetches the library) |
 | `wpf` | `-p:BenchTarget=wpf` | `Wpf/` (plus the System.Drawing UI painter for `wpf-window`) | the SDM DLL in `lib/sdm/`, used only by `wpf-window` (WPF; `net8.0-windows`, `UseWPF`, Windows only at run time) |
 
 The System.Drawing suites are the same source for the new SDM, SDM 4.2 and GDI+. Features missing from a target are
@@ -56,11 +58,11 @@ through reflection. The new SDM's SVG filters can use several threads (only
 | LoadResizeSave | For each of `Environment.ProcessorCount` photos (max 8): load, fit inside 150x150 (aspect kept), bicubic-class resampling, save JPEG q75 to memory, no metadata | System.Drawing (`DrawImage`, `HighQualityBicubic`); SkiaSharp (Mitchell) and `TargetSize` (`SKCodec` scaled decode); Magick (Catrom) and `SizeHint` (`jpeg:size`); NetVips (`Thumbnail`, shrink-on-load) and `FullDecode` (`Resize`, cubic); MagicScaler (always reduced decode) |
 | JpegEncode | Encode one decoded image at quality 75/90/100, 4:2:0 | System.Drawing (`Image.Save` + `EncoderParameters`), SkiaSharp |
 | JpegDecode | Decode five images from memory (small mono, mid 4:2:0 + EXIF, small 4:4:4, mid progressive, huge 4:2:0 + EXIF) | System.Drawing (`new Bitmap(stream)` + `LockBits`), SkiaSharp |
-| FillPolygon | Fill US states (every ring of a state in one even-odd path, one colour per state): all states on 7200x4800; Mississippi, Utah alone on 1000x1000 | System.Drawing (`FillPath`), SkiaSharp |
-| DrawText | 26 lines x 60 characters at 16 px on 800x600: `Plain`, `Decorated` (underline + strikeout), `Outlined` (glyph paths filled and stroked 1 px), `RepeatedGlyphs` (one glyph) | System.Drawing, SkiaSharp (decorations drawn as rectangles from the font metrics) |
-| DrawShapes | On 800x600: `DrawPolygon` (25 x 12 vertices, pen 3 px), `DrawBeziers` (100, pen 3 px), `FillRectangle` (1,000), `FillWithPattern` (diagonal-cross hatch in an ellipse), `FillPathGradientBrush` (6 colours on a hexagon), `EllipseStressTest` (500 translucent ellipses) | System.Drawing, SkiaSharp (no path gradient: a sweep gradient under a white radial centre) |
-| MapRender | Road map on 2000x1500: urban areas filled, roads stroked 1-3 px, round joins and caps | System.Drawing, SkiaSharp |
-| UiFrame | One complete UI frame (see "UI frame suite" below): a control-heavy window at 1080p and 4K, zoomed 1.25/1.5/2.0, opacity layers, effects, a dirty-region repaint, a data grid, an animation tick | System.Drawing, SkiaSharp, Direct2D (draw-only and readback) |
+| FillPolygon | Fill US states (every ring of a state in one even-odd path, one colour per state): all states on 7200x4800; Mississippi, Utah alone on 1000x1000 | System.Drawing (`FillPath`), SkiaSharp, Impeller |
+| DrawText | 26 lines x 60 characters at 16 px on 800x600: `Plain`, `Decorated` (underline + strikeout), `Outlined` (glyph paths filled and stroked 1 px), `RepeatedGlyphs` (one glyph) | System.Drawing, SkiaSharp (decorations drawn as rectangles from the font metrics), Impeller |
+| DrawShapes | On 800x600: `DrawPolygon` (25 x 12 vertices, pen 3 px), `DrawBeziers` (100, pen 3 px), `FillRectangle` (1,000), `FillWithPattern` (diagonal-cross hatch in an ellipse), `FillPathGradientBrush` (6 colours on a hexagon), `EllipseStressTest` (500 translucent ellipses) | System.Drawing, SkiaSharp (no path gradient: a sweep gradient under a white radial centre), Impeller |
+| MapRender | Road map on 2000x1500: urban areas filled, roads stroked 1-3 px, round joins and caps | System.Drawing, SkiaSharp, Impeller |
+| UiFrame | One complete UI frame (see "UI frame suite" below): a control-heavy window at 1080p and 4K, zoomed 1.25/1.5/2.0, opacity layers, effects, a dirty-region repaint, a data grid, an animation tick | System.Drawing, SkiaSharp, Direct2D and Impeller (draw-only and readback) |
 | ComplexVector | Render `samples/svg/4-stress.svg` (our own scene) | new SDM only (`SvgDocument.Render`) |
 | Processing | On a 2048x1365 photo, producing a new image: `Resize` (to 1/4, bicubic), `Crop` (centre half), `Rotate` (45 degrees, bilinear), `Skew` (20/10 degrees, bilinear) | System.Drawing (`DrawImage` with transforms, `Bitmap.Clone`), SkiaSharp, Magick, NetVips |
 | GaussianBlur | Sigma 3 on the same photo | SkiaSharp, Magick, NetVips (System.Drawing has no API) |
@@ -343,6 +345,69 @@ suite and the output check, and uploads `bench-direct2d-<sha>`. On a Windows mac
 when the image goes to the screen or stays on the GPU. Readback is the comparison with SDM and GDI+ when the result is
 needed in memory (to encode it, for example); on a GPU the copy over the bus can dominate small scenes. A ratio below
 1 means faster than GDI+.
+
+## Impeller
+
+The `impeller` flavour (`Impeller/`) measures [Impeller](https://github.com/flutter/flutter/tree/master/engine/src/flutter/impeller),
+Flutter's 2D renderer, through its standalone SDK: the single-header C API (`impeller.h`) that Flutter's CI publishes
+as a prebuilt `impeller_sdk.zip` for every engine commit. There is no .NET package: `Impeller/Native.cs` declares the
+functions used with P/Invoke (AvaloniaUI's NImpeller generates full bindings from the same header, but publishes no
+package). `tools/get-impeller.sh [engine sha | stable]` downloads the SDK into `bench/lib/impeller/<platform>/`
+(git-ignored; `IMPELLER_SDK` points the runner elsewhere). The pinned engine is Flutter stable's as of December 2026
+(`95122026668d`, SDK API 1.4.0); the SDK has no API stability guarantee, so a new engine may need the declarations
+updated.
+
+**Backend.** Impeller needs a GPU API: Metal, Vulkan or OpenGL ES. The SDK can draw offscreen only through OpenGL ES (a
+surface that wraps a framebuffer object; Vulkan needs a window swapchain, Metal a drawable), so the runner creates a
+headless EGL context (a 16x16 pbuffer, or Mesa's surfaceless platform), an RGBA8 + depth24/stencil8 framebuffer of the
+canvas size, an Impeller OpenGL ES context and a surface wrapping the framebuffer. It is Linux only (x64 and ARM64):
+Windows has no OpenGL ES without ANGLE, and macOS would need the Metal path. The EGL default display is the GPU's
+driver; `LIBGL_ALWAYS_SOFTWARE=1` selects Mesa's **llvmpipe**, a software rasterizer that runs on its own threads
+(`LP_NUM_THREADS`, default one per core), so software rows are not single-threaded, like Direct2D on WARP. The renderer
+string is printed (`impeller-info`), stored in every row's note and in the BenchmarkDotNet job id
+(`Bench-Impeller-GPU` or `Bench-Impeller-software`). Impeller's own documentation says software rendering is for
+testing only: llvmpipe numbers say little about Impeller on a GPU.
+
+**What is measured.** Like Direct2D, two variants per case:
+
+| Variant | One operation |
+|---|---|
+| `Impeller` (draw-only) | A new display list builder, a white DrawPaint, the scene recorded into it, the display list built and drawn on the surface (Impeller encodes the GPU commands), then `glFinish`: the time includes the CPU recording and the GPU work |
+| `Impeller Readback` | The same, then `glReadPixels` of the whole frame into a CPU buffer, which is what SDM and GDI+ produce |
+
+Paths, paints and colour sources are built once in the set-up where the other engines also cache them (FillPolygon,
+MapRender), and per frame where they build them per frame (DrawShapes polygons and Béziers). Impeller always
+antialiases. Suites:
+
+- **FillPolygon**, **MapRender**, **DrawShapes**: the same scenes. The hatch pattern is the 8x8 diagonal-cross tile as
+  an image colour source (repeat, nearest). `FillPathGradientBrush`: Impeller has no path gradient, so, like SkiaSharp,
+  a sweep gradient through the six colours with a white radial gradient drawn over it (Impeller has no compose shader:
+  the hexagon is drawn twice).
+- **DrawText**: the font file (`Inputs.FontFile`, DejaVu Sans on Linux) registered in a typography context; one
+  paragraph per line and frame (shaped and laid out by Impeller's text engine, no wrapping), drawn at the top of its
+  line box. `Decorated`: the paragraph's underline; this SDK build ignores the line-through decoration, so the
+  strikeout is a rectangle at the font's OS/2 strikeout position and size (SkiaSharp draws both as rectangles).
+  `Outlined` is **not applicable**: the SDK has no API for glyph outlines.
+- **UiFrame**: `ImpUiPainter` records the display list as `SkUiPainter` does: clips and transforms through
+  Save/Restore, groups through SaveLayer with an alpha paint (the mask as a DstIn linear gradient), text as paragraphs
+  (laid out every frame), icons with DrawTextureRect (linear), the drop shadow as the offset rounded rectangle with a
+  normal blur mask filter, the backdrop as a SaveLayer with a blur backdrop filter inside the rounded clip. Impeller
+  dashes lines only, so the data grid's dashed focus rectangle is four dashed lines. **DirtyRegion:** Impeller's surface
+  is cleared on every draw (there is no load-preserving surface in the SDK), so the frame of the set-up is kept in a GL
+  texture and drawn first, then the dirty controls clipped to the 200x200 rectangle: a full-frame GPU copy every
+  frame, which is what a GL compositor without buffer age does.
+- Not in the runner: Throughput (the SDK's OpenGL ES context is bound to the thread that created it), the image suites
+  (Impeller has no codecs), ComplexVector and the memory suite (GPU memory is invisible to the process counters).
+
+**Correctness check.** `check --save <dir>` saves every case's frame. Against SkiaSharp, in the first round, the UI
+frames differed in 0.65-0.9% of the pixels by more than 32 (antialiasing and glyph rasterization; the frames are
+otherwise the same), shapes, polygons and the map by antialiasing only (0-2%, Béziers 6% from a different curve
+flattening of the 3 px strokes), text by glyph rasterization (Impeller draws unhinted glyphs from its atlas).
+
+**Runs.** `tools/run-impeller.sh` (Linux; GPU if there is one, `LIBGL_ALWAYS_SOFTWARE=1` for llvmpipe, `SUITES` to
+narrow) downloads the SDK, prepares the inputs, builds `impeller`, `sdmdll` and `comparators`, runs Impeller, SDM and
+SkiaSharp on the same suites, writes `out/impeller/report.md` (baseline SDM new; columns SDM new, SkiaSharp, Impeller,
+Impeller Readback) and saves every engine's frames under `out/impeller/check/`.
 
 ## WPF
 

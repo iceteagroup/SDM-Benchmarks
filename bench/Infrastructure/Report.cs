@@ -25,7 +25,7 @@ public static class Report
 	private static readonly string[] Families =
 	{
 		"SDM new", "SDM 4.2", "GDI+", "Direct2D", "Direct2D Readback", "Direct2D (per device)", "Direct2D Readback (per device)",
-		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "SkiaSharp", "Magick", "NetVips", "MagicScaler",
+		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "Impeller", "Impeller Readback", "SkiaSharp", "Magick", "NetVips", "MagicScaler",
 	};
 
 	/// <summary>Suite order of the report (unknown suites follow alphabetically).</summary>
@@ -245,7 +245,7 @@ public static class Report
 		var sb = new StringBuilder();
 		sb.AppendLine("# System.Drawing.Managed benchmarks").AppendLine();
 		sb.AppendLine("Mean time per operation; in brackets the ratio to the baseline, " + Baseline + " (below 1 = faster than the baseline). " +
-			"Allocated memory is managed memory only (native allocations of SkiaSharp, Magick.NET, NetVips, MagicScaler, Direct2D and WIC are not counted). " +
+			"Allocated memory is managed memory only (native allocations of SkiaSharp, Magick.NET, NetVips, MagicScaler, Direct2D, WIC and Impeller are not counted). " +
 			"n/a: the library has no faithful equivalent of the case (see the note in the detail table). " +
 			"See tests/System.Drawing.Benchmarks/README.md for the inputs and what each suite measures.").AppendLine();
 		if (meta.Length > 0)

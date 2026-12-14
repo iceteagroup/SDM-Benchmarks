@@ -2,3 +2,6 @@ bin/
 obj/
 out/
 inputs/
+
+# Impeller SDK, downloaded by tools/get-impeller.sh
+lib/impeller/
