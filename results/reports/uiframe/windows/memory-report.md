@@ -2,7 +2,7 @@
 
 ```
 commit:  c7b221a6050b9b9358e6b321d6b0191bf6ddb39b
-run:     https://github.com/lucapivato/SDM-Benchmarks/actions/runs/44017352126
+run:     GitHub Actions run 44017352126 (made before the repository moved to iceteagroup)
 machine: INTEL(R) XEON(R) PLATINUM 8573C, 2 logical cores, Microsoft Windows Server 2025 Datacenter 10.0.26100
 gdiplus: 10.0.26100.33648 (WinBuild.160101.0800)
 dotnet:  10.0.403

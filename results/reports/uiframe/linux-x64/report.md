@@ -4,7 +4,7 @@ Mean time per operation; in brackets the ratio to the baseline, SkiaSharp (below
 
 ```
 commit:  7267e1237a621a87bc0c78f9f3de7624539b0853
-run:     https://github.com/lucapivato/SDM-Benchmarks/actions/runs/44012871425
+run:     GitHub Actions run 44012871425 (made before the repository moved to iceteagroup)
 machine: AMD EPYC 9V74 80-Core Processor, 2 logical cores, Ubuntu 26.04.1 LTS (X64)
 dotnet:  11.0.100
 ```

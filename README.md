@@ -140,3 +140,31 @@ the worst frame in the report note). Every engine (SDM, GDI+, SkiaSharp, Direct2
 The report shows ms per frame; fps is 1000 / ms. A 1080p window frame takes 3.9 ms with SDM (about 256 fps)
 on GitHub's Windows runner, against 11.7 ms for GDI+ (85 fps) and 4.6 ms for Direct2D on WARP (217 fps). bench/README.md, "UI frame suite", describes each case and the
 caveats (the Effects blurs are different implementations: System.Drawing has no blur API).
+
+## The NT family
+
+| Project | What it is | Website | Source |
+|---|---|---|---|
+| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
+| WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
+| WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
+| MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |
+
+Tools for each framework:
+
+| | WinForms-NT | WPF-NT | MAUI-NT |
+|---|---|---|---|
+| Visual designer | [WinForms-NT-Designer](https://github.com/iceteagroup/WinForms-NT-Designer) | [WPF-NT-Designer](https://github.com/iceteagroup/WPF-NT-Designer) | [MAUI-NT-Designer](https://github.com/iceteagroup/MAUI-NT-Designer) |
+| PDF viewer | [WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer) | [WPF-NT.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer) | [MAUI-NT.PdfViewer](https://github.com/iceteagroup/MAUI-NT.PdfViewer) |
+
+Benchmarks of the drawing engine: **SDM-Benchmarks** (this repository).
+
+## Authors
+
+Created by **Gianluca Pivato** ([Ice Tea Group](https://iceteagroup.com)), developed together with **Claude**
+(Anthropic's AI model). See [AUTHORS.md](AUTHORS.md).
+
+## License
+
+MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). The compared libraries and the benchmark inputs
+keep their own licenses: see [bench/README.md](bench/README.md).
