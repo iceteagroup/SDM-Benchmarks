@@ -1,8 +1,11 @@
 # System.Drawing.Managed benchmarks
 
-These are the benchmark results for System.Drawing.Managed (SDM) 4.2, the fully managed System.Drawing (build
-39d5e45). They compare it with GDI+ (System.Drawing.Common on Windows) and SkiaSharp. All runs used Release builds of
-the same SDM DLL on cloud CI machines, on November 16, 2026. Each report lists its machine, OS and .NET version.
+The current round measures System.Drawing.Managed (SDM) from main (build 5d24eff, `bench/lib/sdm/BUILD.txt`) against
+GDI+ (System.Drawing.Common on Windows) and SkiaSharp, on GitHub's runners on December 20, 2026
+([run 50648317916](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50648317916), `.github/workflows/bench.yml`).
+It covers Windows, Linux x64, Linux ARM64 and macOS. Direct2D, WPF, Android and iOS were not part of it: their numbers
+are from earlier rounds of SDM 4.2 (see [Earlier rounds](#earlier-rounds)). Each report lists its machine, OS, SDM
+build and .NET version.
 
 ## How to read the numbers
 - Each case shows the mean time per operation and, in brackets, the **ratio to the baseline**.
@@ -10,22 +13,87 @@ the same SDM DLL on cloud CI machines, on November 16, 2026. Each report lists i
 - **A ratio below 1 means SDM is faster than the baseline**, and above 1 means slower.
 - Compare ratios within one machine only. The absolute times of different machines can't be compared.
 - "Allocated" is managed memory only. Native memory (GDI+, SkiaSharp) isn't counted in the speed reports; the
-  Windows memory report and image measure total process memory.
+  Windows memory report measures total process memory.
 
 ## Files
 
-| Platform | Machine | Image | Report |
-|---|---|---|---|
-| Windows x64 | Intel Xeon Platinum 8370C, 2 cores, Windows Server 2025 | `images/sdm-bench-windows.png` | `reports/windows/report.md` |
-| Windows x64, memory | same | `images/sdm-memory-windows.png` | `reports/windows/memory-report.md` |
-| Windows x64, Direct2D (WARP) | AMD EPYC 7763, 2 cores, Windows Server 2025, no GPU | `images/sdm-bench-direct2d.png` | `reports/windows-direct2d/report.md`, `memory-report.md` |
-| Linux x64 | AMD EPYC 7763, 2 cores, Ubuntu | `images/sdm-bench-linux.png` | `reports/linux-x64/report.md` |
-| Linux ARM64 | Arm Neoverse-N2, 2 cores, Ubuntu | `images/sdm-bench-linuxarm.png` | `reports/linux-arm64/report.md` |
-| macOS ARM64 | Apple M2 Pro (virtual), 5 cores | `images/sdm-bench-macos.png` | `reports/macos/report.md` |
-| Android | x86_64 emulator, Android 15, .NET 10 on Mono | `images/sdm-bench-android.png` | `reports/android/` |
-| iOS | iOS 26.5 Simulator (iPhone 17 Pro) on an Apple M2 Pro (virtual, 5 cores), .NET 10 | `images/sdm-bench-ios.png` | `reports/ios/` |
-| UI frames with WPF (single frame and 1-16 threads) | AMD EPYC 7763, 2 cores, Windows Server 2025, no GPU | `images/sdm-bench-uiframe-wpf.png`, `images/sdm-bench-uiframe-scaling-wpf.png` | `reports/uiframe/windows-wpf/report.md`, `check-compare.md` |
-| UI frames (single frame and 1-16 threads) | Windows: AMD EPYC 9V45 (Direct2D run), Intel Xeon Platinum 8573C (Windows run); Linux x64 AMD EPYC 9V74; Linux ARM64 Neoverse-N2; macOS M2 Pro | `images/sdm-bench-uiframe-*.png`, `images/sdm-bench-uiframe-scaling-*.png` | `reports/uiframe/<platform>/` |
+| Platform | Machine (current round) | Report |
+|---|---|---|
+| Windows x64 | AMD EPYC 7763, 4 cores, Windows Server 2025 | `reports/windows/report.md` |
+| Windows x64, memory | same | `reports/windows/memory-report.md` |
+| Linux x64 | AMD EPYC 9V45, 4 cores, Ubuntu 26.04 | `reports/linux-x64/report.md` |
+| Linux ARM64 | Arm Neoverse-N2, 4 cores, Ubuntu 24.04 | `reports/linux-arm64/report.md` |
+| macOS ARM64 | Apple M1 (virtual), 3 cores, macOS 26.7 | `reports/macos/report.md` |
+
+The images in `images/` and the reports in `reports/windows-direct2d/`, `reports/uiframe/`, `reports/android/`,
+`reports/ios/`, `reports/wasm/` and `reports/impeller/` are from earlier rounds and have not been redrawn for this one.
+
+## Headlines
+Counted over the overview rows of each report (one row per suite and case).
+- **Windows:** SDM is faster than GDI+ in 84 of 87 cases. The three where GDI+ leads are within 10%: two JPEG
+  encodes at quality 100 (1.03-1.06x) and DrawPolygon (1.09x). SDM is faster than SkiaSharp in 80 of 87.
+- **Linux x64:** SDM is faster than SkiaSharp in all 87 cases.
+- **macOS (Apple M1):** SDM is faster than SkiaSharp in 49 of 87. SkiaSharp leads in text (1.5-2.3x), image resize,
+  rotate and skew (Resize 12.4 vs 3.0 ms), JPEG decode and several JPEG encodes, and the DataGrid, DirtyRegion and
+  OpacityLayers UI frames.
+- **Linux ARM64 (Neoverse-N2):** SDM is faster than SkiaSharp in 32 of 83. SkiaSharp leads in most JPEG encodes and
+  in the UI frames at 1080p (1.2-1.9x); the 4K and zoomed frames are even.
+- **Effects** (drop shadow and backdrop blur) are now drawn with SDM's own `ImageEffects`; until this round the
+  benchmark blurred with its own single-threaded box blur. SDM is faster than SkiaSharp there on every platform.
+
+## UI frames (UiFrame suite)
+One complete UI frame per operation, in ms (fps = 1000 / ms).
+
+| Case | Windows: SDM | GDI+ | SkiaSharp | Linux x64: SDM | SkiaSharp | ARM64: SDM | SkiaSharp | macOS: SDM | SkiaSharp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| WindowFrame 1080p | 4.3 | 11.7 | 5.5 | 2.1 | 10.2 | 4.8 | 3.7 | 4.8 | 3.7 |
+| WindowFrame 4K | 9.6 | 35.0 | 17.9 | 4.6 | 34.3 | 10.8 | 10.7 | 10.5 | 14.0 |
+| WindowFrameZoom 2.0 | 11.0 | 40.6 | 20.8 | 5.2 | 38.0 | 12.2 | 12.6 | 13.9 | 14.6 |
+| OpacityLayers | 9.9 | 60.4 | 16.8 | 3.5 | 32.0 | 17.5 | 14.4 | 11.9 | 9.0 |
+| Effects | 7.4 | 41.3 | 9.5 | 3.6 | 10.0 | 7.1 | 17.6 | 9.9 | 20.4 |
+| DirtyRegion | 0.29 | 0.54 | 0.23 | 0.16 | 0.32 | 0.27 | 0.15 | 0.24 | 0.14 |
+| DataGrid | 6.7 | 12.3 | 4.1 | 3.5 | 4.3 | 5.8 | 3.0 | 8.1 | 2.2 |
+| AnimationTick | 4.3 | 11.8 | 5.8 | 2.2 | 10.6 | 5.1 | 3.9 | 7.2 | 6.7 |
+
+- **Windows:** SDM is faster than GDI+ in every UI frame, by 1.8-6x. Against SkiaSharp it is faster in the window,
+  zoom, layer, effects and animation frames, and slower in DataGrid (6.7 vs 4.1 ms) and DirtyRegion.
+- **Linux x64:** SDM is faster than SkiaSharp in every UI frame, by 1.2x (DataGrid) to 9x (OpacityLayers).
+- **ARM64 and macOS:** SDM is faster in Effects and even or faster in the 4K and zoomed frames; SkiaSharp leads in
+  the 1080p frame, DataGrid and DirtyRegion.
+
+## UI frames on several threads (Throughput suite)
+Frames per second with 1 → 2 → 16 workers (each worker draws its own frame; the runners have 3-4 cores).
+
+| fps, 1 → 2 → 16 workers | SDM | GDI+ | SkiaSharp |
+|---|---:|---:|---:|
+| WindowFrame, Windows | 222 → 388 → 404 | 84 → 65 → 63 | 174 → 312 → 132 |
+| DataGrid, Windows | 137 → 248 → 294 | 78 → 50 → 48 | 230 → 309 → 39 |
+| WindowFrame, Linux x64 | 466 → 874 → 783 | | 97 → 194 → 287 |
+| WindowFrame, Linux ARM64 | 200 → 389 → 711 | | 260 → 501 → 880 |
+| WindowFrame, macOS | 288 → 267 → 654 | | 306 → 343 → 249 |
+| DataGrid, macOS | 188 → 380 → 482 | | 601 → 140 → 82 |
+
+- **GDI+** loses throughput as soon as a second thread draws and never recovers (a process-wide lock).
+- **SkiaSharp's** text-heavy DataGrid collapses with several threads on Windows (309 → 39 fps) and macOS
+  (601 → 82 fps); SDM keeps scaling on every platform.
+
+## Caveats
+- **The runners changed.** This round ran on 3-4 core runners (earlier rounds: 2 cores) and on different CPUs, so
+  compare its ratios, not its times, with earlier rounds.
+- **macOS runs on a virtual machine** (3 cores of an M1), and its resize timings vary between runs.
+
+# Earlier rounds
+These sections are from the earlier rounds of SDM 4.2 (build 39d5e45, November and December 2026), on 2-core
+runners, with the benchmark's own box blur for the Effects case. Their workflows are not in this repository.
+
+## Android and iOS headlines
+- **Android:** with full AOT and LLVM, SDM beats SkiaSharp at load-resize-save (0.26×), every JPEG encode
+  (0.44–0.75×), crop and multi-threaded image processing. Text and vector drawing are still about 2–5× slower than
+  SkiaSharp there.
+- **iOS (Simulator):** the default Release build is Mono AOT with LLVM; NativeAOT is clearly the fastest
+  configuration for SDM (often 1.5–2× faster than Mono AOT). With NativeAOT, SDM beats SkiaSharp at load-resize-save
+  (0.73×), every JPEG encode except two (0.67–1.05×), the map render (0.74×), crop, fills and the large/zoomed UI
+  window frames (0.74–0.83×); text, image transforms, data grids and opacity layers stay 1.5–4× slower.
 
 The Android folder has one report per build configuration:
 - `default.md` / `default-rerun.md`: the default Release build (profiled AOT), measured twice. The image uses the
@@ -37,17 +105,7 @@ The Android folder has one report per build configuration:
 
 The Android image shows the previous build's ratio in grey, before the Mono tuning, to show the improvement.
 
-## Headlines
-- **Windows:** SDM is faster than GDI+ in 46 of 47 cases.
-- **Android:** with full AOT and LLVM, SDM beats SkiaSharp at load-resize-save (0.26×), every JPEG encode
-  (0.44–0.75×), crop and multi-threaded image processing. Text and vector drawing are still about 2–5× slower than
-  SkiaSharp there.
-- **iOS (Simulator):** the default Release build is Mono AOT with LLVM; NativeAOT is clearly the fastest
-  configuration for SDM (often 1.5–2× faster than Mono AOT). With NativeAOT, SDM beats SkiaSharp at load-resize-save
-  (0.73×), every JPEG encode except two (0.67–1.05×), the map render (0.74×), crop, fills and the large/zoomed UI
-  window frames (0.74–0.83×); text, image transforms, data grids and opacity layers stay 1.5–4× slower.
-
-## Direct2D (WARP)
+### Direct2D (WARP)
 The Direct2D round (run 44000573442) measures SDM, GDI+ and Direct2D, with WIC for the image suites, on one Windows
 runner. The baseline is GDI+.
 - **Draw-only:** of the 16 drawing cases where both run, SDM is faster than Direct2D in 13. Direct2D is ahead in 2:
@@ -62,7 +120,7 @@ runner. The baseline is GDI+.
   hinting and about 1 px of placement, about as much as SDM differs from GDI+. GDI+ and SDM filter the hatch pattern,
   while Direct2D tiles it crisply.
 
-## UI frames (UiFrame suite)
+### UI frames (UiFrame suite)
 These runs measure the UiFrame suite (one complete UI frame per operation) and, new in this round, the same frames
 drawn on 1 to 16 threads (next section). The runs were 44013330286 (Direct2D), 44017352126 (Windows) and 44012871425
 (Linux and macOS). The reports are in `reports/uiframe/<platform>/`, and the images are
@@ -93,7 +151,7 @@ it through the ratios in `reports/uiframe/windows/report.md`, not the absolute t
   only (`reports/uiframe/windows-direct2d/check-compare.md`, `windows/check-compare.md`, and
   `<unix platform>/check-compare-skia.md`).
 
-## UI frames on several threads (Throughput suite)
+### UI frames on several threads (Throughput suite)
 The Throughput suite now draws six UI workloads (WindowFrame 1080p, WindowFrame4K, WindowFrameZoom2, DataGrid,
 OpacityLayers, Effects) on 1, 2, 4, 8 and 16 workers. Every worker has its own canvas, painter and scene, and one
 round is one frame per worker. The report's **Scaling** section gives fps (workers / round time) and the parallel
@@ -134,7 +192,7 @@ efficiency against one worker, fps(n) / (n × fps(1)). The images are `images/sd
 - **Cost on CI:** 8- and 16-worker cases run on a shorter job (4 warm-up and 3 measured iterations instead of 10 and
   5). The Direct2D run took 32 minutes, the Windows run 40, the Unix runs 10.
 
-## UI frames with WPF (software renderer)
+### UI frames with WPF (software renderer)
 Run 44168519320 (`bench-wpf.yml`) measures UiFrame and the Throughput UI workloads for SDM, GDI+, Direct2D (WARP) and
 WPF on one Windows runner, with GDI+ as the baseline. WPF renders through milcore: on screen on Direct3D 9, otherwise
 with its own software rasterizer, never through Direct2D. The runner has no GPU, so the `WPF (software)` column is the
@@ -166,7 +224,7 @@ software path: every frame rebuilds the frame's DrawingVisual content from the d
   blitted into a WPF window through a WriteableBitmap) on a machine with a GPU, in `wpf-window.md`. The workflow runs
   that command once as a smoke test on the runner's Hyper-V display (it works there, but the numbers say nothing about a GPU).
 
-## Caveats
+### Caveats
 - **Direct2D ran on WARP,** its software rasterizer, because GitHub's runners have no GPU. WARP runs on the CPU with
   its own threads, so its rows are not single-threaded and say little about Direct2D on a GPU.
   `tools/run-direct2d.ps1` runs the same comparison on a machine with a GPU.
