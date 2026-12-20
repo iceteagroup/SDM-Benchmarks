@@ -1,0 +1,85 @@
+total 15219 (milliseconds), thread Thread (15161)
+
+## Self time
+  23.2%  System.Private.CoreLib!System.Buffer._ZeroMemory(unsigned int8&,unsigned int)
+  15.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.Over(value class System.Span`1<unsigned int32>,value class System.ReadOnlySpan`1<unsigned int32>)
+  15.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ColorTransform.Apply(value class System.Span`1<unsigned int32>)
+  14.4%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Premultiply(value class System.ReadOnlySpan`1<unsigned int32>,value class System.Span`1<unsigned int32>)
+   6.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Unpremultiply(value class System.ReadOnlySpan`1<unsigned int32>,value class System.Span`1<unsigned int32>)
+   5.5%  System.Private.CoreLib!System.SpanHelpers.Fill(!!0&,unsigned int,!!0)
+   4.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.RunRows(int32,int32,int32,int32,unsigned int8)
+   2.4%  System.Drawing.Managed!System.Drawing.Drawing2D.GraphicsPath.CopyTo(class System.Drawing.Engine.Geometry.PathGeometry)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Sweep(value class System.Drawing.Engine.Geometry.FillRule,value class System.Drawing.Rectangle,float32,!!0&)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.GlyphMaskCache.GetStrike(value class System.Drawing.Engine.Text.Layout.GlyphStrikeKey&)
+   0.8%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint.FanSpan(float64,float64,float64,float64,value class System.Span`1<unsigned int32>)
+   0.7%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.EmitRow(int32,int32,int32,!!0&)
+   0.7%  DrawingBenchmarks!DrawingBenchmarks.SdUiPainter.PushLayer(class DrawingBenchmarks.UiItem)
+   0.5%  System.Drawing.Managed!System.Drawing.Imaging.ImageEffects.ApplyOpacityMask(class System.Drawing.Bitmap,value class System.Drawing.Rectangle,class System.Drawing.Brush)
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint.FindSector(float64,float64,float64&,float64&)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AccumulateSubRow(int32,int32&,int32&)
+   0.4%  System.Private.CoreLib!Interop+Sys.GetGroups(int32,unsigned int32*)
+   0.4%  System.Drawing.Managed!System.Drawing.Imaging.ImageAttributes.GetColorAdjuster(value class System.Drawing.Imaging.ColorAdjustType)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.OrderByActivation(int64,int64,float32)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Paint.LinearGradientPaint.GetSpan(int32,int32,value class System.Span`1<unsigned int32>)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint.ShadeBlock(value class System.Span`1<float64>,value class System.Span`1<float64>,value class System.ReadOnlySpan`1<int32>,value cla
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint..ctor(class System.Drawing.Engine.Paint.PathGradientDescription,value class System.Numerics.Matrix3x2,float32)
+   0.2%  DrawingBenchmarks!DrawingBenchmarks.SdUiPainter.Paint(class System.Collections.Generic.List`1<class DrawingBenchmarks.UiItem>,int32,int32)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelRun(value class System.Span`1<unsigned int32>,int32,int32,unsigned int8)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillPixels(unsigned int32&,int32,unsigned int32)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.BlendMask(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,int32,value class System.ReadOnlySpan`1<int16>,value class S
+   0.2%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.Drawing.PointF,value clas
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.Clear(unsigned int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ColorTransform.ScaleAlphaVector(value class System.Span`1<unsigned int32>)
+   0.1%  System.Private.CoreLib!System.SpanHelpers.ClearWithReferences(int&,unsigned int)
+   0.1%  System.Private.CoreLib!System.Reflection.RuntimeModule.GetTypes()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.ToArgb(value class System.Drawing.Engine.Pixels.PixelLayout,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ColorTransform.Multiply(unsigned int32,float32[])
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AddContour(value class System.ReadOnlySpan`1<value class System.Drawing.PointF>)
+   0.1%  System.Drawing.Managed!System.Drawing.Image.Dispose(bool)
+   0.1%  System.Private.CoreLib!System.Diagnostics.Stopwatch.get_Elapsed()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Run(class System.String,value class System.Drawing.Engine.Text.Layout.LayoutFont&,value class System.Drawing.RectangleF,class System
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Analyze()
+   0.1%  System.Private.CoreLib!Interop+Sys.LStat(unsigned int8&,value class FileStatus&)
+
+## Inclusive time (System.Drawing only)
+  59.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+  57.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangleCore(value class System.Drawing.Rectangle)
+  53.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelRun(value class System.Span`1<unsigned int32>,int32,int32,unsigned int8)
+  52.1%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.Drawing.PointF,value clas
+  36.0%  System.Drawing.Managed!System.Drawing.Graphics+CopyPaint.GetSpan(int32,int32,value class System.Span`1<unsigned int32>)
+  26.8%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Sweep(value class System.Drawing.Engine.Geometry.FillRule,value class System.Drawing.Rectangle,float32,!!0&)
+  22.5%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.OrderByActivation(int64,int64,float32)
+  15.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.Over(value class System.Span`1<unsigned int32>,value class System.ReadOnlySpan`1<unsigned int32>)
+  15.3%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ColorTransform.Apply(value class System.Span`1<unsigned int32>)
+  14.4%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Premultiply(value class System.ReadOnlySpan`1<unsigned int32>,value class System.Span`1<unsigned int32>)
+   6.2%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.ToArgb(value class System.Drawing.Engine.Pixels.PixelLayout,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System
+   6.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Unpremultiply(value class System.ReadOnlySpan`1<unsigned int32>,value class System.Span`1<unsigned int32>)
+   6.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.Clear(unsigned int32)
+   5.8%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillFigures(class System.Drawing.Engine.Geometry.Polylines,value class System.Drawing.Engine.Geometry.FillRule,bool,float32)
+   5.5%  System.Drawing.Managed!System.Drawing.Graphics.TryFillAxisRectangle(class System.Drawing.Brush,value class System.Drawing.RectangleF)
+   5.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.RunRows(int32,int32,int32,int32,unsigned int8)
+   4.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillBoxRectangle(float64,float64,float64,float64,int32,int32,int32,int32,float32)
+   4.7%  System.Drawing.Managed!System.Drawing.Graphics.StrokeGeometryCore(class System.Drawing.Engine.Geometry.PenDescription,class System.Drawing.Brush,class System.Drawing.Engine.Geometry.PathGeometry)
+   2.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.EmitRow(int32,int32,int32,!!0&)
+   2.4%  System.Drawing.Managed!System.Drawing.Drawing2D.GraphicsPath.CopyTo(class System.Drawing.Engine.Geometry.PathGeometry)
+   2.3%  DrawingBenchmarks!DrawingBenchmarks.SdUiPainter.ApplyMask(class DrawingBenchmarks.UiItem,class System.Drawing.Bitmap)
+   2.3%  System.Drawing.Managed!System.Drawing.Imaging.ImageEffects.ApplyOpacityMask(class System.Drawing.Bitmap,value class System.Drawing.Rectangle,class System.Drawing.Brush)
+   2.0%  System.Drawing.Managed!System.Drawing.Graphics.DrawString(class System.String,class System.Drawing.Font,class System.Drawing.Brush,value class System.Drawing.RectangleF,class System.Drawing.StringForm
+   1.8%  System.Drawing.Managed!System.Drawing.Graphics.DrawImage(class System.Drawing.Image,value class System.Drawing.Rectangle,int32,int32,int32,int32,value class System.Drawing.GraphicsUnit,class System.Dr
+   1.8%  System.Drawing.Managed!System.Drawing.Graphics.DrawImage(class System.Drawing.Image,value class System.Drawing.Rectangle,float32,float32,float32,float32,value class System.Drawing.GraphicsUnit,class S
+   1.8%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.RectangleF,value class System.Drawing.RectangleF,class System.Drawing.Imaging.ImageAt
+   1.7%  System.Drawing.Managed!System.Drawing.Graphics.TryDrawImageCopy(class System.Drawing.Engine.Pixels.PixelBuffer,value class System.Drawing.RectangleF,value class System.Numerics.Matrix3x2&,class System
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangle(value class System.Drawing.Rectangle)
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint.GetSpan(int32,int32,value class System.Span`1<unsigned int32>)
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Paint.PathGradientPaint.FanSpan(float64,float64,float64,float64,value class System.Span`1<unsigned int32>)
+   1.4%  System.Drawing.Managed!System.Drawing.Graphics.FillDevice(class System.Drawing.Brush,class System.Drawing.Engine.Geometry.Polylines,value class System.Drawing.Engine.Geometry.FillRule,bool,float32,val
+   1.2%  System.Drawing.Managed!System.Drawing.Graphics.FillGeometry(class System.Drawing.Brush,class System.Drawing.Engine.Geometry.PathGeometry)
+   1.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextGeometry.BuildMaskedFill(class System.Drawing.Engine.Text.Layout.TextLayout,value class System.Numerics.Matrix3x2&,value class System.Nulla
+   1.0%  System.Drawing.Managed!System.Drawing.Graphics.FillEllipse(class System.Drawing.Brush,float32,float32,float32,float32)
+   1.0%  System.Drawing.Managed!System.Drawing.Graphics.FillPathCore(class System.Drawing.Brush,class System.Drawing.Drawing2D.GraphicsPath)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Rasterize(class System.Drawing.Engine.Geometry.Polylines,value class System.Drawing.Engine.Geometry.FillRule,value class Syste
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.GlyphMaskCache.GetStrike(value class System.Drawing.Engine.Text.Layout.GlyphStrikeKey&)
+   0.8%  DrawingBenchmarks!DrawingBenchmarks.SdUiPainter..ctor(class System.Drawing.Bitmap,class System.Drawing.Graphics)
+   0.8%  System.Drawing.Managed!System.Drawing.FontFamily..ctor(class System.String)
+   0.8%  System.Drawing.Managed!System.Drawing.FontFamily..ctor(class System.String,class System.Drawing.Text.FontCollection)

@@ -1,0 +1,85 @@
+total 15102 (milliseconds), thread Thread (3490)
+
+## Self time
+  35.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.SampleKernelAxisAligned(int32,float64,float64,float64,value class System.Span`1<unsigned int32>)
+  32.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.AddScaled4(float32&,float32&,float32&,float32&,value class System.ReadOnlySpan`1<float32>,value class System.Span`1<float32>)
+  22.2%  System.Private.CoreLib!System.Buffer._ZeroMemory(unsigned int8&,unsigned int)
+   4.5%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BytesToFloats(value class System.ReadOnlySpan`1<unsigned int8>,value class System.Span`1<float32>)
+   1.3%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Read24(value class System.ReadOnlySpan`1<unsigned int8>,value class System.Span`1<unsigned int32>)
+   1.2%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BuildTaps(float64,float32,bool,class System.Collections.Generic.List`1<int32>,class System.Collections.Generic.List`1<float32>)
+   0.7%  System.Private.CoreLib!System.Buffer._Memmove(unsigned int8&,unsigned int8&,unsigned int)
+   0.7%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.Compress(class System.Collections.Generic.List`1<int32>,class System.Collections.Generic.List`1<float32>,int32,int32,int32)
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BlendPreparedRows(value class System.ReadOnlySpan`1<int32>,value class System.ReadOnlySpan`1<float32>,int32,value class System.Span`1<f
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.EmitBand(!!0&)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.EnsureSeparableColumns(int32,float64,float64,int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.AddScaled(value class System.ReadOnlySpan`1<float32>,float32,value class System.Span`1<float32>)
+   0.1%  System.Private.CoreLib!System.Reflection.RuntimeModule.GetTypes()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Pixel(int32,int32,unsigned int8,!!0&)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeSequential(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent,int32,int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.WalkSampledEdge(value class Edge&,int32,int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Image.DetachGraphics()
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.Sample(int32,int32,value class System.Span`1<unsigned int32>)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegColorConverter+RowConverter.Convert(int32,int32)
+   0.0%  DrawingBenchmarks!DrawingBenchmarks.Program.Main(class System.String[])
+   0.0%  System.Private.CoreLib!System.Diagnostics.Tracing.EventParameterInfo.GetTypeInfoFromType(class System.Type,class System.Diagnostics.Tracing.TraceLoggingTypeInfo&)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.PreparedRow(int32)
+   0.0%  System.Private.CoreLib!System.Diagnostics.Stopwatch.get_Elapsed()
+   0.0%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.Drawing.PointF,value clas
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.SortCells(int32)
+   0.0%  System.Private.CoreLib!System.Number.NumberToFloat(value class NumberBuffer&)
+   0.0%  System.Private.CoreLib!System.Number.TryFormatDouble(float64,value class System.ReadOnlySpan`1<wchar>,class System.Globalization.NumberFormatInfo,value class System.Span`1<!!0>,int32&)
+   0.0%  System.Drawing.Managed!System.Drawing.Graphics.Dispose(bool)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.ToArgb(value class System.Drawing.Engine.Pixels.PixelLayout,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Sweep(!!0&)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ParseSegments()
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ReadScan(value class System.ReadOnlySpan`1<unsigned int8>,int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeBlock(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent,int32,int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.RunOut(int32,int32,int32,unsigned int8,!!0&)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegColorConverter.YCbCrToBgr(value class System.ReadOnlySpan`1<unsigned int8>,value class System.ReadOnlySpan`1<unsigned int8>,value class Sys
+   0.0%  ?!?
+   0.0%  System.Private.CoreLib!System.Double.TryParse(class System.String,value class System.Globalization.NumberStyles,class System.IFormatProvider,float64&)
+   0.0%  System.Private.CoreLib!System.Text.EncodingTable.InternalGetCodePageFromName(class System.String)
+   0.0%  System.Private.CoreLib!System.Reflection.Emit.RuntimeILGenerator..ctor(class System.Reflection.MethodInfo,int32)
+
+## Inclusive time (System.Drawing only)
+  98.7%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.Drawing.PointF,value clas
+  98.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Sweep(!!0&)
+  98.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.EmitBand(!!0&)
+  98.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Flush(int32,!!0&)
+  98.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+  98.2%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.Sample(int32,int32,value class System.Span`1<unsigned int32>)
+  98.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.SampleKernelAxisAligned(int32,float64,float64,float64,value class System.Span`1<unsigned int32>)
+  38.6%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BlendPreparedRows(value class System.ReadOnlySpan`1<int32>,value class System.ReadOnlySpan`1<float32>,int32,value class System.Span`1<f
+  32.1%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.AddScaled4(float32&,float32&,float32&,float32&,value class System.ReadOnlySpan`1<float32>,value class System.Span`1<float32>)
+   5.9%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.PreparedRow(int32)
+   4.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillPolygon(class System.Drawing.Engine.Geometry.Polygon,bool,float32)
+   4.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.Rasterize(class System.Drawing.Engine.Geometry.Polygon,bool,float32)
+   4.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Rasterize(class System.Drawing.Engine.Geometry.Polygon,value class System.Drawing.Rectangle,bool,float32,!!0&)
+   4.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Rasterizer.Rasterize(class System.Collections.Generic.IReadOnlyList`1<value class System.Drawing.PointF[]>,value class System.Drawing.Engine.Geometr
+   4.5%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BytesToFloats(value class System.ReadOnlySpan`1<unsigned int8>,value class System.Span`1<float32>)
+   3.9%  System.Drawing.Managed!System.Drawing.Graphics.DrawImage(class System.Drawing.Image,value class System.Drawing.Rectangle,int32,int32,int32,int32,value class System.Drawing.GraphicsUnit)
+   3.9%  System.Drawing.Managed!System.Drawing.Graphics.DrawImage(class System.Drawing.Image,value class System.Drawing.Rectangle,int32,int32,int32,int32,value class System.Drawing.GraphicsUnit,class System.Dr
+   3.9%  System.Drawing.Managed!System.Drawing.Graphics.DrawImage(class System.Drawing.Image,value class System.Drawing.Rectangle,float32,float32,float32,float32,value class System.Drawing.GraphicsUnit,class S
+   3.9%  System.Drawing.Managed!System.Drawing.Graphics.DrawImageCore(class System.Drawing.Image,value class System.Drawing.RectangleF,value class System.Drawing.RectangleF,class System.Drawing.Imaging.ImageAt
+   1.9%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.EnsureSeparableColumns(int32,float64,float64,int32)
+   1.8%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.BuildTaps(float64,float32,bool,class System.Collections.Generic.List`1<int32>,class System.Collections.Generic.List`1<float32>)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.RunCore(int32,int32,int32,unsigned int8)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.GetSpan(int32,int32,value class System.Span`1<unsigned int32>)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor+Sink.Run(int32,int32,int32,unsigned int8)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelRun(value class System.Span`1<unsigned int32>,int32,int32,unsigned int8)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.SourceRow(int32)
+   1.4%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.ToArgb(value class System.Drawing.Engine.Pixels.PixelLayout,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System
+   1.3%  System.Drawing.Managed!System.Drawing.Engine.Pixels.PixelConverter.Read24(value class System.ReadOnlySpan`1<unsigned int8>,value class System.Span`1<unsigned int32>)
+   0.7%  System.Drawing.Managed!System.Drawing.Engine.Pixels.ImageSampler.Compress(class System.Collections.Generic.List`1<int32>,class System.Collections.Generic.List`1<float32>,int32,int32,int32)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ParseSegments()
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ReadScan(value class System.ReadOnlySpan`1<unsigned int8>,int32)
+   0.2%  DrawingBenchmarks!DrawingBenchmarks.Sd.Touch(class System.Drawing.Bitmap)
+   0.2%  System.Drawing.Managed!System.Drawing.Bitmap.LockBits(value class System.Drawing.Rectangle,value class System.Drawing.Imaging.ImageLockMode,value class System.Drawing.Imaging.PixelFormat)
+   0.2%  System.Drawing.Managed!System.Drawing.Bitmap.LockBits(value class System.Drawing.Rectangle,value class System.Drawing.Imaging.ImageLockMode,value class System.Drawing.Imaging.PixelFormat,class System.
+   0.2%  System.Drawing.Managed!System.Drawing.Image.RasterForLock(bool)
+   0.2%  System.Drawing.Managed!System.Drawing.Image.get_CurrentRaster()
+   0.2%  System.Drawing.Managed!System.Drawing.Image.CreateRaster()
+   0.2%  System.Drawing.Managed!System.Drawing.Imaging.DeferredJpeg.Decode(int32)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.DecodePixels(unsigned int8[],int32,class System.Drawing.Engine.Codecs.CodecLimits,class System.Drawing.Engine.Codecs.Jpeg.JpegHeade
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.Run()

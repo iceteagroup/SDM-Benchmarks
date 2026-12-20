@@ -1,0 +1,85 @@
+total 15424 (milliseconds), thread Thread (20968)
+
+## Self time
+  40.6%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegForwardDct.TransformBand(class Plane,value class System.ReadOnlySpan`1<unsigned int16>,class EncoderComponent,int32)
+  35.7%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder+EntropyWriter.Block(class EncoderComponent,int32)
+  15.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoderKernels.BgrToYCbCr(value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.Span`1<float32>,value class System.Span
+   3.4%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.EncodeScan(class EntropyWriter,class EncoderComponent[],int32,int32,int32)
+   2.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoderKernels.Downsample2(value class System.ReadOnlySpan`1<float32>,value class System.ReadOnlySpan`1<float32>,value class System.Span`1<
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeSequential(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent,int32,int32)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.FillBand(class System.Drawing.Engine.Pixels.PixelBuffer,int32,class Plane,class Plane,class Plane,unsigned int8[])
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Encode(class System.Drawing.Engine.Pixels.PixelBuffer,class System.Drawing.Engine.Codecs.Jpeg.JpegEncoderOptions,class System.Colle
+   0.2%  System.Private.CoreLib!System.Buffers.SharedArrayPool`1[System.Single].Rent(int32)
+   0.2%  System.Private.CoreLib!System.Reflection.RuntimeModule.GetTypes()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Downsample(class Plane,class Plane,int32,int32)
+   0.1%  System.Private.CoreLib!System.Buffer._ZeroMemory(unsigned int8&,unsigned int)
+   0.1%  System.Private.CoreLib!System.Buffer.Memmove(unsigned int8&,unsigned int8&,unsigned int)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ParseSegments()
+   0.1%  System.Private.CoreLib!System.RuntimeTypeHandle.GetInstantiationPublic()
+   0.1%  System.Private.CoreLib!System.Diagnostics.Tracing.EventSource.EnsureDescriptorsInitialized()
+   0.1%  System.Private.CoreLib!System.Buffer.BlockCopy(class System.Array,int32,class System.Array,int32,int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegColorConverter.YCbCrToBgr(value class System.ReadOnlySpan`1<unsigned int8>,value class System.ReadOnlySpan`1<unsigned int8>,value class Sys
+   0.1%  System.Private.CoreLib!System.Text.Encoding.GetEncoding(class System.String)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegColorConverter+RowConverter.Convert(int32,int32)
+   0.1%  System.Private.CoreLib!System.Int32.TryParse(class System.String,int32&)
+   0.1%  System.Private.CoreLib!System.Buffers.SharedArrayPool`1+Partition[System.Single].TryPush(!0[])
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.Allocate(int32)
+   0.1%  System.Private.CoreLib!Interop+Sys.PRead(class System.Runtime.InteropServices.SafeHandle,unsigned int8*,int32,int64)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Encode(class System.Drawing.Engine.Pixels.PixelBuffer,class System.IO.Stream,class System.Drawing.Engine.Codecs.Jpeg.JpegEncoderOpt
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder+Plane..ctor(int32,int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Bitmap.DecodeFile(class System.String,bool)
+   0.0%  System.Linq!System.Linq.Enumerable.SkipIterator(class System.Collections.Generic.IEnumerable`1<!!0>,int32)
+   0.0%  System.Private.CoreLib!System.Text.StringBuilder.AppendWithExpansion(wchar&,int32)
+   0.0%  System.Private.CoreLib!System.Diagnostics.Stopwatch.GetRawElapsedTicks()
+   0.0%  DrawingBenchmarks!DrawingBenchmarks.Sd.SaveJpeg(class System.Drawing.Image,class System.IO.Stream,int64)
+   0.0%  System.Private.CoreLib!System.Number.NumberToFloat(value class NumberBuffer&)
+   0.0%  System.Private.CoreLib!System.Buffers.SharedArrayPool`1+Partitions[System.Single].TryPop()
+   0.0%  System.Drawing.Managed!System.Drawing.Imaging.ImageCodecInfo.GetImageDecoders()
+   0.0%  System.Drawing.Managed!System.Drawing.Image.SaveCore(class System.IO.Stream,class System.Drawing.Imaging.ImageCodecInfo,class System.Drawing.Imaging.EncoderParameters,bool)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ReadScan(value class System.ReadOnlySpan`1<unsigned int8>,int32)
+   0.0%  DrawingBenchmarks!DrawingBenchmarks.Program.Check(class System.String,class System.Collections.Generic.List`1<class System.String>)
+   0.0%  System.Drawing.Managed!System.Drawing.Image.ReadForDecode(class System.IO.Stream,bool,class System.Drawing.Imaging.DecodedImageData&)
+   0.0%  DrawingBenchmarks!DrawingBenchmarks.Setup.SingleThreaded()
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeScan(class System.Drawing.Engine.Codecs.Jpeg.JpegFrame,class System.Drawing.Engine.Codecs.Jpeg.JpegComponent[],int32,int3
+
+## Inclusive time (System.Drawing only)
+  98.1%  DrawingBenchmarks!DrawingBenchmarks.Sd.SaveJpeg(class System.Drawing.Image,class System.IO.Stream,int64)
+  98.0%  System.Drawing.Managed!System.Drawing.Image.SaveCore(class System.IO.Stream,class System.Drawing.Imaging.ImageCodecInfo,class System.Drawing.Imaging.EncoderParameters,bool)
+  98.0%  System.Drawing.Managed!System.Drawing.Imaging.ImageCodecs.Encode(class System.Drawing.Engine.Pixels.PixelBuffer,class System.Collections.Generic.IReadOnlyList`1<value class System.Drawing.Engine.Codec
+  98.0%  System.Drawing.Managed!System.Drawing.Imaging.ImageCodecs.EncodeJpeg(class System.Drawing.Engine.Pixels.PixelBuffer,class System.Collections.Generic.IReadOnlyList`1<value class System.Drawing.Engine.C
+  98.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Encode(class System.Drawing.Engine.Pixels.PixelBuffer,class System.IO.Stream,class System.Drawing.Engine.Codecs.Jpeg.JpegEncoderOpt
+  97.9%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Encode(class System.Drawing.Engine.Pixels.PixelBuffer,class System.Drawing.Engine.Codecs.Jpeg.JpegEncoderOptions,class System.Colle
+  64.3%  System.Drawing.Managed!System.Drawing.Image.Save(class System.IO.Stream,class System.Drawing.Imaging.ImageCodecInfo,class System.Drawing.Imaging.EncoderParameters)
+  40.6%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegForwardDct.TransformBand(class Plane,value class System.ReadOnlySpan`1<unsigned int16>,class EncoderComponent,int32)
+  39.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.EncodeScan(class EntropyWriter,class EncoderComponent[],int32,int32,int32)
+  35.8%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder+EntropyWriter.Block(class EncoderComponent,int32)
+  15.3%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.FillBand(class System.Drawing.Engine.Pixels.PixelBuffer,int32,class Plane,class Plane,class Plane,unsigned int8[])
+  15.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoderKernels.BgrToYCbCr(value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.Span`1<float32>,value class System.Span
+   2.3%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder.Downsample(class Plane,class Plane,int32,int32)
+   2.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoderKernels.Downsample2(value class System.ReadOnlySpan`1<float32>,value class System.ReadOnlySpan`1<float32>,value class System.Span`1<
+   1.3%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ParseSegments()
+   1.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ReadScan(value class System.ReadOnlySpan`1<unsigned int8>,int32)
+   1.1%  DrawingBenchmarks!DrawingBenchmarks.Sd.Touch(class System.Drawing.Bitmap)
+   1.1%  System.Drawing.Managed!System.Drawing.Bitmap.LockBits(value class System.Drawing.Rectangle,value class System.Drawing.Imaging.ImageLockMode,value class System.Drawing.Imaging.PixelFormat)
+   1.1%  System.Drawing.Managed!System.Drawing.Bitmap.LockBits(value class System.Drawing.Rectangle,value class System.Drawing.Imaging.ImageLockMode,value class System.Drawing.Imaging.PixelFormat,class System.
+   1.1%  System.Drawing.Managed!System.Drawing.Image.RasterForLock(bool)
+   1.1%  System.Drawing.Managed!System.Drawing.Image.get_CurrentRaster()
+   1.1%  System.Drawing.Managed!System.Drawing.Image.CreateRaster()
+   1.1%  System.Drawing.Managed!System.Drawing.Imaging.DeferredJpeg.Decode(int32)
+   1.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.DecodePixels(unsigned int8[],int32,class System.Drawing.Engine.Codecs.CodecLimits,class System.Drawing.Engine.Codecs.Jpeg.JpegHeade
+   1.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.Run()
+   1.0%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeScan(class System.Drawing.Engine.Codecs.Jpeg.JpegFrame,class System.Drawing.Engine.Codecs.Jpeg.JpegComponent[],int32,int3
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeMcu(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent[],int32,int32)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeBlock(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent,int32,int32)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegScanDecoder.DecodeSequential(class System.Drawing.Engine.Codecs.Jpeg.JpegComponent,int32,int32)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegEncoder+Plane..ctor(int32,int32)
+   0.3%  System.Drawing.Managed!System.Drawing.Bitmap..ctor(class System.String)
+   0.3%  System.Drawing.Managed!System.Drawing.Bitmap..ctor(class System.String,bool)
+   0.3%  System.Drawing.Managed!System.Drawing.Bitmap.DecodeFile(class System.String,bool)
+   0.2%  System.Drawing.Managed!System.Drawing.Image.ReadForDecode(class System.IO.Stream,bool,class System.Drawing.Imaging.DecodedImageData&)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.Allocate(int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Imaging.ImageCodecs.DecodePooledJpeg(unsigned int8[],int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.ReadHeader(unsigned int8[],int32,class System.Drawing.Engine.Codecs.CodecLimits)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder.RunHeader()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder+LineWriter.StartLine(int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Codecs.Jpeg.JpegDecoder+LineWriter.ConvertThrough(int32)

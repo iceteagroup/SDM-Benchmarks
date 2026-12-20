@@ -1,0 +1,85 @@
+total 15096 (milliseconds), thread Thread (18607)
+
+## Self time
+  65.4%  System.Private.CoreLib!System.Buffer._ZeroMemory(unsigned int8&,unsigned int)
+   8.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Sweep(value class System.Drawing.Engine.Geometry.FillRule,value class System.Drawing.Rectangle,float32,!!0&)
+   5.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AccumulateSubRow(int32,int32&,int32&)
+   5.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.EmitRow(int32,int32,int32,!!0&)
+   4.7%  System.Drawing.Managed!System.Drawing.Drawing2D.GraphicsPath.CopyTo(class System.Drawing.Engine.Geometry.PathGeometry)
+   3.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.BlendCoverage(value class System.Span`1<unsigned int32>,value class System.ReadOnlySpan`1<unsigned int32>,unsigned int32,value class Syste
+   1.3%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Join(int32,int32,int32,float64,bool)
+   1.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.OrderByActivation(int64,int64,float32)
+   1.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipSpan(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.8%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.MergeNewEdges(int32,int32,int32,float64)
+   0.8%  DrawingBenchmarks!DrawingBenchmarks.DrawShapes.SystemDrawing()
+   0.5%  System.Private.CoreLib!System.SpanHelpers.Fill(!!0&,unsigned int,!!0)
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AddContour(value class System.ReadOnlySpan`1<value class System.Drawing.PointF>)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Ribbon(float64[],float64[],int32,bool,value class System.Drawing.Engine.Geometry.CapStyle,value class System.Drawing.Engine.Geometry.CapSt
+   0.2%  System.Private.CoreLib!System.Reflection.RuntimeModule.GetTypes()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.SpanCore(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.PathFlattener.ToPolylines(class System.Drawing.Engine.Geometry.PathGeometry,value class System.Numerics.Matrix3x2&,float32,class System.Drawing.En
+   0.1%  System.Private.CoreLib!System.Diagnostics.Stopwatch.get_Elapsed()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor+Sink.Span(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Dedupe(float64[],float64[],int32,bool,float64)
+   0.1%  System.Private.CoreLib!System.Buffer.Memmove(unsigned int8&,unsigned int8&,unsigned int)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.TargetRow(int32)
+   0.1%  System.Private.CoreLib!System.Number.<TryFormatUInt64>g__TryFormatUInt64Slow|48_0(unsigned int64,value class System.ReadOnlySpan`1<wchar>,class System.IFormatProvider,value class System.Span`1<!!0>,in
+   0.1%  System.Linq!System.Linq.Enumerable.Select(class System.Collections.Generic.IEnumerable`1<!!0>,class System.Func`2<!!0,!!1>)
+   0.0%  System.Drawing.Managed!System.Drawing.Graphics.StrokeGeometry(class System.Drawing.Pen,class System.Drawing.Engine.Geometry.PathGeometry)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelSpan(value class System.Span`1<unsigned int32>,int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.0%  System.Private.CoreLib!System.Collections.Generic.Dictionary`2[System.__Canon,System.__Canon].Initialize(int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Init(class System.Drawing.Engine.Geometry.PenDescription,float64,value class System.Numerics.Matrix3x2&,float64,float64,class System.Drawi
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.EndContour()
+   0.0%  ?!?
+   0.0%  System.Private.CoreLib!System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted(!!0,class System.String)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillSolid(value class System.Span`1<unsigned int8>,value class System.Drawing.Engine.Pixels.PixelLayout,int32,int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.AddScaled(value class System.Span`1<unsigned int32>,unsigned int32,unsigned int32)
+   0.0%  System.Private.CoreLib!System.RuntimeType.SplitName(class System.String,class System.String&,class System.String&)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.RunCore(int32,int32,int32,unsigned int8)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.SetBands(float64)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.BezierFlattener.Flatten(value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.Drawing.PointF,value class System.D
+   0.0%  System.Private.CoreLib!System.Collections.Generic.GenericArraySortHelper`2[System.Double,System.Int32].IntroSort(value class System.Span`1<!0>,value class System.Span`1<!1>,int32)
+   0.0%  System.Private.CoreLib!System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(class System.Object,value class System.Reflection.BindingFlags)
+
+## Inclusive time (System.Drawing only)
+  90.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Sweep(value class System.Drawing.Engine.Geometry.FillRule,value class System.Drawing.Rectangle,float32,!!0&)
+  66.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.OrderByActivation(int64,int64,float32)
+   9.7%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.EmitRow(int32,int32,int32,!!0&)
+   6.7%  System.Drawing.Managed!System.Drawing.Graphics.DrawBezier(class System.Drawing.Pen,float32,float32,float32,float32,float32,float32,float32,float32)
+   5.7%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillFigures(class System.Drawing.Engine.Geometry.Polylines,value class System.Drawing.Engine.Geometry.FillRule,bool,float32)
+   5.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AccumulateSubRow(int32,int32&,int32&)
+   4.7%  System.Drawing.Managed!System.Drawing.Drawing2D.GraphicsPath.CopyTo(class System.Drawing.Engine.Geometry.PathGeometry)
+   4.5%  System.Drawing.Managed!System.Drawing.Graphics.DrawPathCore(class System.Drawing.Pen,class System.Drawing.Drawing2D.GraphicsPath)
+   4.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.EmitSpan(int32,int32,int32,unsigned int8[],!!0&,int32)
+   4.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipSpan(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   3.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.Rasterize(class System.Drawing.Engine.Geometry.Polylines,value class System.Drawing.Engine.Geometry.FillRule,value class Syste
+   3.8%  System.Drawing.Managed!System.Drawing.Graphics.StrokeGeometry(class System.Drawing.Pen,class System.Drawing.Engine.Geometry.PathGeometry)
+   3.8%  System.Drawing.Managed!System.Drawing.Graphics.StrokeGeometryCore(class System.Drawing.Engine.Geometry.PenDescription,class System.Drawing.Brush,class System.Drawing.Engine.Geometry.PathGeometry)
+   3.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.BlendCoverage(value class System.Span`1<unsigned int32>,value class System.ReadOnlySpan`1<unsigned int32>,unsigned int32,value class Syste
+   1.9%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.StrokeFigure(bool)
+   1.9%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Ribbon(float64[],float64[],int32,bool,value class System.Drawing.Engine.Geometry.CapStyle,value class System.Drawing.Engine.Geometry.CapSt
+   1.3%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Join(int32,int32,int32,float64,bool)
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.MergeNewEdges(int32,int32,int32,float64)
+   0.8%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+   0.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.Clear(unsigned int32)
+   0.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangleCore(value class System.Drawing.Rectangle)
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Raster.SupersampleRasterizer.AddContour(value class System.ReadOnlySpan`1<value class System.Drawing.PointF>)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor+Sink.Span(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.SpanCore(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelSpan(value class System.Span`1<unsigned int32>,int32,int32,value class System.ReadOnlySpan`1<unsigned int8>)
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Stroke(class System.Drawing.Engine.Geometry.PathGeometry,class System.Drawing.Engine.Geometry.PenDescription,value class System.Numerics.M
+   0.2%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.OutlineCore(class System.Drawing.Engine.Geometry.PathGeometry,class System.Drawing.Engine.Geometry.PenDescription,value class System.Numer
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.PathFlattener.ToPolylines(class System.Drawing.Engine.Geometry.PathGeometry,value class System.Numerics.Matrix3x2&,float32,class System.Drawing.En
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.RunCore(int32,int32,int32,unsigned int8)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.TargetRow(int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Dedupe(float64[],float64[],int32,bool,float64)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.EndContour()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Init(class System.Drawing.Engine.Geometry.PenDescription,float64,value class System.Numerics.Matrix3x2&,float64,float64,class System.Drawi
+   0.1%  System.Drawing.Managed!System.Drawing.Graphics.Clear(value class System.Drawing.Color)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangle(value class System.Drawing.Rectangle,unsigned int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.Rent(class System.Drawing.Engine.Geometry.PenDescription,float64,value class System.Numerics.Matrix3x2&,float64,float64,class System.Drawi
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillSolid(value class System.Span`1<unsigned int8>,value class System.Drawing.Engine.Pixels.PixelLayout,int32,int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.KernelRun(value class System.Span`1<unsigned int32>,int32,int32,unsigned int8)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.AddScaled(value class System.Span`1<unsigned int32>,unsigned int32,unsigned int32)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Geometry.Stroker.SetBands(float64)

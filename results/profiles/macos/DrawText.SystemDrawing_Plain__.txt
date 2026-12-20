@@ -1,0 +1,85 @@
+total 15147 (milliseconds), thread Thread (17509)
+
+## Self time
+  36.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.GlyphMaskCache.GetStrike(value class System.Drawing.Engine.Text.Layout.GlyphStrikeKey&)
+  17.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.SolidOverMask128(value class System.Span`1<unsigned int8>,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.
+   9.2%  System.Private.CoreLib!System.SpanHelpers.Fill(!!0&,unsigned int,!!0)
+   6.9%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextGeometry.BuildMaskedFill(class System.Drawing.Engine.Text.Layout.TextLayout,value class System.Numerics.Matrix3x2&,value class System.Nulla
+   6.7%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Analyze()
+   4.5%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.PlaceLine(int32,value class Line&,float32,float32)
+   3.7%  System.Drawing.Managed!System.Drawing.Graphics.DrawString(class System.String,class System.Drawing.Font,class System.Drawing.Brush,value class System.Drawing.RectangleF,class System.Drawing.StringForm
+   3.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.BlendMask(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,int32,value class System.ReadOnlySpan`1<int16>,value class S
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.MeasureRun(int32,int32,float32)
+   1.5%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.AdvanceUnits(class System.Drawing.Engine.Text.Layout.LayoutFace,int32)
+   1.0%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Measure()
+   0.9%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangleCore(value class System.Drawing.Rectangle)
+   0.8%  ?!?
+   0.8%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.PrepareText()
+   0.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Run(class System.String,value class System.Drawing.Engine.Text.Layout.LayoutFont&,value class System.Drawing.RectangleF,class System
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.BreakLines()
+   0.5%  System.Drawing.Managed!System.Drawing.Graphics.FillGlyphMasks(class System.Drawing.Brush,class System.Collections.Generic.IReadOnlyList`1<value class System.Drawing.Engine.Text.Layout.GlyphPlacement>,
+   0.5%  System.Drawing.Managed!System.Drawing.Graphics.FillColorGlyphs(class System.Drawing.Brush,class System.Drawing.Engine.Text.Layout.TextGeometry,value class System.Numerics.Matrix3x2&)
+   0.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.SolidOverMask(value class System.Span`1<unsigned int8>,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.Rea
+   0.2%  System.Private.CoreLib!System.SpanHelpers.ClearWithReferences(int&,unsigned int)
+   0.2%  System.Private.CoreLib!Interop+Sys.GetGroups(int32,unsigned int32*)
+   0.2%  System.Private.CoreLib!System.Diagnostics.Stopwatch.get_Elapsed()
+   0.2%  System.Drawing.Managed!System.Drawing.Image.get_CurrentRaster()
+   0.2%  System.Private.CoreLib!System.Array.Clear(class System.Array,int32,int32)
+   0.1%  DrawingBenchmarks!DrawingBenchmarks.DrawText.SystemDrawing()
+   0.1%  System.Private.CoreLib!Interop+Sys.LStat(unsigned int8&,value class FileStatus&)
+   0.1%  System.Private.CoreLib!System.Reflection.RuntimeModule.GetTypes()
+   0.1%  DrawingBenchmarks!DrawingBenchmarks.Program.Check(class System.String,class System.Collections.Generic.List`1<class System.String>)
+   0.1%  System.Private.CoreLib!System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(class System.Object,value class System.Reflection.BindingFlags)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.BreakParagraph(int32,int32,int32,bool,int32)
+   0.1%  System.Private.CoreLib!System.Collections.Generic.ArraySortHelper`1[System.Int32]..cctor()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.TargetRow(int32)
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.SystemFonts.Build(class System.Collections.Generic.IEnumerable`1<class System.String>,class System.Collections.Generic.IEnumerable`1<class Sy
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Place()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.FontDirectories.GetSystemDirectories()
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.GlyfTable.Load(int32,class System.Drawing.Engine.Text.OpenType.GlyphPoints,int32,int32&,class System.Drawing.Engine.Text.OpenType.GvarTable,c
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.OpenTypeFace..ctor(class System.Drawing.Engine.Text.OpenType.FontData,int32,int32)
+   0.0%  DrawingBenchmarks!DrawingBenchmarks.Program.Main(class System.String[])
+   0.0%  System.Private.CoreLib!System.Collections.Generic.Dictionary`2[System.__Canon,System.Drawing.Text.FontRegistry+Alias]..ctor(class System.Collections.Generic.IEqualityComparer`1<!0>)
+   0.0%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.IsSimpleText()
+
+## Inclusive time (System.Drawing only)
+  87.3%  System.Drawing.Managed!System.Drawing.Graphics.DrawString(class System.String,class System.Drawing.Font,class System.Drawing.Brush,value class System.Drawing.RectangleF,class System.Drawing.StringForm
+  43.2%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextGeometry.BuildMaskedFill(class System.Drawing.Engine.Text.Layout.TextLayout,value class System.Numerics.Matrix3x2&,value class System.Nulla
+  36.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.GlyphMaskCache.GetStrike(value class System.Drawing.Engine.Text.Layout.GlyphStrikeKey&)
+  21.8%  System.Drawing.Managed!System.Drawing.Graphics.FillGlyphMasks(class System.Drawing.Brush,class System.Collections.Generic.IReadOnlyList`1<value class System.Drawing.Engine.Text.Layout.GlyphPlacement>,
+  21.1%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.BlendMask(int32,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,int32,value class System.ReadOnlySpan`1<int16>,value class S
+  18.0%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.SolidOverMask(value class System.Span`1<unsigned int8>,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.Rea
+  17.6%  System.Drawing.Managed!System.Drawing.Engine.Raster.PixelMath.SolidOverMask128(value class System.Span`1<unsigned int8>,int32,value class System.ReadOnlySpan`1<unsigned int8>,int32,value class System.
+  17.4%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Run(class System.String,value class System.Drawing.Engine.Text.Layout.LayoutFont&,value class System.Drawing.RectangleF,class System
+  10.4%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.Clear(unsigned int32)
+  10.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangleCore(value class System.Drawing.Rectangle)
+   8.3%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Analyze()
+   6.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Place()
+   4.5%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.PlaceLine(int32,value class Line&,float32,float32)
+   2.7%  System.Drawing.Managed!System.Drawing.Graphics.DrawString(class System.String,class System.Drawing.Font,class System.Drawing.Brush,float32,float32)
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.MeasureLine(value class Line&)
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.MeasureRun(int32,int32,float32)
+   1.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.AdvanceUnits(class System.Drawing.Engine.Text.Layout.LayoutFace,int32)
+   1.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Measure()
+   0.8%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.PrepareText()
+   0.6%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.BreakLines()
+   0.6%  System.Drawing.Managed!System.Drawing.FontFamily..ctor(class System.String)
+   0.6%  System.Drawing.Managed!System.Drawing.FontFamily..ctor(class System.String,class System.Drawing.Text.FontCollection)
+   0.6%  System.Drawing.Managed!System.Drawing.FontFamily..ctor(class System.String,class System.Drawing.Engine.Text.OpenType.FontCollectionIndex,bool)
+   0.6%  System.Drawing.Managed!System.Drawing.Text.FontRegistry.ResolveInstalled(class System.String)
+   0.6%  System.Drawing.Managed!System.Drawing.Text.InstalledFonts.get_Index()
+   0.5%  System.Drawing.Managed!System.Drawing.Text.InstalledFonts.Build()
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.SystemFonts.get_Index()
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.SystemFonts.BuildInstalled()
+   0.5%  System.Drawing.Managed!System.Drawing.Graphics.FillColorGlyphs(class System.Drawing.Brush,class System.Drawing.Engine.Text.Layout.TextGeometry,value class System.Numerics.Matrix3x2&)
+   0.5%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.SystemFonts.Build(class System.Collections.Generic.IEnumerable`1<class System.String>,class System.Collections.Generic.IEnumerable`1<class Sy
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Text.OpenType.FontIndexCache.Stamp(class System.String)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.ClipRun(int32,int32,int32,unsigned int8)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Raster.Compositor.FillRectangle(value class System.Drawing.Rectangle,unsigned int32)
+   0.3%  System.Drawing.Managed!System.Drawing.Graphics.Clear(value class System.Drawing.Color)
+   0.3%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextGeometry.Return(class System.Drawing.Engine.Text.Layout.TextGeometry)
+   0.2%  System.Drawing.Managed!System.Drawing.Graphics.GetCompositor(float32)
+   0.2%  System.Drawing.Managed!System.Drawing.Image.get_CurrentRaster()
+   0.1%  System.Drawing.Managed!System.Drawing.Engine.Text.Layout.TextLayout.Return(class System.Drawing.Engine.Text.Layout.TextLayout)
+   0.1%  System.Drawing.Managed!System.Drawing.Text.TextLayoutBridge.CreateLayoutFont(class System.Drawing.Font,float32)
+   0.1%  System.Drawing.Managed!System.Drawing.Font.get_Face()
