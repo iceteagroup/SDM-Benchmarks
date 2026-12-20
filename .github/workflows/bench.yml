@@ -1,0 +1,205 @@
+# One benchmark round: SDM (the prebuilt DLL in bench/lib/sdm), GDI+ and the comparators on Windows, SDM and
+# SkiaSharp on Linux x64, Linux ARM64 and macOS. Each job uploads its reports; the publish job commits them into
+# results/reports/<platform>/ on main, so a round needs no artifact download.
+#
+# Runs by hand (Actions tab, optional suite list) and on a push to main that changes the SDM DLL (BUILD.txt) or
+# this workflow.
+name: bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      suites:
+        description: Suites to run (space-separated; empty = all)
+        required: false
+        default: ""
+      publish:
+        description: Commit the reports into results/reports on main
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - bench/lib/sdm/BUILD.txt
+      - .github/workflows/bench.yml
+
+concurrency:
+  group: bench
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DEFAULT_SUITES: LoadResizeSave JpegEncode JpegDecode FillPolygon DrawText DrawShapes MapRender UiFrame Processing GaussianBlur DetectEdges Throughput
+
+jobs:
+  run:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            runners: sdmdll gdiplus comparators
+            baseline: GDI+
+          - platform: linux-x64
+            os: ubuntu-latest
+            runners: sdmdll comparators
+            baseline: SkiaSharp
+          - platform: linux-arm64
+            os: ubuntu-24.04-arm
+            runners: sdmdll comparators
+            baseline: SkiaSharp
+          - platform: macos
+            os: macos-latest
+            runners: sdmdll comparators
+            baseline: SkiaSharp
+    defaults:
+      run:
+        shell: bash
+    env:
+      BENCH_INPUTS: ${{ github.workspace }}/bench/inputs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fonts (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-dejavu-core fontconfig
+
+      - name: Inputs cache
+        uses: actions/cache@v4
+        with:
+          path: bench/inputs
+          key: bench-inputs-${{ hashFiles('bench/prepare.py') }}
+
+      - name: Prepare inputs
+        run: |
+          python -m pip install --quiet Pillow
+          python bench/prepare.py bench/inputs
+
+      - name: Build runners
+        run: |
+          for t in ${{ matrix.runners }}; do
+            dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=$t
+          done
+
+      - name: Meta
+        run: |
+          out=out; mkdir -p $out
+          python - "$out/meta.txt" <<'EOF'
+          import os, platform, subprocess, sys
+          def sh(cmd):
+              try: return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+              except Exception: return ""
+          system = platform.system()
+          if system == "Windows":
+              cpu = sh('powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).Name"')
+              os_name = sh('powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).Caption"') + " " + platform.version()
+          elif system == "Darwin":
+              cpu = sh("sysctl -n machdep.cpu.brand_string")
+              os_name = "macOS " + platform.mac_ver()[0]
+          else:
+              cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "") or sh("lscpu | sed -n 's/^Model name:[ ]*//p'")
+              os_name = sh(". /etc/os-release && echo $PRETTY_NAME")
+          sdm = open("bench/lib/sdm/BUILD.txt").read().split("\n")
+          sdm = ", ".join(l.strip() for l in sdm if l.startswith(("branch", "commit")))
+          lines = [
+              f"commit:  {os.environ['GITHUB_SHA']}",
+              f"run:     {os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              f"machine: {cpu}, {os.cpu_count()} logical cores, {os_name} ({platform.machine()})",
+              f"sdm:     bench/lib/sdm ({sdm})",
+              f"dotnet:  {sh('dotnet --version')}",
+          ]
+          open(sys.argv[1], "w").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          EOF
+
+      - name: Run suites
+        run: |
+          suites="${{ github.event.inputs.suites }}"; suites="${suites:-$DEFAULT_SUITES}"
+          for s in $suites; do
+            for t in ${{ matrix.runners }}; do
+              dll=bench/bin/$t/Release/net8.0/DrawingBenchmarks.dll
+              case $t in
+                sdmdll) label="SDM new"; filter="*.$s.*" ;;
+                gdiplus) label="GDI+"; filter="*.$s.*" ;;
+                comparators) label="Comparators"
+                  # Unix: SkiaSharp only, as in the earlier rounds (no Magick.NET, NetVips or MagicScaler there).
+                  if [ "$RUNNER_OS" = Windows ]; then filter="*.$s.*"; else filter="*.$s.SkiaSharp*"; fi ;;
+              esac
+              echo "::group::$s / $label"
+              dotnet $dll run --label "$label" --out "out/parts/$s-$t" "$filter" || echo "::warning::$s / $label exited with $?"
+              echo "::endgroup::"
+            done
+          done
+
+      - name: Report
+        run: |
+          dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out out --baseline "${{ matrix.baseline }}" --meta out/meta.txt $(find out/parts -name 'results-*.json')
+
+      - name: Memory suite (Windows)
+        if: runner.os == 'Windows' && github.event.inputs.suites == ''
+        run: |
+          for t in ${{ matrix.runners }}; do
+            case $t in sdmdll) label="SDM new" ;; gdiplus) label="GDI+" ;; comparators) label="Comparators" ;; esac
+            dotnet bench/bin/$t/Release/net8.0/DrawingBenchmarks.dll memory --label "$label" --out "out/memory/$t" --meta out/meta.txt || echo "::warning::memory $label exited with $?"
+          done
+          dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll memory-report --out out --meta out/meta.txt $(find out/memory -maxdepth 2 -name 'memory-*.json')
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-${{ matrix.platform }}
+          path: out/
+          if-no-files-found: warn
+
+  publish:
+    needs: run
+    if: always() && (github.event_name == 'push' || github.event.inputs.publish == 'true') && github.event.inputs.suites == ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Commit the reports
+        run: |
+          for p in windows linux-x64 linux-arm64 macos; do
+            src=artifacts/bench-$p
+            [ -f "$src/report.md" ] || { echo "::warning::no report for $p"; continue; }
+            mkdir -p results/reports/$p
+            cp "$src/report.md" results/reports/$p/report.md
+            [ -f "$src/memory-report.md" ] && cp "$src/memory-report.md" results/reports/$p/memory-report.md
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/reports
+          if git diff --cached --quiet; then echo "No report changed"; exit 0; fi
+          git commit -m "results: benchmark round of ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 10)); git pull --rebase origin main
+          done
+          exit 1

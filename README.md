@@ -39,13 +39,11 @@ Linux x64/ARM64, macOS, Android and iOS.
   - `android/`: the Android app, plus a desktop host that runs the same cases.
 - `wasm/`: 13 drawing scenarios run with GDI+, SDM on native .NET and SDM compiled to WebAssembly (AOT) in headless
   Chromium; `run.ps1` runs all three on one Windows machine and writes `out/report.md`. `lib/sdm/` is its own SDM DLL.
-- `.github/workflows/`: the CI jobs. Each uploads its report as an artifact.
-  - `bench-windows.yml`: SDM, GDI+ and the other libraries, plus the memory suite.
-  - `bench-unix.yml`: Linux x64, Linux ARM64 and macOS.
-  - `bench-android.yml`: an Android emulator, in four build configurations.
-  - `bench-direct2d.yml`: SDM, GDI+ and Direct2D on one Windows runner (WARP, no GPU there).
-  - `bench-wpf.yml`: UiFrame and the Throughput UI workloads for SDM, GDI+, Direct2D (WARP) and WPF (software).
-  - `bench-wasm.yml`: `wasm/run.ps1`: GDI+ vs SDM native vs SDM WebAssembly AOT in Chromium, with a screenshot.
+- `.github/workflows/bench.yml`: one benchmark round on GitHub's runners: SDM (`bench/lib/sdm`), GDI+ and the
+  comparators on Windows (plus the memory suite), SDM and SkiaSharp on Linux x64, Linux ARM64 and macOS. Its publish
+  job commits each `report.md` (and the Windows `memory-report.md`) into `results/reports/<platform>/` on main. It runs
+  on a push to main that changes `bench/lib/sdm/BUILD.txt` or the workflow, or by hand with an optional suite list
+  (a partial run is not published). Direct2D, WPF, Android, iOS and WebAssembly have no workflow yet.
 - `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
   SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.
@@ -55,11 +53,9 @@ Linux x64/ARM64, macOS, Android and iOS.
 1. Build SDM in Release (`dotnet build -c Release -f net8.0 System.Drawing.Managed.csproj`) and copy
    `System.Drawing.Managed.dll` and its culture folders (`de`, `es`, `fr`, `it`, `pt`, `tr`) into `bench/lib/sdm/`.
    Update `BUILD.txt`.
-2. Push.
-   - A change under `bench/` starts the Windows job. The Linux/macOS and Android jobs start when their workflow file
-     changes (Android also on `bench/android/**`).
-   - All three can also be started by hand from the Actions tab.
-3. Download the artifacts and copy the `report.md` files (and the Windows `memory-report.md`) into `results/reports/`.
+2. Push to main. The change to `BUILD.txt` starts `bench.yml` (or start it by hand from the Actions tab).
+3. When the run ends, its publish job commits the reports into `results/reports/`; update `results/README.md` and the
+   images by hand.
 
 To run locally: `python bench/prepare.py bench/inputs`, then build the runner, for example
 `dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll`, and run
