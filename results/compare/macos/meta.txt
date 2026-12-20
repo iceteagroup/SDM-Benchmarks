@@ -1,0 +1,5 @@
+commit:  de283b7e783d7c5f6076e68e3da1679556cd2994
+run:     https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50670353859
+machine: Apple M1 (Virtual), 3 cores, Darwin (arm64)
+sdm:     baseline 'SDM main' and 'SDM gpu' (ref main: 5d24eff;ref gpu: 12bbd09)
+dotnet:  11.0.101
