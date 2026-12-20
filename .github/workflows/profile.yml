@@ -80,8 +80,8 @@ jobs:
             [ -n "$c" ] || continue
             slug=$(echo "$c" | tr -c 'A-Za-z0-9.-' '_')
             # Timing: one timed operation after 20 untimed ones.
-            BENCH_REPEAT=20 dotnet $dll check "$c" | grep -E '^(ok|FAIL)' >> $out/README.txt || true
-            BENCH_REPEAT=100000 ~/.dotnet/tools/dotnet-trace collect --format speedscope -o $out/$slug.nettrace -- dotnet $dll loop --seconds 15 "$c" > /dev/null 2>&1 || true
+            BENCH_REPEAT=20 BENCH_REPEAT_SECONDS=10 dotnet $dll check "$c" | grep -E '^(ok|FAIL)' >> $out/README.txt || true
+            BENCH_REPEAT=1000000 BENCH_REPEAT_SECONDS=15 ~/.dotnet/tools/dotnet-trace collect --format speedscope -o $out/$slug.nettrace -- dotnet $dll check "$c" > /dev/null 2>&1 || true
             if [ -f $out/$slug.speedscope.json ]; then
               python tools/profile-summary.py $out/$slug.speedscope.json 40 > $out/$slug.txt || true
             fi

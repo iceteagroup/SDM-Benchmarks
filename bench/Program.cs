@@ -282,9 +282,11 @@ public static class Program
 						Invoke<GlobalSetupAttribute>(type, instance, method.Name);
 
 						// BENCH_REPEAT: extra untimed operations before the timed one (loop under a profiler: the samples then
-						// come from the operation, not from the set-up).
+						// come from the operation, not from the set-up), for at most BENCH_REPEAT_SECONDS.
 						int repeat = int.TryParse(Environment.GetEnvironmentVariable("BENCH_REPEAT"), out int r) && r > 1 ? r : 1;
-						for (int i = 0; i < repeat; i++)
+						double seconds = double.TryParse(Environment.GetEnvironmentVariable("BENCH_REPEAT_SECONDS"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double sec) && sec > 0 ? sec : double.MaxValue;
+						var repeatClock = Stopwatch.StartNew();
+						for (int i = 0; i < repeat && (i == 0 || repeatClock.Elapsed.TotalSeconds < seconds); i++)
 						{
 							method.Invoke(instance, null);
 						}
