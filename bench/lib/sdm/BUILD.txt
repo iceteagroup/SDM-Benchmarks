@@ -1,5 +1,5 @@
 System.Drawing.Managed (new SDM, clean-room engine)
-branch: 4.2
-commit: 39d5e45
+branch: main
+commit: 5d24eff
 build: dotnet build -c Release -f net8.0
-sha256: 9dc2c124554c7037754a39a9c80513f6f4bafaea061fa48f57352a7bd80d8303
+sha256: 890f8400ab8ad5bfea87829b517f18237c39419e292e79ba26c242704fcadbf6
