@@ -1,0 +1,158 @@
+# Compares two System.Drawing.Managed refs on the same runner: each is built from source, the benchmark suites run
+# against both (and SkiaSharp), and the report, with the first ref as the baseline, is committed into
+# results/compare/<platform>/. The refs are the first two lines of tools/compare-refs.txt (baseline first).
+name: compare
+
+on:
+  workflow_dispatch:
+    inputs:
+      suites:
+        description: "Suites to run (space-separated); empty runs the default list"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - tools/compare-refs.txt
+      - .github/workflows/compare.yml
+
+concurrency:
+  group: compare
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DEFAULT_SUITES: LoadResizeSave JpegEncode JpegDecode FillPolygon DrawText DrawShapes MapRender UiFrame Processing GaussianBlur DetectEdges Throughput
+
+jobs:
+  run:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-arm64, os: ubuntu-24.04-arm }
+          - { platform: macos, os: macos-latest }
+    defaults:
+      run:
+        shell: bash
+    env:
+      BENCH_INPUTS: ${{ github.workspace }}/bench/inputs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-dejavu-core fontconfig
+      - name: Inputs cache
+        uses: actions/cache@v4
+        with:
+          path: bench/inputs
+          key: bench-inputs-${{ hashFiles('bench/prepare.py') }}
+      - name: Prepare inputs
+        run: |
+          python -m pip install --quiet Pillow
+          python bench/prepare.py bench/inputs
+      - name: Build both refs and the runners
+        run: |
+          refs=($(grep -v '^#' tools/compare-refs.txt | head -2))
+          git clone -q https://github.com/iceteagroup/System.Drawing.Managed sdm
+          mkdir -p out
+          for k in 0 1; do
+            git -C sdm checkout -q "${refs[$k]}"
+            echo "ref ${refs[$k]}: $(git -C sdm rev-parse --short HEAD)" >> out/refs.txt
+            dotnet build sdm/System.Drawing.Managed.csproj -c Release -f net8.0 -o sdm-out/$k
+          done
+          # The runner runs in process: one build, then a copy per ref with that ref's SDM next to it.
+          dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll -p:SdmDll=$PWD/sdm-out/0/System.Drawing.Managed.dll
+          for k in 0 1; do
+            cp -r bench/bin/sdmdll/Release/net8.0 runner-$k
+            cp sdm-out/$k/System.Drawing.Managed.dll runner-$k/
+          done
+          dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=comparators
+          cat out/refs.txt
+      - name: Meta
+        run: |
+          refs=($(grep -v '^#' tools/compare-refs.txt | head -2))
+          if [ "$RUNNER_OS" = macOS ]; then cpu=$(sysctl -n machdep.cpu.brand_string); else cpu=$(lscpu | sed -n 's/^Model name:[ ]*//p' | head -1); fi
+          {
+            echo "commit:  $GITHUB_SHA"
+            echo "run:     $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "machine: $cpu, $(nproc 2>/dev/null || sysctl -n hw.ncpu) cores, $(uname -s) ($(uname -m))"
+            echo "sdm:     baseline 'SDM ${refs[0]}' and 'SDM ${refs[1]}' ($(paste -sd ';' out/refs.txt))"
+            echo "dotnet:  $(dotnet --version)"
+          } > out/meta.txt
+          cat out/meta.txt
+      - name: Run suites
+        run: |
+          refs=($(grep -v '^#' tools/compare-refs.txt | head -2))
+          suites="${{ github.event.inputs.suites }}"; suites="${suites:-$DEFAULT_SUITES}"
+          for s in $suites; do
+            for k in 0 1; do
+              echo "::group::$s / SDM ${refs[$k]}"
+              dotnet runner-$k/DrawingBenchmarks.dll run --label "SDM ${refs[$k]}" --out "out/parts/$s-$k" "*.$s.*" || echo "::warning::$s / ${refs[$k]} exited with $?"
+              echo "::endgroup::"
+            done
+            echo "::group::$s / SkiaSharp"
+            dotnet bench/bin/comparators/Release/net8.0/DrawingBenchmarks.dll run --label "Comparators" --out "out/parts/$s-skia" "*.$s.SkiaSharp*" || echo "::warning::$s / SkiaSharp exited with $?"
+            echo "::endgroup::"
+          done
+      - name: Report
+        run: |
+          refs=($(grep -v '^#' tools/compare-refs.txt | head -2))
+          dotnet runner-0/DrawingBenchmarks.dll report --out out --baseline "SDM ${refs[0]}" --meta out/meta.txt $(find out/parts -name 'results-*.json')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare-${{ matrix.platform }}
+          path: |
+            out/report.md
+            out/meta.txt
+            out/refs.txt
+            out/parts/**/results-*.json
+
+  publish:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Commit the reports
+        run: |
+          mkdir -p results/compare
+          for d in artifacts/compare-*/; do
+            p=$(basename "$d"); p=${p#compare-}
+            [ -f "$d/report.md" ] || continue
+            rm -rf results/compare/$p; mkdir -p results/compare/$p
+            cp "$d/report.md" "$d/meta.txt" "$d/refs.txt" results/compare/$p/ 2>/dev/null || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/compare
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "results: compare (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 10)); git pull --rebase origin main
+          done
+          exit 1
