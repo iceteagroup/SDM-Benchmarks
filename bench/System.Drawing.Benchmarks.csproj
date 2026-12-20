@@ -54,6 +54,9 @@
     <DefineConstants Condition="Exists('$(SdmRoot)Shared/System/Drawing/Imaging/EncoderParameters.cs')">$(DefineConstants);BENCH_ENCODER_PARAMETERS</DefineConstants>
     <!-- The SVG renderer exists only in the new SDM. -->
     <DefineConstants Condition="Exists('$(SdmRoot)Shared/System/Drawing/Svg/SvgDocument.cs')">$(DefineConstants);BENCH_SDM_SVG</DefineConstants>
+    <!-- SDM's effects API (ImageEffects: blur, drop shadow, opacity mask), used by UiFrame's effects in place of the
+         benchmark's own BoxBlur and mask loop; SDM 4.2 builds without it keep those. -->
+    <DefineConstants Condition="Exists('$(SdmRoot)NET/System/Drawing/Imaging/ImageEffects.cs')">$(DefineConstants);BENCH_SDM_EFFECTS</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BenchTarget)' == 'sdm'">
     <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
@@ -68,6 +71,8 @@
   <PropertyGroup Condition="'$(BenchTarget)' == 'sdmdll'">
     <SdmDll Condition="'$(SdmDll)' == ''">$(MSBuildThisFileDirectory)lib/sdm/System.Drawing.Managed.dll</SdmDll>
     <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM;BENCH_ENCODER_PARAMETERS;BENCH_SDM_SVG</DefineConstants>
+    <!-- SDM's effects API (ImageEffects), if the DLL has it: UiFrame uses it in place of the benchmark's BoxBlur and mask loop. -->
+    <DefineConstants Condition="Exists('$(SdmDll)') And $([System.IO.File]::ReadAllText('$(SdmDll)').Contains('ApplyOpacityMask'))">$(DefineConstants);BENCH_SDM_EFFECTS</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BenchTarget)' == 'sdmdll'">
     <PackageReference Include="System.Drawing.Common" Version="8.0.0" ExcludeAssets="compile" />
@@ -146,6 +151,8 @@
     <UseWPF>true</UseWPF>
     <SdmDll Condition="'$(SdmDll)' == ''">$(MSBuildThisFileDirectory)lib/sdm/System.Drawing.Managed.dll</SdmDll>
     <DefineConstants>$(DefineConstants);BENCH_WPF;BENCH_WPF_SDM</DefineConstants>
+    <!-- SDM's effects API (ImageEffects), if the DLL has it: UiFrame uses it in place of the benchmark's BoxBlur and mask loop. -->
+    <DefineConstants Condition="Exists('$(SdmDll)') And $([System.IO.File]::ReadAllText('$(SdmDll)').Contains('ApplyOpacityMask'))">$(DefineConstants);BENCH_SDM_EFFECTS</DefineConstants>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup Condition="'$(BenchTarget)' == 'wpf'">

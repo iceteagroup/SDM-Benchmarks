@@ -844,7 +844,9 @@ public static class FrameStats
 				? "different implementations: Impeller blur mask filter on the offset shape (drop shadow) and SaveLayer backdrop blur filter"
 				: r.Impl.StartsWith("SkiaSharp", StringComparison.Ordinal)
 					? "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop)"
-					: "different implementations: System.Drawing has no blur, so a managed 3-pass box blur on LockBits pixels";
+					: r.Impl.StartsWith("GDI", StringComparison.Ordinal)
+					? "different implementations: GDI+ has no blur, so a managed 3-pass box blur on LockBits pixels"
+					: "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels";
 			r.Note = r.Note == null ? how : r.Note + "; " + how;
 		}
 

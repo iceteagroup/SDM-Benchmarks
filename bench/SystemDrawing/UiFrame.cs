@@ -157,9 +157,12 @@ internal sealed class SdUiWorker : IDisposable
 /// Paints <see cref="UiItem"/>s with System.Drawing: clips and transforms through Graphics.Save/Restore, rounded
 /// rectangles as GraphicsPaths of four arcs, the radial gradient as a PathGradientBrush on the circle, icons with
 /// DrawImage (HighQualityBilinear). Groups (layers) are drawn into an offscreen bitmap and composited with a ColorMatrix
-/// alpha, the standard GDI+ way; the opacity mask multiplies the offscreen pixels by the fade. Shadows and backdrops use
-/// <see cref="BoxBlur"/> (System.Drawing has no blur). Brushes, pens, fonts, paths and offscreen bitmaps are created
-/// once and reused, as a UI framework caches its resources.
+/// alpha, the standard GDI+ way; the opacity mask multiplies the offscreen pixels by the fade. With SDM
+/// (BENCH_SDM_EFFECTS) the mask, the shadows and the backdrop blur use SDM's own effects API
+/// (System.Drawing.Imaging.ImageEffects: ApplyOpacityMask, DropShadow, GaussianBlur), as the comparators use their
+/// libraries' built-in filters; GDI+ has no blur, so its shadows and backdrops use <see cref="BoxBlur"/> and its mask a
+/// per-pixel loop, what a GDI+ application has to do itself. Brushes, pens, fonts, paths and offscreen bitmaps are
+/// created once and reused, as a UI framework caches its resources.
 /// </summary>
 internal sealed class SdUiPainter : IDisposable
 {
@@ -172,6 +175,9 @@ internal sealed class SdUiPainter : IDisposable
 	private readonly Dictionary<UiItem, Brush> gradients = new();
 	private readonly Dictionary<UiItem, (RectangleF Rect, GraphicsPath Path)> paths = new();
 	private readonly Dictionary<UiItem, (Bitmap Bitmap, Graphics G)> offscreen = new();
+#if BENCH_SDM_EFFECTS
+	private readonly Dictionary<UiItem, Brush> masks = new();
+#endif
 	private readonly Stack<object> stack = new();
 	private Graphics g;
 
@@ -301,6 +307,13 @@ internal sealed class SdUiPainter : IDisposable
 			b.Dispose();
 		}
 
+#if BENCH_SDM_EFFECTS
+		foreach (var m in this.masks.Values)
+		{
+			m.Dispose();
+		}
+
+#endif
 		this.atlas.Dispose();
 	}
 
@@ -348,7 +361,7 @@ internal sealed class SdUiPainter : IDisposable
 		var bitmap = this.offscreen[it].Bitmap;
 		if (it.Mask)
 		{
-			ApplyMask(bitmap);
+			ApplyMask(it, bitmap);
 		}
 
 		using var attributes = new ImageAttributes();
@@ -356,8 +369,21 @@ internal sealed class SdUiPainter : IDisposable
 		this.g.DrawImage(bitmap, new Rectangle((int)it.X, (int)it.Y, bitmap.Width, bitmap.Height), 0, 0, bitmap.Width, bitmap.Height, GraphicsUnit.Pixel, attributes);
 	}
 
+#if BENCH_SDM_EFFECTS
+	/// <summary>Multiplies the layer by the left-to-right fade (opaque to transparent), with SDM's ApplyOpacityMask.</summary>
+	private void ApplyMask(UiItem it, Bitmap b)
+	{
+		if (!this.masks.TryGetValue(it, out var brush))
+		{
+			brush = new LinearGradientBrush(new PointF(0, 0), new PointF(b.Width, 0), Color.Black, Color.Transparent);
+			this.masks[it] = brush;
+		}
+
+		ImageEffects.ApplyOpacityMask(b, new Rectangle(0, 0, b.Width, b.Height), brush);
+	}
+#else
 	/// <summary>Multiplies every pixel (premultiplied) by the left-to-right fade.</summary>
-	private static unsafe void ApplyMask(Bitmap b)
+	private static unsafe void ApplyMask(UiItem it, Bitmap b)
 	{
 		var data = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
 		try
@@ -387,7 +413,13 @@ internal sealed class SdUiPainter : IDisposable
 			b.UnlockBits(data);
 		}
 	}
+#endif
 
+#if BENCH_SDM_EFFECTS
+	/// <summary>Draws the blurred shadow of the rounded rectangle, offset, with SDM's DropShadow.</summary>
+	private void Shadow(UiItem it) =>
+		ImageEffects.DropShadow(this.g, this.Path(it), Sd.Argb(it.C0), it.Sigma, new PointF(it.Dx, it.Dy));
+#else
 	/// <summary>Draws the shape in the shadow colour into an offscreen bitmap with a 3-sigma margin, blurs it, draws it offset.</summary>
 	private unsafe void Shadow(UiItem it)
 	{
@@ -417,6 +449,7 @@ internal sealed class SdUiPainter : IDisposable
 
 		this.g.DrawImage(off.Bitmap, new Rectangle((int)(it.X - m + it.Dx), (int)(it.Y - m + it.Dy), off.Bitmap.Width, off.Bitmap.Height));
 	}
+#endif
 
 	/// <summary>Copies the canvas region behind the panel, blurs it and draws it back clipped to the panel.</summary>
 	private unsafe void Backdrop(UiItem it)
@@ -439,13 +472,20 @@ internal sealed class SdUiPainter : IDisposable
 				Buffer.MemoryCopy((byte*)src.Scan0 + y * src.Stride, (byte*)dst.Scan0 + y * dst.Stride, dst.Stride, r.Width * 4);
 			}
 
+#if !BENCH_SDM_EFFECTS
 			BoxBlur.Gaussian(new Span<byte>((void*)dst.Scan0, dst.Stride * dst.Height), r.Width, r.Height, dst.Stride, it.Sigma);
+#endif
 		}
 		finally
 		{
 			off.Bitmap.UnlockBits(dst);
 			this.canvas.UnlockBits(src);
 		}
+
+#if BENCH_SDM_EFFECTS
+		// The edges repeat the nearest pixel, as BoxBlur's clamped edges and the comparators' clamp tile mode.
+		ImageEffects.GaussianBlur(off.Bitmap, new Rectangle(0, 0, r.Width, r.Height), it.Sigma, BlurEdgeMode.Duplicate);
+#endif
 
 		var state = this.g.Save();
 		this.g.SetClip(this.Path(it), CombineMode.Intersect);
