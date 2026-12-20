@@ -1,0 +1,10 @@
+# Cases profiled by .github/workflows/profile.yml (one per line, matched as substrings of the check names).
+UiFrame.SystemDrawing(DataGrid)
+UiFrame.SystemDrawing(WindowFrame-1080p)
+UiFrame.SystemDrawing(OpacityLayers)
+UiFrame.SystemDrawing(DirtyRegion)
+DrawText.SystemDrawing(Plain)
+DrawShapes.SystemDrawing(DrawBeziers)
+Processing.SystemDrawing(Resize)
+JpegEncode.SystemDrawing(large.jpg, 75)
+JpegDecode.SystemDrawing()

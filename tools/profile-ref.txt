@@ -1,0 +1,2 @@
+# System.Drawing.Managed ref that profile.yml builds
+gpu

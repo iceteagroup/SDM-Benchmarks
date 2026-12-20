@@ -280,7 +280,15 @@ public static class Program
 					try
 					{
 						Invoke<GlobalSetupAttribute>(type, instance, method.Name);
-						method.Invoke(instance, null);
+
+						// BENCH_REPEAT: extra untimed operations before the timed one (loop under a profiler: the samples then
+						// come from the operation, not from the set-up).
+						int repeat = int.TryParse(Environment.GetEnvironmentVariable("BENCH_REPEAT"), out int r) && r > 1 ? r : 1;
+						for (int i = 0; i < repeat; i++)
+						{
+							method.Invoke(instance, null);
+						}
+
 						var sw = Stopwatch.StartNew();
 						object? result = method.Invoke(instance, null);
 						sw.Stop();

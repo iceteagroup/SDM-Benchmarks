@@ -1,0 +1,122 @@
+# Profiles SDM on Linux ARM64, macOS (Apple Silicon) and Linux x64: dotnet-trace samples each case of
+# tools/profile-cases.txt, tools/profile-summary.py lists the hottest methods, and the summaries are committed into
+# results/profiles/<platform>/. SDM is built from the System.Drawing.Managed ref in tools/profile-ref.txt.
+name: profile
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/profile-ref.txt
+      - tools/profile-cases.txt
+      - .github/workflows/profile.yml
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  run:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-arm64, os: ubuntu-24.04-arm }
+          - { platform: macos, os: macos-latest }
+          - { platform: linux-x64, os: ubuntu-latest }
+    defaults:
+      run:
+        shell: bash
+    env:
+      BENCH_INPUTS: ${{ github.workspace }}/bench/inputs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-dejavu-core fontconfig
+      - name: Inputs cache
+        uses: actions/cache@v4
+        with:
+          path: bench/inputs
+          key: bench-inputs-${{ hashFiles('bench/prepare.py') }}
+      - name: Prepare inputs
+        run: |
+          python -m pip install --quiet Pillow
+          python bench/prepare.py bench/inputs
+      - name: Build SDM and the runner
+        run: |
+          ref=$(grep -v '^#' tools/profile-ref.txt | head -1)
+          git clone -q https://github.com/iceteagroup/System.Drawing.Managed sdm
+          git -C sdm checkout -q "$ref"
+          echo "SDM_COMMIT=$(git -C sdm rev-parse --short HEAD)" >> $GITHUB_ENV
+          dotnet build sdm/System.Drawing.Managed.csproj -c Release -f net8.0
+          dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll -p:SdmDll=$PWD/sdm/bin/Release/net8.0/System.Drawing.Managed.dll
+          dotnet tool install -g dotnet-trace
+      - name: Profile
+        run: |
+          out=out/${{ matrix.platform }}; mkdir -p $out
+          dll=bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll
+          { echo "sdm: $SDM_COMMIT"; echo "machine: $(uname -m), $(nproc 2>/dev/null || sysctl -n hw.ncpu) cores"; echo; } > $out/README.txt
+          grep -v '^#' tools/profile-cases.txt | while IFS= read -r c; do
+            [ -n "$c" ] || continue
+            slug=$(echo "$c" | tr -c 'A-Za-z0-9.-' '_')
+            # Timing: one timed operation after 20 untimed ones.
+            BENCH_REPEAT=20 dotnet $dll check "$c" | grep -E '^(ok|FAIL)' >> $out/README.txt || true
+            BENCH_REPEAT=100000 ~/.dotnet/tools/dotnet-trace collect --format speedscope -o $out/$slug.nettrace -- dotnet $dll loop --seconds 15 "$c" > /dev/null 2>&1 || true
+            if [ -f $out/$slug.speedscope.json ]; then
+              python tools/profile-summary.py $out/$slug.speedscope.json 40 > $out/$slug.txt || true
+            fi
+            rm -f $out/$slug.nettrace $out/$slug.speedscope.json
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-${{ matrix.platform }}
+          path: out/
+
+  publish:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Commit the summaries
+        run: |
+          mkdir -p results/profiles
+          for d in artifacts/profile-*/*/; do p=$(basename "$d"); rm -rf results/profiles/$p; cp -r "$d" results/profiles/$p; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/profiles
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "results: profiles (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 10)); git pull --rebase origin main
+          done
+          exit 1
