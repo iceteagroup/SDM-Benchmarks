@@ -5,7 +5,9 @@ GDI+ (System.Drawing.Common on Windows), SkiaSharp, Impeller (Flutter's renderer
 Linux x64/ARM64, macOS, Android and iOS.
 
 ## Latest results
-`results/` holds the latest full round, SDM 4.2 (build 39d5e45, November 2026):
+The latest round measured SDM from main (build 5d24eff) on December 20, 2026. It covers the Windows x64 speed and memory
+reports and the Linux x64, Linux ARM64 and macOS reports. The other reports, and all the images, are from earlier
+rounds:
 
 | Platform | Image | Report |
 |---|---|---|
@@ -47,7 +49,7 @@ Linux x64/ARM64, macOS, Android and iOS.
 - `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
   SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.
-- `results/`: the images and markdown reports of the latest round.
+- `results/`: the images and markdown reports of the latest and earlier rounds.
 
 ## Running a new round
 1. Build SDM in Release (`dotnet build -c Release -f net8.0 System.Drawing.Managed.csproj`) and copy
@@ -94,8 +96,8 @@ The last line runs only the on-screen WPF measurement.
   `wpf-window.md` (also appended to `report.md`) with one captured frame per engine and case in `wpf-window-capture/`.
 - **Reading it:** the `Direct2D` column is draw-only (drawing, EndDraw, GPU flush and wait), `Direct2D Readback` adds
   the copy of the pixels into memory (what SDM and GDI+ produce). The path gradient case is `n/a`: Direct2D has no
-  path gradient brush. The CI job (`bench-direct2d.yml`) measures WARP, Direct2D's software rasterizer, because
-  GitHub's runners have no GPU.
+  path gradient brush. The published Direct2D results measured WARP, Direct2D's software
+  rasterizer, because GitHub's runners have no GPU.
 - **WPF:** WPF renders through milcore on Direct3D 9 on screen, or with its own software rasterizer; not through
   Direct2D. The `WPF (software)` column renders each frame into a `RenderTargetBitmap` (the software rasterizer) and
   copies the pixels out, like SDM's bitmap. The on-screen table (`wpf-window.md`) has three rows per case: WPF hardware,
@@ -133,15 +135,16 @@ LIBGL_ALWAYS_SOFTWARE=1 SUITES="UiFrame" tools/run-impeller.sh
 window zoomed (1.25, 1.5, 2.0), nested opacity layers with a mask, a drop shadow and a blurred (acrylic-like)
 backdrop, a 200x200 dirty-region repaint, a scrolling 50x10 data grid and one frame of a slide-in animation (with
 the worst frame in the report note). Every engine (SDM, GDI+, SkiaSharp, Direct2D, WPF) replays the same display list.
-The report shows ms per frame; fps is 1000 / ms. A 1080p window frame takes 3.9 ms with SDM (about 256 fps)
-on GitHub's Windows runner, against 11.7 ms for GDI+ (85 fps) and 4.6 ms for Direct2D on WARP (217 fps). bench/README.md, "UI frame suite", describes each case and the
-caveats (the Effects blurs are different implementations: System.Drawing has no blur API).
+The report shows ms per frame; fps is 1000 / ms. A 1080p window frame takes 4.3 ms with SDM (about 233 fps)
+on GitHub's Windows runner, against 11.7 ms for GDI+ (85 fps). bench/README.md, "UI frame suite", describes each case and the
+caveats (the Effects blurs are different implementations: SDM uses its own `ImageEffects`, and GDI+, which has no blur, a
+blur written for the benchmark).
 
 ## The NT family
 
 | Project | What it is | Website | Source |
 |---|---|---|---|
-| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
+| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [systemdrawing-nt.org](https://systemdrawing-nt.org) | [iceteagroup/System.Drawing.Managed](https://github.com/iceteagroup/System.Drawing.Managed) |
 | WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
 | WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
 | MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |

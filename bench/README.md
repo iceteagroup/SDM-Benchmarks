@@ -2,27 +2,29 @@
 
 A BenchmarkDotNet suite of common imaging and drawing workloads (load-resize-save, JPEG encode and decode, polygon,
 text and shape drawing, map rendering, image processing and filters, concurrent throughput, process memory), to show
-where System.Drawing.Managed (SDM) stands against the old SDM 4.2, SkiaSharp, Magick.NET, NetVips, MagicScaler and
+where System.Drawing.Managed (SDM) stands against SkiaSharp, Magick.NET, NetVips, MagicScaler and
 (on Windows) GDI+. No comparator library's source was read: every comparator is used as a black-box NuGet package
 through its public API.
 
-This is a test tool. It is never packed or shipped, and its inputs are downloaded at first run into
-`tests/.cache/bench/` (git-ignored). No third-party data is committed.
+This is a test tool. It is never packed or shipped, and its inputs are downloaded by `prepare.py` into
+`bench/inputs/` (git-ignored). No third-party data is committed.
 
 ## Layout
 
 ```
-tests/System.Drawing.Benchmarks/
-  System.Drawing.Benchmarks.csproj   one project, three runner flavours (-p:BenchTarget=...)
+bench/
+  System.Drawing.Benchmarks.csproj   one project, one runner per flavour (-p:BenchTarget=...)
   Directory.Build.props              per-flavour bin/obj (bin/<flavour>/...)
   Program.cs                         run | check | loop | report | memory | memory-report
   Infrastructure/                    inputs, scenes, job, worker pool, result export, report, memory suite (BCL + BenchmarkDotNet)
   SystemDrawing/                     the suites written against the System.Drawing API
   Comparators/                       the same suites for SkiaSharp, Magick.NET, NetVips, MagicScaler
+  Direct2D/                          the same suites for Direct2D, DirectWrite and WIC (Windows)
+  Wpf/                               the UI frame suites for WPF, and the on-screen measurement (Windows)
   Impeller/                          the drawing and UI frame suites for Impeller (C API through P/Invoke, OpenGL ES)
   prepare.py                         downloads and generates the inputs (Python 3 + Pillow)
-  run.sh                             builds and runs everything, writes the combined report
-  github/                            the Windows (GDI+) job, exported like the corpus golden job
+  lib/                               the prebuilt SDM DLL under test (sdm/) and the SVG scene
+  android/, ios/                     the same cases as Android and iOS apps
 ```
 
 SDM and System.Drawing.Common define the same type names, so they cannot share an assembly. The project therefore
@@ -30,27 +32,28 @@ builds one runner per target from shared sources:
 
 | Flavour | Build | Compiles | System.Drawing is |
 |---|---|---|---|
-| `sdm` | `-p:BenchTarget=sdm [-p:SdmRoot=<checkout>/] [-p:BenchFlavour=<name>]` | `SystemDrawing/` | SDM from `SdmRoot` (default: this worktree) |
+| `sdmdll` | `-p:BenchTarget=sdmdll [-p:SdmDll=<path of the DLL>]` | `SystemDrawing/` | the prebuilt SDM DLL (default: `lib/sdm/`) |
 | `gdiplus` | `-p:BenchTarget=gdiplus` | `SystemDrawing/` | System.Drawing.Common 8.0.0 (GDI+, Windows only at run time) |
 | `comparators` | `-p:BenchTarget=comparators` | `Comparators/` | not referenced |
 | `direct2d` | `-p:BenchTarget=direct2d` | `Direct2D/` | not referenced (Direct2D, DirectWrite, WIC; `net8.0-windows`, Windows only at run time) |
 | `impeller` | `-p:BenchTarget=impeller` | `Impeller/` | not referenced (Impeller through its C API on OpenGL ES/EGL; Linux only at run time; `tools/get-impeller.sh` fetches the library) |
 | `wpf` | `-p:BenchTarget=wpf` | `Wpf/` (plus the System.Drawing UI painter for `wpf-window`) | the SDM DLL in `lib/sdm/`, used only by `wpf-window` (WPF; `net8.0-windows`, `UseWPF`, Windows only at run time) |
 
-The System.Drawing suites are the same source for the new SDM, SDM 4.2 and GDI+. Features missing from a target are
-compiled out: the SVG suite needs the new SDM's `SvgDocument`, and SDM 4.2 has no `EncoderParameters`, so it saves
-JPEG at its default quality (only the quality-75 cases run; see below).
+The project also has an `sdm` flavour, the default without `BenchTarget`, which builds SDM from source. It expects the
+folders of the System.Drawing.Managed repository and is not used here: always pass `-p:BenchTarget`.
+
+The System.Drawing suites are the same source for SDM and GDI+. Features missing from a target are compiled out: the SVG
+suite needs SDM's `SvgDocument`.
 
 Benchmark classes share a name across flavours (`LoadResizeSave`, `FillPolygon`, ...). A System.Drawing method is
-named `SystemDrawing` and is reported under the run label (`SDM new`, `SDM 4.2`, `GDI+`); comparator methods are
+named `SystemDrawing` and is reported under the run label (`SDM new`, `GDI+`); comparator methods are
 named after the library, with a suffix for variants (`SkiaSharp TargetSize`, `Magick SizeHint`,
 `NetVips FullDecode`).
 
 ## Suites
 
 All suites are single-threaded except `Throughput`. NetVips runs with concurrency 1 and no operation cache, Magick.NET
-with one thread; SDM 4.2's vendored imaging engine has a parallel default configuration, which is set to one thread
-through reflection. The new SDM's SVG filters can use several threads (only
+with one thread. SDM's SVG filters can use several threads (only
 `ComplexVector`). Drawing canvases are cleared to white before each operation; drawing is antialiased.
 
 | Suite | What one operation does | Implementations |
@@ -63,9 +66,9 @@ through reflection. The new SDM's SVG filters can use several threads (only
 | DrawShapes | On 800x600: `DrawPolygon` (25 x 12 vertices, pen 3 px), `DrawBeziers` (100, pen 3 px), `FillRectangle` (1,000), `FillWithPattern` (diagonal-cross hatch in an ellipse), `FillPathGradientBrush` (6 colours on a hexagon), `EllipseStressTest` (500 translucent ellipses) | System.Drawing, SkiaSharp (no path gradient: a sweep gradient under a white radial centre), Impeller |
 | MapRender | Road map on 2000x1500: urban areas filled, roads stroked 1-3 px, round joins and caps | System.Drawing, SkiaSharp, Impeller |
 | UiFrame | One complete UI frame (see "UI frame suite" below): a control-heavy window at 1080p and 4K, zoomed 1.25/1.5/2.0, opacity layers, effects, a dirty-region repaint, a data grid, an animation tick | System.Drawing, SkiaSharp, Direct2D and Impeller (draw-only and readback) |
-| ComplexVector | Render `samples/svg/4-stress.svg` (our own scene) | new SDM only (`SvgDocument.Render`) |
+| ComplexVector | Render `lib/4-stress.svg` (our own scene) | SDM only (`SvgDocument.Render`) |
 | Processing | On a 2048x1365 photo, producing a new image: `Resize` (to 1/4, bicubic), `Crop` (centre half), `Rotate` (45 degrees, bilinear), `Skew` (20/10 degrees, bilinear) | System.Drawing (`DrawImage` with transforms, `Bitmap.Clone`), SkiaSharp, Magick, NetVips |
-| GaussianBlur | Sigma 3 on the same photo | SkiaSharp, Magick, NetVips (System.Drawing has no API) |
+| GaussianBlur | Sigma 3 on the same photo | SkiaSharp, Magick, NetVips (not run for SDM, whose `ImageEffects.GaussianBlur` is measured in `UiFrame` Effects; GDI+ has no blur) |
 | DetectEdges | Each library's default edge operator | Magick (`Edge(1)`), NetVips (`Sobel`); SkiaSharp has no edge detector (a 3x3 convolution filter takes ~8 s on the CPU and is left out) |
 | Throughput | One unit of work on each of N dedicated worker threads at once, every worker with its own objects. Units: `LoadResizeSave` of one 2892x2496 photo and `DrawScene` (100 translucent ellipses, 200 translucent rectangles, 25 stroked polygons, 8 text lines on 800x600), on 1, 2 and 4 workers; the UI workloads (one UiFrame frame per worker, see "UI throughput" below) on 1, 2, 4, 8 and 16 workers | System.Drawing, SkiaSharp, Direct2D (per device and shared device, draw-only and readback), WIC |
 
@@ -74,7 +77,7 @@ Ghostscript tiger, the usual inputs of such workloads (see Substitutions below).
 
 ## Inputs, sources and licences
 
-`prepare.py` (Python 3, Pillow) writes everything into `tests/.cache/bench/` and records it in `manifest.json`.
+`prepare.py` (Python 3, Pillow) writes everything into the folder it is given (`bench/inputs`) and records it in `manifest.json`.
 It is idempotent; delete a folder to rebuild it.
 
 | Input | Source | Licence |
@@ -82,7 +85,7 @@ It is idempotent; delete a folder to rebuild it.
 | 10 photos, `raw/nasa/*.jpg` (Kennedy Space Center wildlife series: KSC-2014-1679/1682/1683/1685, KSC-2012-6468/6470/6472/6474/6476/6478) | `https://images-assets.nasa.gov/image/<id>/<id>~orig.jpg` (via the images.nasa.gov API) | NASA imagery, public domain (US government work; NASA media usage guidelines) |
 | US states | Natural Earth 10m admin-1 states and provinces, `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson` | Public domain (Natural Earth terms of use) |
 | Road map | Natural Earth 10m roads and urban areas (same repository, `ne_10m_roads.geojson`, `ne_10m_urban_areas.geojson`) | Public domain |
-| Complex vector scene | `samples/svg/4-stress.svg` (this repository, generated by `samples/generate.py`) | Ours |
+| Complex vector scene | `lib/4-stress.svg` (from System.Drawing.Managed, generated by its `samples/generate.py`) | Ours |
 | Fonts | DejaVu Sans from the system (`/usr/share/fonts/truetype/dejavu/`), Arial on Windows; `BENCH_FONT` overrides | System fonts, not redistributed |
 
 Generated from those:
@@ -107,7 +110,7 @@ Generated from those:
 | USGS "Bee Heads" Flickr album (flickr.com/photos/usgsbiml/albums/72157633925491877) | Public-domain NASA photos resized to the album's original sizes | The Flickr image CDN refuses this machine's network range (HTTP 429 "CIDR range blocked"); Wikimedia Commons (which mirrors many USGS bee photos) refused too; www.usgs.gov returns 403 |
 | A JPEG test corpus with special cases | Files generated from the NASA photos with the same characteristics | No public-domain corpus of such files was at hand; the special cases (CMYK, YCCK, ICC, bad RST) are generated |
 | Paris city map (OpenStreetMap) | Natural Earth roads and urban areas of France | The Overpass API was unreachable from here; Natural Earth is public domain |
-| Ghostscript tiger | `samples/svg/4-stress.svg` | No clearly licensed copy of the tiger; ours is a heavier scene |
+| Ghostscript tiger | `lib/4-stress.svg` | No clearly licensed copy of the tiger; ours is a heavier scene |
 
 ## Comparator packages and licences
 
@@ -122,37 +125,33 @@ Used only as benchmark dependencies of this never-shipped test project.
 | NetVips.Native.linux-x64 / win-x64 | 8.18.7 | LGPL-3.0-or-later (libvips and bundled libraries) |
 | PhotoSauce.MagicScaler | 0.15.0 | MIT |
 | PhotoSauce.NativeCodecs.Libjpeg (Linux codec plug-in for MagicScaler) | 3.2.0-preview1 | MIT (libjpeg-turbo: IJG/BSD) |
-| System.Drawing.Common (gdiplus flavour; SDM flavour references it with `ExcludeAssets="compile"`) | 8.0.0 | MIT |
+| System.Drawing.Common (gdiplus flavour; the SDM flavours reference it with `ExcludeAssets="compile"`) | 8.0.0 | MIT |
 | Vortice.Direct2D1 (with the Vortice.DirectWrite and Vortice.WIC namespaces), Vortice.Direct3D11, Vortice.DXGI (direct2d flavour) | 3.8.3 | MIT |
 | Pillow (prepare.py only) | 12.x | MIT-CMU |
 
 ## Running
 
+`.github/workflows/bench.yml` runs a whole round on GitHub's runners (see the top-level README). By hand, from the
+root of the repository:
+
 ```
-tests/System.Drawing.Benchmarks/run.sh [out-dir] [suite ...]
+python bench/prepare.py bench/inputs
+export BENCH_INPUTS=$PWD/bench/inputs
+dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll
+dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=comparators
+dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll run --label "SDM new" --out out/sdm "*.FillPolygon.*"
+dotnet bench/bin/comparators/Release/net8.0/DrawingBenchmarks.dll run --label Comparators --out out/comparators "*.FillPolygon.*"
+dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out out [--baseline "GDI+"] out/*/results-*.json
+dotnet bench/bin/<flavour>/Release/net8.0/DrawingBenchmarks.dll check --save out/check [filter]   # each case once, outputs saved as PNG/JPEG
 ```
 
-It prepares the inputs, builds the three runners (new SDM from this worktree; SDM 4.2 exported read-only from the
-local branch `4.2` with `git archive` into `tests/.cache/sdm-4.2/`; comparators), then runs every suite in its own
-process for each runner, samples the load average every 15 s, and writes `report.md`, `report.html`, `meta.txt`,
-`load.txt`, `run.log` and the per-suite result files (`parts/`) into `out-dir` (default
-`tests/.cache/bench-results/<timestamp>/`). Run it on a quiet machine and do not build anything meanwhile.
+Run it on a quiet machine and do not build anything meanwhile.
 
-Environment: `OLD_SDM_REF` (default `4.2`), `NEW_SDM_ROOT` (another SDM checkout), `SKIP_NEW`, `SKIP_OLD`,
-`SKIP_COMPARATORS`, `BENCH_ITERATIONS` (5), `BENCH_WARMUP` (2), `BENCH_ITERATION_MS` (150), `BENCH_INPUTS`.
+Environment: `BENCH_INPUTS`, `BENCH_ITERATIONS` (5), `BENCH_WARMUP` (10), `BENCH_ITERATION_MS` (150).
 
 The job (`Infrastructure/BenchConfig.cs`) runs in-process (the runner flavours are MSBuild properties that
-BenchmarkDotNet's generated projects would not see) with 1 launch, 2 warm-up and 5 measured iterations of at least
-150 ms, workstation non-concurrent GC: close to ShortRun, and the whole suite takes about 20 minutes on 4 cores.
-
-Single runner, by hand:
-
-```
-dotnet build tests/System.Drawing.Benchmarks -c Release -p:BenchTarget=comparators
-dotnet tests/System.Drawing.Benchmarks/bin/comparators/Release/net8.0/DrawingBenchmarks.dll run --label Comparators --out out "*.FillPolygon.*"
-dotnet .../DrawingBenchmarks.dll check --save out/check [filter]     # each case once, outputs saved as PNG/JPEG
-dotnet .../DrawingBenchmarks.dll report --out out [--baseline "GDI+"] out/results-*.json
-```
+BenchmarkDotNet's generated projects would not see) with 1 launch, 10 warm-up and 5 measured iterations of at least
+150 ms, workstation non-concurrent GC.
 
 `loop --seconds N <filter>` repeats the matching cases for a sampling profiler (`dotnet-stack report -p <pid>`,
 `dotnet-trace`).
@@ -163,10 +162,10 @@ counts), and with `--save` writes each drawing's canvas, so the outputs of the l
 ## Reading the report
 
 - **Overview**: one row per suite and case, one column per library: mean time per operation and, in brackets, the
-  ratio to the new SDM (below 1 = that library is faster than the new SDM). Variants (`TargetSize`, `SizeHint`,
+  ratio to the baseline (below 1 = faster than the baseline; SDM unless `--baseline` names another). Variants (`TargetSize`, `SizeHint`,
   `FullDecode`) are only in the detail tables.
 - **Detail tables** per suite: every implementation with mean, standard error, allocated managed memory per
-  operation, ratio and notes (failures, SDM 4.2 encoder note).
+  operation, ratio and notes (failures).
 - **Throughput**: ops/s at 1, 2 and 4 workers (workers / mean), the scaling factor (ops/s at N / ops/s at 1; 4.0x is
   perfect on 4 cores), allocation per unit of work, and ops/s against the baseline at 4 workers.
 - **Scaling** (Throughput): per workload and implementation, frames (units) per second at every worker count,
@@ -175,27 +174,13 @@ counts), and with `--save` writes each drawing's canvas, so the outputs of the l
   possible efficiency at n > C workers is about C / n (2-core CI runners: 25% at 8 workers, 12.5% at 16).
 - Allocated memory is managed memory only: native allocations of SkiaSharp, Magick.NET, NetVips and MagicScaler are
   invisible, so their "0 B" does not mean they allocate nothing.
-- SDM 4.2 cannot set a JPEG quality: its JpegEncode and LoadResizeSave rows use its default JPEG quality (its large.jpg
-  output is about 2.5 times the size of the q75 output of the new SDM), noted in the report.
-- SDM 4.2 fails `Throughput` DrawScene with 2 and 4 workers: its vendored TrueType hinting interpreter is
-  shared between threads (`IndexOutOfRangeException` in `TrueTypeInterpreter.Zone.GetCurrent`,
-  `FontException: stack overflow` in its execution stack), although every worker has its own `Font`. The cell reads
-  "failed".
-- Times from different machines are not comparable; compare ratios. The Windows job measures GDI+ and the comparators on
-  the same runner, so the GDI+ / SkiaSharp ratio there can be set against the SDM / SkiaSharp ratio here.
+- Times from different machines are not comparable; compare ratios. The Windows job measures SDM, GDI+ and the
+  comparators on the same runner.
 
 ## Windows (GDI+)
 
-`github/` holds a self-contained job in the layout of the corpus golden job (`tests/System.Drawing.Corpus/github/`):
-
-```
-tests/System.Drawing.Benchmarks/github/export.sh <dest-repo-root>
-```
-
-copies `.github/workflows/bench-windows.yml` and the benchmark sources into `<dest>/bench/`. On `windows-latest` the
-workflow installs Pillow, prepares the inputs, builds the `gdiplus` and `comparators` runners, runs every suite and
-uploads `report.md`/`report.html` with GDI+ as the baseline (`--baseline "GDI+"`). It runs on pushes to `claude/**`
-that touch `bench/**`, or by hand with an optional suite list.
+On Windows, `bench.yml` builds the `sdmdll`, `gdiplus` and `comparators` runners, runs every suite and the memory suite,
+and writes the report with GDI+ as the baseline (`--baseline "GDI+"`).
 
 ## UI frame suite
 
@@ -253,7 +238,7 @@ threads.
 Caveats: the scenes are equivalent, not identical: text is laid out by each engine (DirectWrite and Skia start a line
 1/6 em to the right, the inset of System.Drawing's `StringFormat.GenericDefault`, and their baselines can differ by a
 pixel), GDI+ draws the radial gradient with a `PathGradientBrush` on the circle, and the blurs of `Effects` are
-different algorithms. `check --save` writes every frame, and the Direct2D workflow compares them in its contact sheet.
+different algorithms. `check --save` writes every frame, and `tools/compare-outputs.py` compares them in a contact sheet.
 
 ## Direct2D
 
@@ -305,7 +290,7 @@ the rows out with the lock released. Trade-offs: the shared device saves a devic
 one driver context) and lets windows share resources, but every flush is serialized on the lock and on the one
 context, so CPU-side work after EndDraw scales worse; per-device contexts never wait for each other on the CPU side,
 but each device costs memory and the driver still time-slices the one GPU. `BENCH_D2D_THREADING=per|shared|both`
-(default `both`; the script's `-D2DThreading`, the workflow's `d2d_threading` input) selects the modes.
+(default `both`; the script's `-D2DThreading`) selects the modes.
 
 **Not applicable** (reported as `n/a`, not approximated):
 
@@ -319,7 +304,7 @@ but each device costs memory and the driver still time-slices the one GPU. `BENC
 software and does not count. `BENCH_D2D_ADAPTER` (part of the name) picks one of several GPUs; otherwise the
 high-performance one is used. The device, adapter, driver version and feature level are printed (`d2d-info`), stored
 in the report meta and in the note of every Direct2D row, and in the BenchmarkDotNet job id (`Bench-D2D-WARP`).
-GitHub's runners have no GPU, so the CI job measures **WARP**, Direct2D's software rasterizer: it runs on the CPU, on
+GitHub's runners have no GPU, so the published results measured **WARP**, Direct2D's software rasterizer: it runs on the CPU, on
 its own pool of threads (so these rows are not single-threaded, unlike the rest of the suites), and says little about
 Direct2D on a GPU.
 
@@ -327,7 +312,7 @@ Direct2D on a GPU.
 staging texture and CPU buffer, drawn and read back) and `WIC` (LoadResizeSave, JpegDecode). On a GPU the textures live
 in video memory, which the process counters do not see; on WARP they are process memory.
 
-**Correctness check.** `check --save <dir>` saves one PNG per case from the readback; the workflow also saves the SDM
+**Correctness check.** `check --save <dir>` saves one PNG per case from the readback; `tools/run-windows-gpu.ps1` also saves the SDM
 and GDI+ outputs, and `tools/compare-outputs.py` writes `check/compare.md` (per case the mean absolute difference and
 the share of pixels differing by more than 32 and 96, Direct2D against SDM and GDI+, and SDM against GDI+ for scale)
 and `check/contact-sheet.png` (SDM | GDI+ | Direct2D | difference). In the first round every case drew the same scene:
@@ -335,11 +320,9 @@ shapes and polygons differ by antialiasing only, text by hinting and about a pix
 differs from GDI+), and the hatch pattern because GDI+ and SDM filter it under antialiasing while the Direct2D bitmap
 brush tiles it crisply.
 
-**Runs.** `.github/workflows/bench-direct2d.yml` (windows-latest, WARP; starts on a push of its own file or by hand,
-with optional `suites`, `memory` and `device` inputs) builds `direct2d`, `sdmdll` and `gdiplus`, runs the suites,
-writes one report with `--baseline 'GDI+'` (columns SDM new, GDI+, Direct2D, Direct2D Readback, WIC), runs the memory
-suite and the output check, and uploads `bench-direct2d-<sha>`. On a Windows machine with a GPU, run
-`tools/run-windows-gpu.ps1` (formerly `tools/run-direct2d.ps1`, which still works; see the top-level README).
+**Runs.** No workflow in this repository runs Direct2D. On a Windows machine, `tools/run-windows-gpu.ps1` (formerly
+`tools/run-direct2d.ps1`, which still works; see the top-level README) builds the runners, runs the suites, the memory
+suite and the output check, and writes one report with GDI+ as the baseline.
 
 **Reading the results.** Draw-only is the time Direct2D needs to get the scene into GPU memory, the right comparison
 when the image goes to the screen or stays on the GPU. Readback is the comparison with SDM and GDI+ when the result is
@@ -418,7 +401,7 @@ own **software rasterizer** otherwise, in particular always into a `RenderTarget
 
 | Path | Where | What one frame is | Comparable with |
 |---|---|---|---|
-| Software, `WPF (software)` column | BenchmarkDotNet: UiFrame (every case) and the Throughput UI workloads; CI and the GPU script | rebuild the frame's `DrawingVisual` content from the display list (`RenderOpen` and the `DrawingContext` calls, as an element's `OnRender` does), `RenderTargetBitmap.Render` (96 dpi, Pbgra32, the frame size) and `CopyPixels` into a reused buffer | SDM, GDI+ and `Direct2D Readback`: a bitmap in memory |
+| Software, `WPF (software)` column | BenchmarkDotNet: UiFrame (every case) and the Throughput UI workloads | rebuild the frame's `DrawingVisual` content from the display list (`RenderOpen` and the `DrawingContext` calls, as an element's `OnRender` does), `RenderTargetBitmap.Render` (96 dpi, Pbgra32, the frame size) and `CopyPixels` into a reused buffer | SDM, GDI+ and `Direct2D Readback`: a bitmap in memory |
 | Hardware and software on screen | `wpf-window`, a separate command (not BenchmarkDotNet); only the GPU script runs it | a real WPF window, re-rendered every frame (see below) | SDM drawn into a Bitmap and presented in the same kind of window |
 
 **The painter** (`WpfUiPainter`) maps every display-list item to its WPF equivalent: fills and strokes with
@@ -488,13 +471,9 @@ one frame per mode and case is saved (WPF through a `RenderTargetBitmap` of the 
 visual check. **Requirements:** an interactive desktop session at the console. The command refuses to run in session
 0 (a service) or without a desktop, and warns in a Remote Desktop session (WPF then renders without the local GPU)
 and when the rendering tier is below 2. Do not use the machine while the windows run. GitHub's runners have no GPU,
-so CI runs the software path only (the workflow tries `wpf-window` once as a smoke test, without using its numbers).
+so the published WPF results cover the software path only.
 
-**Runs.** `.github/workflows/bench-wpf.yml` (windows-latest; starts on a push of its own file or by hand) builds
-`wpf`, `direct2d`, `sdmdll` and `gdiplus`, saves and compares every UiFrame case and UI workload (`check --save`;
-`tools/compare-outputs.py --wpf` adds WPF to `compare.md` and the contact sheet), runs UiFrame and Throughput for WPF,
-Direct2D (WARP, per and shared device), GDI+ and SDM, and writes one report with `--baseline 'GDI+'`. On a machine
-with a GPU, `tools/run-windows-gpu.ps1` runs the WPF software path with the rest (`-Wpf yes|no`, default yes) and the
+**Runs.** No workflow in this repository runs WPF. On a Windows machine with a GPU, `tools/run-windows-gpu.ps1` runs the WPF software path with the rest (`-Wpf yes|no`, default yes) and the
 on-screen measurement (`-WpfWindow yes|no`, default yes) into `out/direct2d-gpu/wpf-window.md`.
 
 **Caveats.** The software path is WPF's fallback renderer, the one used for `RenderTargetBitmap`, printing and
@@ -503,10 +482,9 @@ Text is laid out by WPF's own text stack (fonts, hinting off in Ideal mode), so 
 by antialiasing and up to a pixel of placement; the blurs are WPF's shader blurs (3-sigma radius), not the same
 algorithm as the other engines'.
 
-## Windows run of the new SDM (`lib/sdm/`)
+## The SDM under test (`lib/sdm/`)
 
-The Windows job also runs the System.Drawing benchmarks against a prebuilt `System.Drawing.Managed.dll` of the new
-SDM (clean-room engine), stored in `lib/sdm/` with `BUILD.txt` (source branch, commit and SHA-256),
+The workflow runs the System.Drawing benchmarks against a prebuilt `System.Drawing.Managed.dll`, stored in `lib/sdm/` with `BUILD.txt` (source branch, commit and SHA-256),
 so that SDM, GDI+ and the comparators are measured on the same machine. Build it with
 `dotnet build System.Drawing.Managed.csproj -c Release -f net8.0` in a System.Drawing.Managed checkout and copy the
 DLL and the culture folders (`*/System.Drawing.Managed.resources.dll`). Run target: `-p:BenchTarget=sdmdll`.
@@ -542,14 +520,11 @@ code generation: `default` (Release defaults: AOT with the SDK's startup profile
 by Mono at run time), `fullaot` (`AndroidEnableProfiledAot=false`: every method precompiled, no LLVM), `llvm`
 (`fullaot` through LLVM, `EnableLLVM=true`) or `jit` (`RunAOTCompilation=false`).
 
-`.github/workflows/bench-android.yml` prepares the inputs, builds every configuration for x86_64 and arm64, runs the
-x86_64 APKs on the Android emulator (API 35 google_apis x86_64 image, KVM) of an `ubuntu-latest` runner (the
-default build twice, to show the run-to-run noise), and uploads `bench-android-<sha>` (`report.md` of the default
-build, `<config>/report.md`, `configs.md` with the configurations side by side, `meta.txt`, logs). It is an emulator measurement, not a phone. Its `arm64-probe` job checks whether GitHub's arm64 Linux and
-macOS runners could host an arm64-v8a emulator. It runs on a push that changes the workflow or `android/`.
+No workflow in this repository runs the Android app. The results in `results/reports/android/` come from an earlier round
+on the Android emulator (x86_64) of a GitHub runner, not from a phone.
 
 On a phone: `dotnet build android/App -c Release -p:RuntimeIdentifier=android-arm64` (after copying the inputs,
-DejaVuSans.ttf and 4-stress.svg into `android/App/Assets/inputs/`, see the workflow), then
+DejaVuSans.ttf and 4-stress.svg into `android/App/Assets/inputs/`), then
 `android/run-device.sh <apk> <out-dir> [suite ...]` with the phone on adb.
 
 ## iOS
@@ -568,7 +543,7 @@ ios/
 The cases, the timer and the result rows are the Android ones (see "Android" above), so the desktop runner's
 `report` command renders `report.md` and `android/compare.py --platform iOS` writes `configs.md`. The case libraries
 also compile the UiFrame suite (`SystemDrawing/UiFrame.cs`, `Comparators/UiFrame.cs`, `Infrastructure/UiScene.cs`):
-the iOS job runs it, the Android job does not list it. `BENCH_ANDROID` stays defined for both phones (Throughput on
+`ios/run-device.sh` runs it, `android/run-device.sh` does not list it. `BENCH_ANDROID` stays defined for both phones (Throughput on
 1, 2 and 4 workers, without the UI workloads; no Magick.NET, libvips or MagicScaler native set-up). The inputs are
 bundled from `inputs/` (prepare.py's output plus `inputs/fonts/DejaVuSans.ttf`) and `lib/4-stress.svg`, and read in
 place from the app bundle.
@@ -579,7 +554,7 @@ simulator), `llvm` (`aot` with `MtouchUseLlvm=true`) or `nativeaot` (`PublishAot
 `-p:_IsPublishing=true`). Each run reports its build settings and the runtime's view (Mono or NativeAOT, JIT or
 interpreter or precompiled only) in `meta.txt`.
 
-Results on CI (iOS 26.5 Simulator, iPhone 17 Pro, on GitHub's Apple M2 Pro runner) are in `results/reports/ios/`
+No workflow in this repository runs the iOS app. The results of an earlier round (iOS 26.5 Simulator, iPhone 17 Pro, on GitHub's Apple M2 Pro runner) are in `results/reports/ios/`
 (`configs.md` compares every configuration) and `results/images/sdm-bench-ios.png`. What each configuration really
 ran on the Apple Silicon simulator:
 
@@ -616,7 +591,7 @@ A device build is Mono full AOT (the SDK's default for `ios-arm64`; `-p:BenchCon
 `-p:BenchConfig=nativeaot -p:_IsPublishing=true` builds NativeAOT). `run-device.sh` installs the app, launches it once
 per suite and library with `xcrun devicectl device process launch`, polls `Documents/<lib>-<suite>.log` with
 `xcrun devicectl device copy from --domain-type appDataContainer` until it prints `DONE`, and writes
-`out/iphone/parts/*.json` and `out/iphone/logs/`. Then render the report as the workflow does:
+`out/iphone/parts/*.json` and `out/iphone/logs/`. Then render the report:
 `dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out out/iphone --baseline SkiaSharp out/iphone/parts/*.json`.
 Instead of the script, `dotnet build App -t:Run -c Release -p:RuntimeIdentifier=ios-arm64 -p:_DeviceName=<identifier>`
 (plus the signing properties) installs and starts the app, but without launch arguments it only shows its window;
@@ -628,7 +603,7 @@ twice: a phone throttles under sustained load, unlike the simulator.
 ## Memory suite (process level)
 
 BenchmarkDotNet's "Allocated" column counts managed allocations only: GDI+, SkiaSharp, NetVips, Magick.NET and
-MagicScaler allocate natively, and SDM pools its large buffers, so it under-counts everyone. The
+MagicScaler allocate natively, and SDM rents its large buffers from the runtime's shared array pool, so it under-counts everyone. The
 memory suite measures the whole process instead.
 
 ```
@@ -660,18 +635,18 @@ dotnet <runner>/DrawingBenchmarks.dll memory-list        # the cases of this run
   Linux `VmRSS`.
 - **Output**: `memory-<label>.json` per runner (one object per case), `memory-report.md` and `memory-report.json`
   (merged); the report explains every column and its caveats.
-- **Defaults are the libraries' defaults**: SDM with its large-array pool (default budget, 10 s idle release), the
+- **Defaults are the libraries' defaults**: SDM with the runtime's shared array pool, the
   native libraries with their allocators. The
   single-threaded settings of the time suites apply (the workers are the only parallelism). GC: the runner's
   workstation non-concurrent GC, or server GC with `--server-gc true`.
 - **Time**: about 20 minutes on 4 cores for every runner with 1, 4 and 16 workers. Run it on a quiet machine: the
   ms/op columns are only there to relate memory to throughput.
 
-On Linux, `run.sh` does not run it; by hand (after building the runners as above):
+`bench.yml` runs it on Windows only; by hand (after building the runners as above):
 
 ```
-for r in sdm comparators; do dotnet tests/System.Drawing.Benchmarks/bin/$r/Release/net8.0/DrawingBenchmarks.dll memory --out out/memory/$r; done
-dotnet tests/System.Drawing.Benchmarks/bin/comparators/Release/net8.0/DrawingBenchmarks.dll memory-report --out out out/memory/*/memory-*.json
+for r in sdmdll comparators; do dotnet bench/bin/$r/Release/net8.0/DrawingBenchmarks.dll memory --out out/memory/$r; done
+dotnet bench/bin/comparators/Release/net8.0/DrawingBenchmarks.dll memory-report --out out out/memory/*/memory-*.json
 ```
 
-The Windows job runs it after the time suites (workflow input `memory`: `yes`, `no` or `only`).
+The Windows job runs it after the time suites, unless it was started with a suite list.

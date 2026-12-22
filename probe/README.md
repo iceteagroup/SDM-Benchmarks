@@ -1,8 +1,8 @@
 # Text-measuring probe
 
 Records how GDI+ (System.Drawing.Common 8) and headless Chromium (Playwright) on a Windows runner measure text, so
-that the SDM can be tuned to match. Run by `.github/workflows/probe-text.yml` (manual only); results are the
-`probe-text-<sha>` artifact (everything under `probe/out`).
+that the SDM can be tuned to match. Run it by hand on Windows with `run.ps1`; the results are
+written to `probe/out`.
 
 - `cases.json`: the shared inputs (fonts, sizes, strings, script texts, fallback candidates). Both probes read it.
 - `gdi/`: the GDI+ probe (net8.0-windows console app). `GdiProbe measure|env|smoothing|set-smoothing`.
