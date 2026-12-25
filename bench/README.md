@@ -130,6 +130,7 @@ Used only as benchmark dependencies of this never-shipped test project.
 | System.Drawing.Common (gdiplus flavour; the SDM flavours reference it with `ExcludeAssets="compile"`) | 8.0.0 | MIT |
 | Vortice.Direct2D1 (with the Vortice.DirectWrite and Vortice.WIC namespaces), Vortice.Direct3D11, Vortice.DXGI (direct2d flavour) | 3.8.3 | MIT |
 | ProGPU.System.Drawing.Common and its ProGPU.* dependencies (progpu flavour) | 0.1.0-preview.73 | MIT |
+| Silk.NET.WebGPU.Extensions.WGPU (progpu flavour) | 2.23.0 | MIT |
 | Pillow (prepare.py only) | 12.x | MIT-CMU |
 
 ## Running
@@ -344,12 +345,13 @@ completed explicitly (`Sd.Finish`, compiled out for the other engines), in two v
 
 | Variant | One operation |
 |---|---|
-| `ProGPU` (draw-only) | The drawing, then `Graphics.Flush()`, which submits it, and `WgpuContext.PollDevice(true)`, which waits for the GPU |
+| `ProGPU` (draw-only) | The drawing, then `Graphics.Flush()`, which submits it, and wgpu-native's blocking `DevicePoll`, which waits for the GPU |
 | `ProGPU Readback` | The drawing, then `LockBits` of the whole canvas: the pixels in memory, which is what SDM and GDI+ produce |
 
-`Graphics.Flush(FlushIntention.Sync)` waits for the GPU as well, but on Windows many cases then take about 16 ms
-whatever they draw, the system's timer tick, so an application that uses it can see longer times than these. An
-operation that loses the GPU device is reported as failed.
+ProGPU's own waits (`Graphics.Flush(FlushIntention.Sync)`, `WgpuContext.PollDevice(true)`, `WaitIdle`) sleep between
+polls. On Windows such a sleep lasts until the next timer tick, so with them most cases took about 16 ms whatever they
+drew (measured on a Radeon Pro WX 2100: 15.4 ms for a text page that `DevicePoll` reports done after 0.4 ms). The
+benchmark leaves that sleep out; an application that calls `Flush(FlushIntention.Sync)` gets it. An operation that loses the GPU device is reported as failed.
 
 The image suites (LoadResizeSave, JpegDecode, JpegEncode) end in memory anyway and have one variant. In UiFrame's
 OpacityLayers and Effects the painter itself locks bitmaps within the frame, as it does for GDI+, so even the draw-only

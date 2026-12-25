@@ -134,9 +134,8 @@ internal static class Sd
 
 	/// <summary>
 	/// Ends a drawing operation. SDM and GDI+ have drawn when the call returns, so this compiles to nothing for them.
-	/// ProGPU only records: its frame is submitted with Graphics.Flush and completed with ProGPU's own blocking wait for
-	/// the GPU (draw-only; Flush(FlushIntention.Sync) also waits, but polls with sleeps, which on Windows rounds the time
-	/// up to the 15.6 ms timer tick), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
+	/// ProGPU only records: its frame is submitted with Graphics.Flush and completed with ProGpuInfo.WaitForGpu
+	/// (draw-only), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
 	/// copies the pixels into memory (what SDM and GDI+ produce). Without a Graphics (Bitmap.Clone) it always reads back.
 	/// A lost GPU device fails the operation: ProGPU may go on without drawing anything.
 	/// </summary>
@@ -152,7 +151,7 @@ internal static class Sd
 		else
 		{
 			g.Flush();
-			canvas.GpuTexture.Context.PollDevice(true);
+			ProGpuInfo.WaitForGpu(canvas.GpuTexture.Context);
 		}
 
 		if (canvas.GpuTexture.Context.IsDeviceLost)

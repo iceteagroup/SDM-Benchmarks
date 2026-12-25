@@ -7,6 +7,8 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Linq;
 using System.Reflection;
+using ProGPU.Backend;
+using Silk.NET.WebGPU.Extensions.WGPU;
 
 namespace DrawingBenchmarks;
 
@@ -16,6 +18,7 @@ namespace DrawingBenchmarks;
 public static class ProGpuInfo
 {
 	private static (string Adapter, string Backend)? device;
+	private static Wgpu? wgpu;
 
 	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, WARP, SwiftShader).</summary>
 	public static string Kind =>
@@ -38,6 +41,26 @@ public static class ProGpuInfo
 
 			return device.Value;
 		}
+	}
+
+	/// <summary>
+	/// Waits until the GPU has finished everything submitted, with wgpu's own blocking wait. ProGPU's waits
+	/// (Flush(FlushIntention.Sync), WgpuContext.PollDevice(true) and WaitIdle) sleep between polls, which on Windows
+	/// lasts until the next 15.6 ms timer tick.
+	/// </summary>
+	public static unsafe void WaitForGpu(WgpuContext context)
+	{
+		if (wgpu == null)
+		{
+			if (!context.Wgpu.TryGetDeviceExtension(context.Device, out Wgpu extension))
+			{
+				throw new NotSupportedException("wgpu-native's DevicePoll is not available");
+			}
+
+			wgpu = extension;
+		}
+
+		wgpu.DevicePoll(context.Device, true, null);
 	}
 
 	/// <summary>Describes the package version and the device in one line.</summary>
