@@ -22,6 +22,7 @@ bench/
   Direct2D/                          the same suites for Direct2D, DirectWrite and WIC (Windows)
   Wpf/                               the UI frame suites for WPF, and the on-screen measurement (Windows)
   Impeller/                          the drawing and UI frame suites for Impeller (C API through P/Invoke, OpenGL ES)
+  ProGpu/                            the ProGPU runner's device info (its suites are SystemDrawing/)
   prepare.py                         downloads and generates the inputs (Python 3 + Pillow)
   lib/                               the prebuilt SDM DLL under test (sdm/) and the SVG scene
   android/, ios/                     the same cases as Android and iOS apps
@@ -37,6 +38,7 @@ builds one runner per target from shared sources:
 | `comparators` | `-p:BenchTarget=comparators` | `Comparators/` | not referenced |
 | `direct2d` | `-p:BenchTarget=direct2d` | `Direct2D/` | not referenced (Direct2D, DirectWrite, WIC; `net8.0-windows`, Windows only at run time) |
 | `impeller` | `-p:BenchTarget=impeller` | `Impeller/` | not referenced (Impeller through its C API on OpenGL ES/EGL; Linux only at run time; `tools/get-impeller.sh` fetches the library) |
+| `progpu` | `-p:BenchTarget=progpu` | `SystemDrawing/`, `ProGpu/` | ProGPU.System.Drawing.Common (WebGPU through wgpu-native; `net10.0`) |
 | `wpf` | `-p:BenchTarget=wpf` | `Wpf/` (plus the System.Drawing UI painter for `wpf-window`) | the SDM DLL in `lib/sdm/`, used only by `wpf-window` (WPF; `net8.0-windows`, `UseWPF`, Windows only at run time) |
 
 The project also has an `sdm` flavour, the default without `BenchTarget`, which builds SDM from source. It expects the
@@ -127,6 +129,7 @@ Used only as benchmark dependencies of this never-shipped test project.
 | PhotoSauce.NativeCodecs.Libjpeg (Linux codec plug-in for MagicScaler) | 3.2.0-preview1 | MIT (libjpeg-turbo: IJG/BSD) |
 | System.Drawing.Common (gdiplus flavour; the SDM flavours reference it with `ExcludeAssets="compile"`) | 8.0.0 | MIT |
 | Vortice.Direct2D1 (with the Vortice.DirectWrite and Vortice.WIC namespaces), Vortice.Direct3D11, Vortice.DXGI (direct2d flavour) | 3.8.3 | MIT |
+| ProGPU.System.Drawing.Common and its ProGPU.* dependencies (progpu flavour) | 0.1.0-preview.73 | MIT |
 | Pillow (prepare.py only) | 12.x | MIT-CMU |
 
 ## Running
@@ -328,6 +331,42 @@ suite and the output check, and writes one report with GDI+ as the baseline.
 when the image goes to the screen or stays on the GPU. Readback is the comparison with SDM and GDI+ when the result is
 needed in memory (to encode it, for example); on a GPU the copy over the bus can dominate small scenes. A ratio below
 1 means faster than GDI+.
+
+## ProGPU
+
+The `progpu` flavour measures [ProGPU](https://github.com/wieslawsoltes/ProGPU), a GPU renderer for .NET on WebGPU
+(wgpu-native: Direct3D 12, Vulkan or Metal), through its own replacement of System.Drawing.Common, the package
+`ProGPU.System.Drawing.Common`. It compiles the same `SystemDrawing/` sources as SDM and GDI+, so all three run the same
+calls. ProGPU's native scene API is not measured.
+
+**What is timed.** SDM and GDI+ have drawn when a call returns. ProGPU only records the call, so its operations are
+completed explicitly (`Sd.Finish`, compiled out for the other engines), in two variants:
+
+| Variant | One operation |
+|---|---|
+| `ProGPU` (draw-only) | The drawing, then `Graphics.Flush(FlushIntention.Sync)`, which submits it and waits for the GPU |
+| `ProGPU Readback` | The drawing, then `LockBits` of the whole canvas: the pixels in memory, which is what SDM and GDI+ produce |
+
+The image suites (LoadResizeSave, JpegDecode, JpegEncode) end in memory anyway and have one variant. In UiFrame's
+OpacityLayers and Effects the painter itself locks bitmaps within the frame, as it does for GDI+, so even the draw-only
+variant reads pixels back there.
+
+**Reading it.**
+
+- ProGPU keeps the coverage of a path it has drawn and reuses it. FillPolygon, MapRender and UiFrame draw the same
+  path objects every operation, so they show the repeated frame; the first one is much slower (on llvmpipe the first
+  frame of `all-states` took over three minutes, later ones about 0.2 s).
+- ProGPU targets .NET 10. Its scripts run every engine on the .NET 10 runtime (`DOTNET_ROLL_FORWARD=LatestMajor`), so
+  the times are not those of the .NET 8 reports.
+- `progpu-info` prints the package version and the adapter; the adapter is also in every row's note and in the job id
+  (`Bench-ProGPU-GPU` or `-software`). `PROGPU_WGPU_BACKEND` picks the graphics API. Without a GPU it runs on a
+  software driver (Mesa's llvmpipe), which uses every core and says little about ProGPU on a GPU.
+- No memory suite: GPU memory is invisible to the process counters.
+- The outputs show the same scenes. Differences from SDM: ProGPU's text at 16 px sets slightly narrower lines, its
+  hatch pattern is lighter, and its Bézier curves are flattened coarsely enough to show corners.
+
+**Runs.** `tools/run-progpu.sh` (Linux) and `tools/run-progpu.ps1` (Windows, with GDI+) write `out/progpu/report.md`
+with SDM as the baseline.
 
 ## Impeller
 

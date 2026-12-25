@@ -32,6 +32,7 @@ rounds:
 | Android, emulator (vs SkiaSharp) | [image](results/images/sdm-bench-android.png) | [reports](results/reports/android/) |
 | iOS, Simulator on Apple Silicon (vs SkiaSharp) | [image](results/images/sdm-bench-ios.png) | [reports](results/reports/ios/) |
 | Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
+| ProGPU (System.Drawing on WebGPU) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 25, 2026, .NET 10) | - | [report](results/reports/progpu/linux-x64-llvmpipe/report.md) |
 
 [results/README.md](results/README.md) explains how to read the ratios, the machines used and the caveats.
 
@@ -41,7 +42,8 @@ rounds:
   - `System.Drawing.Benchmarks.csproj`: the BenchmarkDotNet suites and the process-memory suite. It builds one
     runner per target: `sdmdll` (the SDM DLL under test), `gdiplus` (System.Drawing.Common, Windows only) and
     `comparators` (the other libraries), `direct2d` (Direct2D, DirectWrite and WIC, Windows only), `wpf` (WPF,
-    Windows only) and `impeller` (Impeller, Flutter's renderer, through its C API on OpenGL ES; Linux only).
+    Windows only) and `impeller` (Impeller, Flutter's renderer, through its C API on OpenGL ES; Linux only)
+    and `progpu` (ProGPU's System.Drawing.Common on WebGPU, .NET 10).
   - `lib/sdm/`: the prebuilt SDM DLL under test, with `BUILD.txt` (branch, commit and SHA-256).
   - `prepare.py`: downloads and generates the inputs into `bench/inputs` (needs Python with Pillow).
   - `android/`: the Android app, plus a desktop host that runs the same cases.
@@ -134,6 +136,18 @@ bench/README.md, "Impeller", lists what is measured and what is not applicable.
 ```
 tools/run-impeller.sh
 LIBGL_ALWAYS_SOFTWARE=1 SUITES="UiFrame" tools/run-impeller.sh
+```
+
+## ProGPU
+`tools/run-progpu.ps1` (Windows) and `tools/run-progpu.sh` (Linux) run [ProGPU](https://github.com/wieslawsoltes/ProGPU),
+a GPU renderer for .NET on WebGPU, through its System.Drawing.Common package, against SDM, SkiaSharp and (on Windows) GDI+.
+All of them run the same scenes, and ProGPU and SDM the same code. They need the .NET 10 SDK and write
+`out/progpu/report.md`. bench/README.md, "ProGPU", explains what is timed.
+
+```
+powershell -ExecutionPolicy Bypass -File tools\run-progpu.ps1
+powershell -ExecutionPolicy Bypass -File tools\run-progpu.ps1 -Suites UiFrame,DrawText -SkipCheck
+tools/run-progpu.sh
 ```
 
 ## UI frame suite
