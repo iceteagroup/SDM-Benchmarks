@@ -137,7 +137,7 @@ internal static class Sd
 	/// ProGPU only records: its frame is submitted with Graphics.Flush and completed with ProGpuInfo.WaitForGpu
 	/// (draw-only), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
 	/// copies the pixels into memory (what SDM and GDI+ produce). Without a Graphics (Bitmap.Clone) it always reads back.
-	/// A lost GPU device fails the operation: ProGPU may go on without drawing anything.
+	/// A WebGPU error or a lost GPU device fails the operation: ProGPU may go on without drawing anything.
 	/// </summary>
 	[System.Diagnostics.Conditional("BENCH_PROGPU")]
 	public static void Finish(Bitmap canvas, Graphics? g)
@@ -154,10 +154,7 @@ internal static class Sd
 			ProGpuInfo.WaitForGpu(canvas.GpuTexture.Context);
 		}
 
-		if (canvas.GpuTexture.Context.IsDeviceLost)
-		{
-			throw new InvalidOperationException("ProGPU lost the GPU device");
-		}
+		ProGpuInfo.ThrowOnError(canvas.GpuTexture.Context);
 #endif
 	}
 

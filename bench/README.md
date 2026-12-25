@@ -351,7 +351,7 @@ completed explicitly (`Sd.Finish`, compiled out for the other engines), in two v
 ProGPU's own waits (`Graphics.Flush(FlushIntention.Sync)`, `WgpuContext.PollDevice(true)`, `WaitIdle`) sleep between
 polls. On Windows such a sleep lasts until the next timer tick, so with them most cases took about 16 ms whatever they
 drew (measured on a Radeon Pro WX 2100: 15.4 ms for a text page that `DevicePoll` reports done after 0.4 ms). The
-benchmark leaves that sleep out; an application that calls `Flush(FlushIntention.Sync)` gets it. An operation that loses the GPU device is reported as failed.
+benchmark leaves that sleep out; an application that calls `Flush(FlushIntention.Sync)` gets it. An operation with a WebGPU error or a lost GPU device is reported as failed.
 
 The image suites (LoadResizeSave, JpegDecode, JpegEncode) end in memory anyway and have one variant. In UiFrame's
 OpacityLayers and Effects the painter itself locks bitmaps within the frame, as it does for GDI+, so even the draw-only

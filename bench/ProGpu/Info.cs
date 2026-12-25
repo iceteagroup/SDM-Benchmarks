@@ -19,6 +19,9 @@ public static class ProGpuInfo
 {
 	private static (string Adapter, string Backend)? device;
 	private static Wgpu? wgpu;
+	private static volatile string? error;
+
+	static ProGpuInfo() => WgpuContext.OnWebGpuError += (type, message) => error ??= $"{type}: {message}";
 
 	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, WARP, SwiftShader).</summary>
 	public static string Kind =>
@@ -61,6 +64,20 @@ public static class ProGpuInfo
 		}
 
 		wgpu.DevicePoll(context.Device, true, null);
+	}
+
+	/// <summary>
+	/// Throws if WebGPU reported an error since the last call or the device is lost. ProGPU can go on after either
+	/// without drawing anything, and IsDeviceLost alone does not show every loss.
+	/// </summary>
+	public static void ThrowOnError(WgpuContext context)
+	{
+		string? message = error;
+		error = null;
+		if (message != null || context.IsDeviceLost)
+		{
+			throw new InvalidOperationException("ProGPU: " + (message ?? "the GPU device is lost").ReplaceLineEndings(" "));
+		}
 	}
 
 	/// <summary>Describes the package version and the device in one line.</summary>
