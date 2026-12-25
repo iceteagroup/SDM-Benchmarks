@@ -87,6 +87,12 @@ public class Throughput : ISaveOutput
 	[Benchmark]
 	public void SystemDrawing() => this.pool.Run(this.unit);
 
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
+
 	/// <summary>
 	/// Check: compares every worker's last frame with worker 0's, and with one worker saves the frame (one frame per
 	/// UI workload, to compare with the other engines).
@@ -169,6 +175,8 @@ public class Throughput : ISaveOutput
 			{
 				this.g.DrawString(Scenes.TextLines[i], this.font, this.text, 10, 10 + i * Scenes.LineHeight);
 			}
+
+			Sd.Finish(this.canvas, this.g);
 		}
 
 		public void Dispose()

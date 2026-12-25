@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     System.Drawing benchmark suite (README.md). One set of sources, three runner flavours selected with
-    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf|impeller>, because System.Drawing.Managed and System.Drawing.Common define the same
+    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf|impeller|progpu>, because System.Drawing.Managed and System.Drawing.Common define the same
     type names and cannot live in one assembly:
 
       sdm          SystemDrawing/*.cs against System.Drawing.Managed, built from $(SdmRoot) (default: this worktree).
@@ -16,6 +16,7 @@
       impeller     Impeller/*.cs: Impeller, Flutter's renderer, through its standalone SDK's C API (libimpeller from
                    Flutter's prebuilt impeller_sdk.zip, tools/get-impeller.sh), on an offscreen OpenGL ES framebuffer
                    (EGL; a GPU, or Mesa's llvmpipe in software). Linux only at run time.
+      progpu       SystemDrawing/*.cs again, against ProGPU.System.Drawing.Common (WebGPU), plus ProGpu/*.cs. net10.0.
 
     Infrastructure/*.cs (inputs, job, result export, report) is shared by all flavours and uses only the BCL.
     This project is a test tool and is never packed or shipped.
@@ -91,6 +92,17 @@
   <ItemGroup Condition="'$(BenchTarget)' == 'gdiplus'">
     <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
     <Compile Include="SystemDrawing/**/*.cs" />
+  </ItemGroup>
+
+  <!-- progpu: the same System.Drawing benchmarks against ProGPU.System.Drawing.Common (ProGPU's GPU-backed
+       System.Drawing.Common, WebGPU through wgpu-native). net10.0: the package has no older target. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'progpu'">
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_PROGPU;BENCH_ENCODER_PARAMETERS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'progpu'">
+    <PackageReference Include="ProGPU.System.Drawing.Common" Version="0.1.0-preview.73" />
+    <Compile Include="SystemDrawing/**/*.cs;ProGpu/**/*.cs" />
   </ItemGroup>
 
   <!-- Comparators: black-box NuGet packages, public API only. Licences are listed in README.md. -->

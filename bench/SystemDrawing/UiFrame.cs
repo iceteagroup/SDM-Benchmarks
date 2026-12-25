@@ -61,6 +61,7 @@ public class UiFrame : SdCanvasBenchmark
 		{
 			case "DirtyRegion":
 				this.painter.PaintDirty(this.scene, UiScenes.DirtyRect);
+				Sd.Finish(this.Canvas, this.G);
 				return;
 			case "DataGrid":
 				UiScenes.SetScroll(this.scene, this.frame++);
@@ -71,14 +72,22 @@ public class UiFrame : SdCanvasBenchmark
 				long t0 = Stopwatch.GetTimestamp();
 				this.G.Clear(Color.White);
 				this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count);
-				FrameStats.Record("SystemDrawing", Stopwatch.GetElapsedTime(t0).TotalMilliseconds);
+				Sd.Finish(this.Canvas, this.G);
+				FrameStats.Record(Sd.FrameKey, Stopwatch.GetElapsedTime(t0).TotalMilliseconds);
 				return;
 			}
 		}
 
 		this.G.Clear(Color.White);
 		this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count);
+		Sd.Finish(this.Canvas, this.G);
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
 }
 #endif
 
@@ -119,6 +128,7 @@ internal sealed class SdUiWorker : IDisposable
 
 		this.g.Clear(Color.White);
 		this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count);
+		Sd.Finish(this.canvas, this.g);
 	}
 
 	/// <summary>Returns a copy of the canvas pixels (32bpp premultiplied rows).</summary>

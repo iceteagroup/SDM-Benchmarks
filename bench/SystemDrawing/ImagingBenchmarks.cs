@@ -172,11 +172,14 @@ public class Processing : ISaveOutput
 				g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 				g.CompositingMode = CompositingMode.SourceCopy;
 				g.DrawImage(this.source, new Rectangle(0, 0, dst.Width, dst.Height), 0, 0, w, h, GraphicsUnit.Pixel);
+				Sd.Finish(dst, g);
 				return this.last = dst;
 			}
 
 			case "Crop":
-				return this.last = this.source.Clone(new Rectangle(w / 4, h / 4, w / 2, h / 2), this.source.PixelFormat);
+				this.last = this.source.Clone(new Rectangle(w / 4, h / 4, w / 2, h / 2), this.source.PixelFormat);
+				Sd.Finish(this.last, null);
+				return this.last;
 
 			case "Rotate":
 			{
@@ -188,6 +191,7 @@ public class Processing : ISaveOutput
 				g.TranslateTransform(bw / 2f, bh / 2f);
 				g.RotateTransform(45);
 				g.DrawImage(this.source, -w / 2f, -h / 2f, w, h);
+				Sd.Finish(dst, g);
 				return this.last = dst;
 			}
 
@@ -200,10 +204,17 @@ public class Processing : ISaveOutput
 				g.InterpolationMode = InterpolationMode.Bilinear;
 				g.Transform = new Matrix(1, sy, sx, 1, 0, 0);
 				g.DrawImage(this.source, 0, 0, w, h);
+				Sd.Finish(dst, g);
 				return this.last = dst;
 			}
 		}
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(() => this.SystemDrawing());
+#endif
 
 	/// <inheritdoc/>
 	public void SaveOutput(string path) => this.last?.Save(path, ImageFormat.Png);

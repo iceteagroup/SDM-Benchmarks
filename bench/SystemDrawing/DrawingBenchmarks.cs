@@ -73,7 +73,15 @@ public class FillPolygon : SdCanvasBenchmark
 		{
 			this.G.FillPath(this.brushes[i], this.paths[i]);
 		}
+
+		Sd.Finish(this.Canvas, this.G);
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
 }
 
 /// <summary>
@@ -118,6 +126,7 @@ public class DrawText : SdCanvasBenchmark
 
 			this.G.FillPath(Brushes.Gold, path);
 			this.G.DrawPath(this.pen, path);
+			Sd.Finish(this.Canvas, this.G);
 			return;
 		}
 
@@ -125,7 +134,15 @@ public class DrawText : SdCanvasBenchmark
 		{
 			this.G.DrawString(lines[i], this.font, this.brush, 10, 10 + i * Scenes.LineHeight);
 		}
+
+		Sd.Finish(this.Canvas, this.G);
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
 }
 
 /// <summary>
@@ -215,7 +232,15 @@ public class DrawShapes : SdCanvasBenchmark
 
 				break;
 		}
+
+		Sd.Finish(this.Canvas, this.G);
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
 }
 
 /// <summary>
@@ -259,7 +284,15 @@ public class MapRender : SdCanvasBenchmark
 		{
 			g.DrawLines(pen, pts);
 		}
+
+		Sd.Finish(this.Canvas, this.G);
 	}
+
+#if BENCH_PROGPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#endif
 }
 
 #if BENCH_SDM_SVG
