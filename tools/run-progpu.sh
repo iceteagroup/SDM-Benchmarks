@@ -6,7 +6,7 @@
 #   SUITES="UiFrame DrawText" tools/run-progpu.sh
 #   SUITE_TIMEOUT=3600 tools/run-progpu.sh       # seconds per engine and suite (default 1800)
 #
-# Needs: the .NET 10 SDK (ProGPU targets net10.0; every engine runs on the .NET 10 runtime), Python 3 with Pillow
+# Needs: the .NET 10 SDK (ProGPU targets net10.0; every engine runs on the newest installed runtime), Python 3 with Pillow
 # (inputs), and a Vulkan driver (software: Ubuntu's mesa-vulkan-drivers and libvulkan1).
 set -euo pipefail
 

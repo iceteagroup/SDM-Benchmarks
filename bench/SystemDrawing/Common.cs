@@ -134,9 +134,11 @@ internal static class Sd
 
 	/// <summary>
 	/// Ends a drawing operation. SDM and GDI+ have drawn when the call returns, so this compiles to nothing for them.
-	/// ProGPU only records: its frame is completed with Graphics.Flush(FlushIntention.Sync), which submits it and waits
-	/// for the GPU (draw-only), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
+	/// ProGPU only records: its frame is submitted with Graphics.Flush and completed with ProGPU's own blocking wait for
+	/// the GPU (draw-only; Flush(FlushIntention.Sync) also waits, but polls with sleeps, which on Windows rounds the time
+	/// up to the 15.6 ms timer tick), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
 	/// copies the pixels into memory (what SDM and GDI+ produce). Without a Graphics (Bitmap.Clone) it always reads back.
+	/// A lost GPU device fails the operation: ProGPU may go on without drawing anything.
 	/// </summary>
 	[System.Diagnostics.Conditional("BENCH_PROGPU")]
 	public static void Finish(Bitmap canvas, Graphics? g)
@@ -146,10 +148,18 @@ internal static class Sd
 		{
 			var data = canvas.LockBits(new Rectangle(0, 0, canvas.Width, canvas.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb);
 			canvas.UnlockBits(data);
-			return;
+		}
+		else
+		{
+			g.Flush();
+			canvas.GpuTexture.Context.PollDevice(true);
+		}
+
+		if (canvas.GpuTexture.Context.IsDeviceLost)
+		{
+			throw new InvalidOperationException("ProGPU lost the GPU device");
 		}
 #endif
-		g!.Flush(FlushIntention.Sync);
 	}
 
 #if BENCH_PROGPU

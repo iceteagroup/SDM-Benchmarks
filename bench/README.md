@@ -344,8 +344,12 @@ completed explicitly (`Sd.Finish`, compiled out for the other engines), in two v
 
 | Variant | One operation |
 |---|---|
-| `ProGPU` (draw-only) | The drawing, then `Graphics.Flush(FlushIntention.Sync)`, which submits it and waits for the GPU |
+| `ProGPU` (draw-only) | The drawing, then `Graphics.Flush()`, which submits it, and `WgpuContext.PollDevice(true)`, which waits for the GPU |
 | `ProGPU Readback` | The drawing, then `LockBits` of the whole canvas: the pixels in memory, which is what SDM and GDI+ produce |
+
+`Graphics.Flush(FlushIntention.Sync)` waits for the GPU as well, but on Windows many cases then take about 16 ms
+whatever they draw, the system's timer tick, so an application that uses it can see longer times than these. An
+operation that loses the GPU device is reported as failed.
 
 The image suites (LoadResizeSave, JpegDecode, JpegEncode) end in memory anyway and have one variant. In UiFrame's
 OpacityLayers and Effects the painter itself locks bitmaps within the frame, as it does for GDI+, so even the draw-only
@@ -356,8 +360,8 @@ variant reads pixels back there.
 - ProGPU keeps the coverage of a path it has drawn and reuses it. FillPolygon, MapRender and UiFrame draw the same
   path objects every operation, so they show the repeated frame; the first one is much slower (on llvmpipe the first
   frame of `all-states` took over three minutes, later ones about 0.2 s).
-- ProGPU targets .NET 10. Its scripts run every engine on the .NET 10 runtime (`DOTNET_ROLL_FORWARD=LatestMajor`), so
-  the times are not those of the .NET 8 reports.
+- ProGPU targets .NET 10. Its scripts run every engine on the newest installed runtime (`DOTNET_ROLL_FORWARD=LatestMajor`;
+  the report names it), so the times are not those of the .NET 8 reports.
 - `progpu-info` prints the package version and the adapter; the adapter is also in every row's note and in the job id
   (`Bench-ProGPU-GPU` or `-software`). `PROGPU_WGPU_BACKEND` picks the graphics API. Without a GPU it runs on a
   software driver (Mesa's llvmpipe), which uses every core and says little about ProGPU on a GPU.

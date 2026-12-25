@@ -60,7 +60,7 @@ if (-not (Test-Path (Join-Path $inputs 'manifest.json'))) {
 }
 $env:BENCH_INPUTS = $inputs
 $env:PROGPU_WGPU_BACKEND = $Backend
-# Every engine on the same (.NET 10) runtime.
+# Every engine on the same runtime, the newest installed one.
 $env:DOTNET_ROLL_FORWARD = 'LatestMajor'
 
 $runners = @(
