@@ -22,6 +22,8 @@ bench/
   Direct2D/                          the same suites for Direct2D, DirectWrite and WIC (Windows)
   Wpf/                               the UI frame suites for WPF, and the on-screen measurement (Windows)
   Impeller/                          the drawing and UI frame suites for Impeller (C API through P/Invoke, OpenGL ES)
+  SdmGpu/                            the SDM GPU runner: starts the GPU package, counts what it does (its suites are SystemDrawing/)
+  SkiaGpu/                           the SkiaSharp GPU runner: device, canvas and Processing (its other suites are Comparators/)
   ProGpu/                            the ProGPU runner's device info (its suites are SystemDrawing/)
   prepare.py                         downloads and generates the inputs (Python 3 + Pillow)
   lib/                               the prebuilt SDM DLL under test (sdm/) and the SVG scene
@@ -39,6 +41,8 @@ builds one runner per target from shared sources:
 | `direct2d` | `-p:BenchTarget=direct2d` | `Direct2D/` | not referenced (Direct2D, DirectWrite, WIC; `net8.0-windows`, Windows only at run time) |
 | `impeller` | `-p:BenchTarget=impeller` | `Impeller/` | not referenced (Impeller through its C API on OpenGL ES/EGL; Linux only at run time; `tools/get-impeller.sh` fetches the library) |
 | `progpu` | `-p:BenchTarget=progpu` | `SystemDrawing/`, `ProGpu/` | ProGPU.System.Drawing.Common (WebGPU through wgpu-native; `net10.0`) |
+| `sdmgpu` | `-p:BenchTarget=sdmgpu [-p:SdmPackageVersion=<version>]` | `SystemDrawing/`, `SdmGpu/` | SDM and its optional GPU package, both from nuget.org |
+| `skiagpu` | `-p:BenchTarget=skiagpu` | the drawing suites of `Comparators/`, `SkiaGpu/` | not referenced (SkiaSharp on Direct3D 12 or Vulkan; `net10.0`) |
 | `wpf` | `-p:BenchTarget=wpf` | `Wpf/` (plus the System.Drawing UI painter for `wpf-window`) | the SDM DLL in `lib/sdm/`, used only by `wpf-window` (WPF; `net8.0-windows`, `UseWPF`, Windows only at run time) |
 
 The project also has an `sdm` flavour, the default without `BenchTarget`, which builds SDM from source. It expects the
@@ -70,6 +74,7 @@ with one thread. SDM's SVG filters can use several threads (only
 | UiFrame | One complete UI frame (see "UI frame suite" below): a control-heavy window at 1080p and 4K, zoomed 1.25/1.5/2.0, opacity layers, effects, a dirty-region repaint, a data grid, an animation tick | System.Drawing, SkiaSharp, Direct2D and Impeller (draw-only and readback) |
 | ComplexVector | Render `lib/4-stress.svg` (our own scene) | SDM only (`SvgDocument.Render`) |
 | Processing | On a 2048x1365 photo, producing a new image: `Resize` (to 1/4, bicubic), `Crop` (centre half), `Rotate` (45 degrees, bilinear), `Skew` (20/10 degrees, bilinear) | System.Drawing (`DrawImage` with transforms, `Bitmap.Clone`), SkiaSharp, Magick, NetVips |
+| LargeImages | On 1920x1080 and 3840x2160 canvases, with the same photo scaled to that size: `Rotate` (7 degrees, bicubic), `Enlarge` (the top left quarter to the whole canvas, bicubic), `Blur` (the whole canvas, sigma 12), `Shadow` (of an ellipse, sigma 12) | SDM (`DrawImage`, `ImageEffects`), GDI+ and ProGPU (`Rotate` and `Enlarge` only: System.Drawing has no blur), SkiaSharp (Mitchell; blur and drop-shadow image filters) |
 | GaussianBlur | Sigma 3 on the same photo | SkiaSharp, Magick, NetVips (not run for SDM, whose `ImageEffects.GaussianBlur` is measured in `UiFrame` Effects; GDI+ has no blur) |
 | DetectEdges | Each library's default edge operator | Magick (`Edge(1)`), NetVips (`Sobel`); SkiaSharp has no edge detector (a 3x3 convolution filter takes ~8 s on the CPU and is left out) |
 | Throughput | One unit of work on each of N dedicated worker threads at once, every worker with its own objects. Units: `LoadResizeSave` of one 2892x2496 photo and `DrawScene` (100 translucent ellipses, 200 translucent rectangles, 25 stroked polygons, 8 text lines on 800x600), on 1, 2 and 4 workers; the UI workloads (one UiFrame frame per worker, see "UI throughput" below) on 1, 2, 4, 8 and 16 workers | System.Drawing, SkiaSharp, Direct2D (per device and shared device, draw-only and readback), WIC |
@@ -372,7 +377,36 @@ variant reads pixels back there.
   hatch pattern is lighter, and its Bézier curves are flattened coarsely enough to show corners.
 
 **Runs.** `tools/run-progpu.sh` (Linux) and `tools/run-progpu.ps1` (Windows, with GDI+) write `out/progpu/report.md`
-with SDM as the baseline.
+with SDM on the CPU as the baseline. They also run the next two.
+
+## SDM GPU and SkiaSharp GPU
+
+**`SDM GPU`** is SDM with its optional package `IceTeaGroup.SystemDrawing-NT.Gpu` and `GpuAcceleration.Mode = GpuMode.Auto`.
+The package takes over large blurs, drop shadows and images that are scaled, rotated or skewed, and only where it expects
+the GPU of the computer to be faster; everything else is drawn by the CPU as before. Every result ends in memory, so
+there is no readback variant. The runner waits for the package's own start (`WarmUp`) before it measures.
+
+- The same runner with `--gpu off` is the baseline `SDM new`, so both columns are the same released build. Before, the
+  baseline of this comparison was the DLL in `lib/sdm/`.
+- The note of every row says how many GPU calls one operation made, or `CPU` when the package left the work there.
+- Only the suites with such operations have an `SDM GPU` column: UiFrame, Processing, LargeImages, LoadResizeSave and
+  Throughput.
+- The package does not count software renderers as GPUs. On llvmpipe the CPU does all the work, and the column
+  shows only what having the package costs then.
+
+**`SkiaSharp GPU`** is SkiaSharp with Skia's GPU backend Ganesh: a `GRContext` on Direct3D 12 on Windows (the adapter
+Windows ranks fastest) and on Vulkan elsewhere, through SkiaSharp's packages `SkiaSharp.Direct3D.Vortice` and
+`SkiaSharp.Vulkan.SharpVk`. It runs the same drawing code as the `SkiaSharp` column. Skia records, like ProGPU, so there
+are the same two variants:
+
+| Variant | One operation |
+|---|---|
+| `SkiaSharp GPU` (draw-only) | The drawing, then `SKSurface.Flush()` and `GRContext.Submit(true)`, which waits for the GPU |
+| `SkiaSharp GPU Readback` | The drawing, then `SKSurface.ReadPixels` of the whole canvas into memory |
+
+Each benchmark, and each Throughput worker, has a `GRContext` and a queue of its own. Skia keeps uploaded images and
+glyphs between operations, so the times are those of a repeated frame. JPEG encoding, decoding and LoadResizeSave do not
+use the GPU and are not run. `sdmgpu-info` and `skiagpu-info` print the versions and devices.
 
 ## Impeller
 

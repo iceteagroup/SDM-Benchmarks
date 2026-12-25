@@ -1,12 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     System.Drawing benchmark suite (README.md). One set of sources, three runner flavours selected with
-    -p:BenchTarget=<sdm|sdmdll|gdiplus|comparators|direct2d|wpf|impeller|progpu>, because System.Drawing.Managed and System.Drawing.Common define the same
+    -p:BenchTarget=<sdm|sdmdll|sdmgpu|gdiplus|comparators|direct2d|wpf|impeller|progpu|skiagpu>, because System.Drawing.Managed and System.Drawing.Common define the same
     type names and cannot live in one assembly:
 
       sdm          SystemDrawing/*.cs against System.Drawing.Managed, built from $(SdmRoot) (default: this worktree).
                    run.sh builds it twice: the new SDM (this worktree) and SDM 4.2 (a read-only export of the 4.2 branch),
                    each with its own -p:BenchFlavour so that the outputs do not collide.
+      sdmgpu       the same SystemDrawing/*.cs against the released SDM packages from nuget.org: SDM and its optional GPU
+                   package, plus SdmGpu/*.cs. One runner measures both: its option "gpu off" is SDM on the CPU.
       gdiplus      the same SystemDrawing/*.cs against System.Drawing.Common (real GDI+). Windows only at run time.
       comparators  Comparators/*.cs: SkiaSharp, Magick.NET, NetVips, MagicScaler as black-box packages.
       direct2d     Direct2D/*.cs: Direct2D (on a D3D11 device, hardware or WARP), DirectWrite and WIC through the Vortice
@@ -17,6 +19,8 @@
                    Flutter's prebuilt impeller_sdk.zip, tools/get-impeller.sh), on an offscreen OpenGL ES framebuffer
                    (EGL; a GPU, or Mesa's llvmpipe in software). Linux only at run time.
       progpu       SystemDrawing/*.cs again, against ProGPU.System.Drawing.Common (WebGPU), plus ProGpu/*.cs. net10.0.
+      skiagpu      The SkiaSharp drawing benchmarks of Comparators/ on Skia's own GPU backend (Ganesh): Direct3D 12 on
+                   Windows, Vulkan elsewhere, plus SkiaGpu/*.cs. net10.0.
 
     Infrastructure/*.cs (inputs, job, result export, report) is shared by all flavours and uses only the BCL.
     This project is a test tool and is never packed or shipped.
@@ -86,6 +90,18 @@
     <None Include="$(MSBuildThisFileDirectory)lib/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- sdmgpu: the same System.Drawing benchmarks against SDM's released packages, with the optional GPU package (blurs,
+       shadows and resampled images on the GPU where that is faster). The GPU package needs exactly its version of SDM. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'sdmgpu'">
+    <SdmPackageVersion Condition="'$(SdmPackageVersion)' == ''">4.2.1-beta.11</SdmPackageVersion>
+    <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM;BENCH_SDM_GPU;BENCH_ENCODER_PARAMETERS;BENCH_SDM_SVG;BENCH_SDM_EFFECTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'sdmgpu'">
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmPackageVersion)" />
+    <Compile Include="SystemDrawing/**/*.cs;SdmGpu/**/*.cs" />
+    <None Include="$(MSBuildThisFileDirectory)lib/4-stress.svg" Link="4-stress.svg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <PropertyGroup Condition="'$(BenchTarget)' == 'gdiplus'">
     <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_GDIPLUS;BENCH_ENCODER_PARAMETERS</DefineConstants>
   </PropertyGroup>
@@ -105,6 +121,21 @@
     <!-- wgpu-native's DevicePoll, to wait for the GPU without ProGPU's sleeps (ProGpu/Info.cs). -->
     <PackageReference Include="Silk.NET.WebGPU.Extensions.WGPU" Version="2.23.0" />
     <Compile Include="SystemDrawing/**/*.cs;ProGpu/**/*.cs" />
+  </ItemGroup>
+
+  <!-- skiagpu: the comparators' SkiaSharp drawing benchmarks on the GPU, through SkiaSharp's own Direct3D 12 and Vulkan
+       packages. net10.0: the Direct3D package has no older target. -->
+  <PropertyGroup Condition="'$(BenchTarget)' == 'skiagpu'">
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);BENCH_SKIA_GPU</DefineConstants>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BenchTarget)' == 'skiagpu'">
+    <PackageReference Include="SkiaSharp" Version="4.154.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.154.0" />
+    <PackageReference Include="SkiaSharp.Direct3D.Vortice" Version="4.154.0" />
+    <PackageReference Include="SkiaSharp.Vulkan.SharpVk" Version="4.154.0" />
+    <Compile Include="Comparators/Common.cs;Comparators/DrawingBenchmarks.cs;Comparators/UiFrame.cs;Comparators/Throughput.cs;Comparators/LargeImages.cs;SkiaGpu/**/*.cs" />
   </ItemGroup>
 
   <!-- Comparators: black-box NuGet packages, public API only. Licences are listed in README.md. -->

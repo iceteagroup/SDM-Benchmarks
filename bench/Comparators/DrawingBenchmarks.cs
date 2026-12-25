@@ -13,18 +13,13 @@ namespace DrawingBenchmarks;
 /// </summary>
 public abstract class CmpCanvasBenchmark : ISaveOutput
 {
-	/// <summary>Gets the Skia bitmap.</summary>
-	protected SKBitmap SkBitmap { get; private set; } = null!;
+	private SkTarget target = null!;
 
 	/// <summary>Gets the Skia canvas.</summary>
-	protected SKCanvas Sk { get; private set; } = null!;
+	protected SKCanvas Sk => this.target.Canvas;
 
 	/// <summary>Creates the canvas.</summary>
-	protected void CreateCanvas(int width, int height)
-	{
-		this.SkBitmap = new SKBitmap(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
-		this.Sk = new SKCanvas(this.SkBitmap);
-	}
+	protected void CreateCanvas(int width, int height) => this.target = new SkTarget(width, height);
 
 	/// <summary>Clears the Skia canvas and returns it.</summary>
 	protected SKCanvas BeginSkia()
@@ -33,20 +28,18 @@ public abstract class CmpCanvasBenchmark : ISaveOutput
 		return this.Sk;
 	}
 
+	/// <summary>Ends a drawing operation (<see cref="SkTarget.Finish"/>).</summary>
+	protected void Finish() => this.target.Finish();
+
 	/// <summary>Releases the canvas.</summary>
 	[GlobalCleanup]
 	public virtual void GlobalCleanup()
 	{
-		this.Sk?.Dispose();
-		this.SkBitmap?.Dispose();
+		this.target?.Dispose();
 	}
 
 	/// <inheritdoc/>
-	public void SaveOutput(string path)
-	{
-		using var data = this.SkBitmap.Encode(SKEncodedImageFormat.Png, 100);
-		System.IO.File.WriteAllBytes(path, data.ToArray());
-	}
+	public void SaveOutput(string path) => this.target.Save(path);
 }
 
 /// <summary>
@@ -80,7 +73,15 @@ public class FillPolygon : CmpCanvasBenchmark
 		{
 			c.DrawPath(this.skPaths[i], this.skPaints[i]);
 		}
+
+		this.Finish();
 	}
+
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
 }
 
 /// <summary>
@@ -143,7 +144,15 @@ public class DrawText : CmpCanvasBenchmark
 					break;
 			}
 		}
+
+		this.Finish();
 	}
+
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
 }
 
 /// <summary>
@@ -250,7 +259,15 @@ public class DrawShapes : CmpCanvasBenchmark
 
 				break;
 		}
+
+		this.Finish();
 	}
+
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
 }
 
 /// <summary>
@@ -294,5 +311,13 @@ public class MapRender : CmpCanvasBenchmark
 		{
 			c.DrawPath(path, paint);
 		}
+
+		this.Finish();
 	}
+
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
 }

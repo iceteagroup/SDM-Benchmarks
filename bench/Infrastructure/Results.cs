@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using BenchmarkDotNet.Reports;
+using BenchmarkDotNet.Running;
 
 namespace DrawingBenchmarks;
 
@@ -61,7 +62,7 @@ public static class Results
 				var row = new ResultRow
 				{
 					Suite = bc.Descriptor.Type.Name,
-					Case = string.Join(", ", bc.Parameters.Items.Select(p => $"{p.Name}={p.Value}")),
+					Case = CaseName(bc),
 					Impl = method == "SystemDrawing" ? run : method.Replace('_', ' '),
 					Run = run,
 				};
@@ -83,6 +84,9 @@ public static class Results
 
 		return rows;
 	}
+
+	/// <summary>Gets the case name of a benchmark: its parameter values, e.g. "Image=large.jpg, Quality=75".</summary>
+	public static string CaseName(BenchmarkCase bc) => string.Join(", ", bc.Parameters.Items.Select(p => $"{p.Name}={p.Value}"));
 
 	/// <summary>Writes rows to a JSON file.</summary>
 	public static void Save(string path, List<ResultRow> rows)

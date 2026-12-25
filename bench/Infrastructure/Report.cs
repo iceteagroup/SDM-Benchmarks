@@ -24,14 +24,14 @@ public static class Report
 	/// <summary>Overview columns, in order; other implementations appear only in the detail tables.</summary>
 	private static readonly string[] Families =
 	{
-		"SDM new", "SDM 4.2", "GDI+", "Direct2D", "Direct2D Readback", "Direct2D (per device)", "Direct2D Readback (per device)",
-		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "Impeller", "Impeller Readback", "ProGPU", "ProGPU Readback", "SkiaSharp", "Magick", "NetVips", "MagicScaler",
+		"SDM new", "SDM GPU", "SDM 4.2", "GDI+", "Direct2D", "Direct2D Readback", "Direct2D (per device)", "Direct2D Readback (per device)",
+		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "Impeller", "Impeller Readback", "ProGPU", "ProGPU Readback", "SkiaSharp", "SkiaSharp GPU", "SkiaSharp GPU Readback", "Magick", "NetVips", "MagicScaler",
 	};
 
 	/// <summary>Suite order of the report (unknown suites follow alphabetically).</summary>
 	private static readonly string[] SuiteOrder =
 	{
-		"LoadResizeSave", "JpegEncode", "JpegDecode", "FillPolygon", "DrawText", "DrawShapes", "MapRender", "UiFrame", "ComplexVector", "Processing", "GaussianBlur", "DetectEdges", "Throughput",
+		"LoadResizeSave", "JpegEncode", "JpegDecode", "FillPolygon", "DrawText", "DrawShapes", "MapRender", "UiFrame", "ComplexVector", "Processing", "LargeImages", "GaussianBlur", "DetectEdges", "Throughput",
 	};
 
 	/// <summary>

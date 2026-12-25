@@ -1,10 +1,11 @@
 <#
 .SYNOPSIS
-  Runs ProGPU (its System.Drawing.Common package, WebGPU) against SDM, GDI+ and SkiaSharp on this Windows machine and
-  its GPU, one combined report with SDM as the baseline, in out/progpu/ (bench/README.md, "ProGPU").
+  Runs SDM (released packages, on the CPU and with its GPU package), GDI+, ProGPU (its System.Drawing.Common package,
+  WebGPU) and SkiaSharp (CPU and GPU) on this Windows machine and its GPU, one combined report with SDM as the baseline,
+  in out/progpu/ (bench/README.md, "ProGPU").
 
 .PARAMETER Suites
-  Suites to run: FillPolygon DrawText DrawShapes MapRender UiFrame Processing LoadResizeSave JpegDecode JpegEncode Throughput.
+  Suites to run: FillPolygon DrawText DrawShapes MapRender UiFrame Processing LargeImages LoadResizeSave JpegDecode JpegEncode Throughput.
 
 .PARAMETER Backend
   The graphics API ProGPU uses (PROGPU_WGPU_BACKEND): automatic (default), dx12, vulkan or gl.
@@ -20,7 +21,7 @@
   powershell -ExecutionPolicy Bypass -File tools\run-progpu.ps1 -Suites UiFrame,DrawText -SkipCheck
 #>
 param(
-  [string[]] $Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LoadResizeSave', 'JpegDecode', 'JpegEncode', 'Throughput'),
+  [string[]] $Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LargeImages', 'LoadResizeSave', 'JpegDecode', 'JpegEncode', 'Throughput'),
   [ValidateSet('automatic', 'dx12', 'vulkan', 'gl')] [string] $Backend = 'automatic',
   [int] $SuiteTimeout = 1800,
   [switch] $SkipCheck
@@ -64,32 +65,42 @@ $env:PROGPU_WGPU_BACKEND = $Backend
 $env:DOTNET_ROLL_FORWARD = 'LatestMajor'
 
 $runners = @(
-  @{ Target = 'sdmdll'; Label = 'SDM new'; Tfm = 'net8.0'; Filter = '*.{0}.*' },
+  @{ Target = 'sdmgpu'; Label = 'SDM new'; Tfm = 'net8.0'; Filter = '*.{0}.*'; Options = @('--gpu', 'off') },
+  # Only the suites with operations that SDM's GPU package can take over.
+  @{ Target = 'sdmgpu'; Label = 'SDM GPU'; Tfm = 'net8.0'; Filter = '*.{0}.*'; Options = @('--gpu', 'auto'); Suites = @('UiFrame', 'Processing', 'LargeImages', 'LoadResizeSave', 'Throughput') },
   @{ Target = 'gdiplus'; Label = 'GDI+'; Tfm = 'net8.0'; Filter = '*.{0}.*' },
   @{ Target = 'progpu'; Label = 'ProGPU'; Tfm = 'net10.0'; Filter = '*.{0}.*' },
-  @{ Target = 'comparators'; Label = 'Comparators'; Tfm = 'net8.0'; Filter = '*.{0}.SkiaSharp*' }
+  @{ Target = 'comparators'; Label = 'Comparators'; Tfm = 'net8.0'; Filter = '*.{0}.SkiaSharp*' },
+  @{ Target = 'skiagpu'; Label = 'SkiaSharp GPU'; Tfm = 'net10.0'; Filter = '*.{0}.*'; Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LargeImages', 'Throughput') }
 )
 foreach ($r in $runners) {
+  $r.Dll = Join-Path $root "bench\bin\$($r.Target)\Release\$($r.Tfm)\DrawingBenchmarks.dll"
+  if ($r.Label -eq 'SDM GPU') { continue }
   Write-Host "Building the $($r.Target) runner"
   & dotnet build bench/System.Drawing.Benchmarks.csproj -c Release "-p:BenchTarget=$($r.Target)" --nologo -v q
   if ($LASTEXITCODE -ne 0) { Fail "The $($r.Target) build failed." }
-  $r.Dll = Join-Path $root "bench\bin\$($r.Target)\Release\$($r.Tfm)\DrawingBenchmarks.dll"
 }
 $sdm = $runners[0].Dll
-$progpu = $runners[2].Dll
+$progpu = $runners[3].Dll
+$skiaGpu = $runners[5].Dll
 
 # --- Meta ---------------------------------------------------------------------------------------------------------
 if (Test-Path $parts) { Remove-Item $parts -Recurse -Force }
 New-Item -ItemType Directory -Force $parts | Out-Null
 $info = & dotnet $progpu progpu-info
 if ($LASTEXITCODE -ne 0) { $info | Write-Host; Fail "ProGPU did not start." }
+$sdmInfo = & dotnet $sdm sdmgpu-info
+$skiaInfo = & dotnet $skiaGpu skiagpu-info
+if ($LASTEXITCODE -ne 0) { $skiaInfo | Write-Host; Fail "SkiaSharp did not start on the GPU." }
 $cpu = (Get-CimInstance Win32_Processor | Select-Object -First 1).Name
 $os = Get-CimInstance Win32_OperatingSystem
 $gpus = (Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.Name), driver $($_.DriverVersion)" }) -join '; '
 $runtime = & dotnet --list-runtimes | Where-Object { $_ -match '^Microsoft\.NETCore\.App ' } | Select-Object -Last 1
 $meta = Join-Path $out 'meta.txt'
 @(
+  ($sdmInfo | Select-Object -Last 1),
   ($info | Select-Object -Last 1),
+  ($skiaInfo | Select-Object -Last 1),
   "machine:  $cpu, $([Environment]::ProcessorCount) logical cores, $($os.Caption) $($os.Version)",
   "gpus:     $gpus",
   "runtime:  $(($runtime -split ' ')[0..1] -join ' ') (every engine)",
@@ -115,9 +126,10 @@ function Invoke-Runner([string] $dll, [string[]] $arguments, [string] $log) {
 
 foreach ($s in $Suites) {
   foreach ($r in $runners) {
+    if ($r.Suites -and $r.Suites -notcontains $s) { continue }
     Write-Host "run: $($r.Label) / $s"
-    $name = "$($r.Target)-$s"
-    Invoke-Runner $r.Dll @('run', '--label', $r.Label, '--out', (Join-Path $parts $name), ($r.Filter -f $s)) (Join-Path $parts "$name.log")
+    $name = "$($r.Label -replace '[ +]', '')-$s"
+    Invoke-Runner $r.Dll (@('run', '--label', $r.Label, '--out', (Join-Path $parts $name)) + @($r.Options | Where-Object { $_ }) + @($r.Filter -f $s)) (Join-Path $parts "$name.log")
   }
 }
 $files = Get-ChildItem $parts -Recurse -Filter 'results-*.json' | ForEach-Object { $_.FullName }
@@ -126,9 +138,10 @@ if (-not $files) { Fail "No results." }
 
 # --- Outputs, to compare by eye -----------------------------------------------------------------------------------
 if (-not $SkipCheck) {
-  foreach ($r in $runners[0..2]) {
+  foreach ($r in $runners) {
     Write-Host "check: $($r.Label)"
-    Invoke-Runner $r.Dll @('check', '--save', (Join-Path $out "check\$($r.Target)"), 'DrawText.', 'DrawShapes.', 'MapRender.', 'UiFrame.', 'Processing.') (Join-Path $out "check-$($r.Target).log")
+    $name = $r.Label -replace '[ +]', ''
+    Invoke-Runner $r.Dll (@('check', '--save', (Join-Path $out "check\$name")) + @($r.Options | Where-Object { $_ }) + @('DrawText.', 'DrawShapes.', 'MapRender.', 'UiFrame.', 'Processing.', 'LargeImages.')) (Join-Path $out "check-$name.log")
   }
 }
 Write-Host "Report: $out\report.md" -ForegroundColor Green

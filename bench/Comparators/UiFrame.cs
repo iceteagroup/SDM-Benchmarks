@@ -51,6 +51,7 @@ public class UiFrame : CmpCanvasBenchmark
 		{
 			case "DirtyRegion":
 				this.painter.PaintDirty(this.scene, UiScenes.DirtyRect, this.Sk);
+				this.Finish();
 				return;
 			case "DataGrid":
 				UiScenes.SetScroll(this.scene, this.frame++);
@@ -60,15 +61,21 @@ public class UiFrame : CmpCanvasBenchmark
 				UiScenes.SetAnimationFrame(this.scene, this.frame++);
 				long t0 = Stopwatch.GetTimestamp();
 				this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count, this.BeginSkia());
-				this.Sk.Flush();
-				FrameStats.Record("SkiaSharp", Stopwatch.GetElapsedTime(t0).TotalMilliseconds);
+				this.Finish();
+				FrameStats.Record(SkTarget.FrameKey, Stopwatch.GetElapsedTime(t0).TotalMilliseconds);
 				return;
 			}
 		}
 
 		this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count, this.BeginSkia());
-		this.Sk.Flush();
+		this.Finish();
 	}
+
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
 }
 
 /// <summary>
@@ -78,7 +85,7 @@ public class UiFrame : CmpCanvasBenchmark
 internal sealed class SkUiWorker : IDisposable
 {
 	private readonly UiScene scene;
-	private readonly SKBitmap bitmap;
+	private readonly SkTarget target;
 	private readonly SKCanvas canvas;
 	private readonly SkUiPainter painter;
 	private readonly bool grid;
@@ -88,8 +95,8 @@ internal sealed class SkUiWorker : IDisposable
 	{
 		this.scene = UiScenes.Create(uiCase);
 		this.grid = this.scene.Grid != null;
-		this.bitmap = new SKBitmap(new SKImageInfo(this.scene.Width, this.scene.Height, SKColorType.Rgba8888, SKAlphaType.Premul));
-		this.canvas = new SKCanvas(this.bitmap);
+		this.target = new SkTarget(this.scene.Width, this.scene.Height);
+		this.canvas = this.target.Canvas;
 		this.painter = new SkUiPainter(this.canvas);
 	}
 
@@ -102,24 +109,19 @@ internal sealed class SkUiWorker : IDisposable
 
 		this.canvas.Clear(SKColors.White);
 		this.painter.Paint(this.scene.Items, 0, this.scene.Items.Count, this.canvas);
-		this.canvas.Flush();
+		this.target.Finish();
 	}
 
 	/// <summary>Returns a copy of the bitmap pixels.</summary>
-	public byte[] Pixels() => this.bitmap.GetPixelSpan().ToArray();
+	public byte[] Pixels() => this.target.Pixels();
 
 	/// <summary>Saves the bitmap as PNG.</summary>
-	public void Save(string path)
-	{
-		using var data = this.bitmap.Encode(SKEncodedImageFormat.Png, 100);
-		System.IO.File.WriteAllBytes(path, data.ToArray());
-	}
+	public void Save(string path) => this.target.Save(path);
 
 	public void Dispose()
 	{
 		this.painter.Dispose();
-		this.canvas.Dispose();
-		this.bitmap.Dispose();
+		this.target.Dispose();
 	}
 }
 

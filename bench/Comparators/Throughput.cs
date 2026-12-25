@@ -79,6 +79,12 @@ public class Throughput : ISaveOutput
 	[Benchmark]
 	public void SkiaSharp() => this.pool.Run(this.skia);
 
+#if BENCH_SKIA_GPU
+	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="SkTarget"/>).</summary>
+	[Benchmark]
+	public void SkiaSharp_Readback() => SkTarget.WithReadback(() => this.SkiaSharp());
+#endif
+
 	/// <summary>
 	/// Check: compares every worker's last frame with worker 0's, and with one worker saves the frame (one frame per
 	/// UI workload, to compare with the other engines).
@@ -103,8 +109,7 @@ public class Throughput : ISaveOutput
 	private sealed class Worker : IDisposable
 	{
 		private readonly MemoryStream output = new();
-		private readonly SKBitmap skBitmap = new(new SKImageInfo(Scenes.Width, Scenes.Height, SKColorType.Rgba8888, SKAlphaType.Premul));
-		private readonly SKCanvas sk;
+		private readonly SkTarget target = new(Scenes.Width, Scenes.Height);
 		private readonly SKFont skFont;
 		private readonly SKPaint[] skFills = Scenes.Colors.Select(c => new SKPaint { IsAntialias = true, Color = new SKColor((c & 0xFFFFFF) | 0x80000000) }).ToArray();
 		private readonly SKPaint[] skStrokes = Scenes.Colors.Take(100).Select(c => new SKPaint { IsAntialias = true, Color = new SKColor(c), Style = SKPaintStyle.Stroke, StrokeWidth = 3 }).ToArray();
@@ -112,7 +117,6 @@ public class Throughput : ISaveOutput
 
 		public Worker()
 		{
-			this.sk = new SKCanvas(this.skBitmap);
 			var typeface = Inputs.FontFile is { } f ? SKTypeface.FromFile(f) : SKTypeface.FromFamilyName(Inputs.FontFamily);
 			this.skFont = new SKFont(typeface, Scenes.FontPixels);
 		}
@@ -130,7 +134,7 @@ public class Throughput : ISaveOutput
 		public void DrawSceneSkia()
 		{
 			var s = Scenes.ThroughputScene;
-			var c = this.sk;
+			var c = this.target.Canvas;
 			c.Clear(SKColors.White);
 			for (int i = 0; i < s.Ellipses; i++)
 			{
@@ -156,12 +160,10 @@ public class Throughput : ISaveOutput
 			{
 				c.DrawText(Scenes.TextLines[i], 10, 10 + i * Scenes.LineHeight + ascent, SKTextAlign.Left, this.skFont, this.skText);
 			}
+
+			this.target.Finish();
 		}
 
-		public void Dispose()
-		{
-			this.sk.Dispose();
-			this.skBitmap.Dispose();
-		}
+		public void Dispose() => this.target.Dispose();
 	}
 }

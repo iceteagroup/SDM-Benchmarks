@@ -23,6 +23,9 @@ public static class BenchConfig
 	/// <summary>Gets or sets an optional filter of the cases to run (the Direct2D runner drops the combinations that do not apply).</summary>
 	public static Func<BenchmarkDotNet.Running.BenchmarkCase, bool>? CaseFilter { get; set; }
 
+	/// <summary>Gets or sets an additional diagnoser (the SDM GPU runner counts the operations that ran on the GPU).</summary>
+	public static IDiagnoser? Diagnoser { get; set; }
+
 	/// <summary>
 	/// Creates the configuration. The job runs in-process (the runner flavours are selected with MSBuild properties
 	/// that BenchmarkDotNet's generated projects would not see) with a short schedule close to ShortRun: 1 launch,
@@ -58,6 +61,11 @@ public static class BenchConfig
 			.WithArtifactsPath(artifacts)
 			.WithOptions(ConfigOptions.DisableLogFile | ConfigOptions.JoinSummary | ConfigOptions.DisableOptimizationsValidator)
 			.WithSummaryStyle(BenchmarkDotNet.Reports.SummaryStyle.Default.WithMaxParameterColumnWidth(40));
+		if (Diagnoser != null)
+		{
+			config.AddDiagnoser(Diagnoser);
+		}
+
 		string heavyId = heavy.Id;
 		config.AddFilter(new BenchmarkDotNet.Filters.SimpleFilter(bc =>
 		{

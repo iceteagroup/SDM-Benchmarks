@@ -22,11 +22,14 @@ namespace DrawingBenchmarks;
 ///                          [--idle 15,60] [--overlap n] [--server-gc true] [--meta file]   process memory suite (one child per case)
 /// DrawingBenchmarks memory-report --out dir [--meta file] memory-*.json ...   merge memory results into memory-report.md/json
 /// DrawingBenchmarks impeller-info                                             (impeller flavour) print the Impeller SDK and its GL device
+/// DrawingBenchmarks sdmgpu-info                                               (sdmgpu flavour) print the SDM packages and the state of the GPU
 /// DrawingBenchmarks progpu-info                                               (progpu flavour) print the ProGPU package and its device
+/// DrawingBenchmarks skiagpu-info                                              (skiagpu flavour) print SkiaSharp and its GPU device
 /// DrawingBenchmarks d2d-info                                                  (direct2d flavour) print the Direct2D device
 /// DrawingBenchmarks wpf-info                                                  (wpf flavour) print the WPF runtime and rendering tier
 /// DrawingBenchmarks wpf-window --out dir [--cases a,b] [--modes hardware,software,sdm] [--frames 300] [--warmup 60] [--capture dir]
 ///                                                                             (wpf flavour) on-screen frame times in a real WPF window
+/// The sdmgpu flavour also takes --gpu off (run, check): SDM without its GPU package's acceleration.
 /// </code>
 /// </summary>
 public static class Program
@@ -45,6 +48,8 @@ public static class Program
 		"impeller";
 #elif BENCH_PROGPU
 		"progpu";
+#elif BENCH_SKIA_GPU
+		"skiagpu";
 #else
 		"comparators";
 #endif
@@ -64,6 +69,12 @@ public static class Program
 				string label = opts.GetValueOrDefault("label") ?? DefaultLabel();
 				string outDir = Path.GetFullPath(opts.GetValueOrDefault("out") ?? "out");
 				Setup.SingleThreaded();
+#if BENCH_SDM_GPU
+				SdmGpuInfo.Start(opts.GetValueOrDefault("gpu"));
+				BenchConfig.JobId = "Bench-SDM-" + SdmGpuInfo.Kind;
+				BenchConfig.Diagnoser = SdmGpuInfo.Usage;
+				Console.WriteLine("SDM: " + SdmGpuInfo.Describe());
+#endif
 				var bdnArgs = new List<string>();
 				var filters = rest.Count > 0 ? rest : new List<string> { "*" };
 				bdnArgs.Add("--filter");
@@ -86,6 +97,11 @@ public static class Program
 				BenchConfig.JobId = "Bench-ProGPU-" + ProGpuInfo.Kind;
 				Console.WriteLine("ProGPU: " + ProGpuInfo.Describe());
 #endif
+#if BENCH_SKIA_GPU
+				BenchConfig.JobId = "Bench-Skia-" + SkiaGpuInfo.Kind;
+				BenchConfig.CaseFilter = bc => SkiaGpuInfo.Applies(bc.Parameters.Items.ToDictionary(p => p.Name, p => (object?)p.Value));
+				Console.WriteLine("SkiaSharp GPU: " + SkiaGpuInfo.Describe());
+#endif
 				var config = BenchConfig.Create(Path.Combine(outDir, "artifacts-" + Slug(label)));
 				var summaries = BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly).Run(bdnArgs.ToArray(), config).ToList();
 				var rows = Results.FromSummaries(summaries, label);
@@ -102,6 +118,12 @@ public static class Program
 #if BENCH_PROGPU
 				ProGpuInfo.Finish(rows);
 #endif
+#if BENCH_SDM_GPU
+				SdmGpuInfo.Finish(rows);
+#endif
+#if BENCH_SKIA_GPU
+				SkiaGpuInfo.Finish(rows);
+#endif
 #if BENCH_SYSTEM_DRAWING && !BENCH_ENCODER_PARAMETERS
 				foreach (var r in rows.Where(r => r.Suite is "JpegEncode" or "LoadResizeSave"))
 				{
@@ -116,6 +138,9 @@ public static class Program
 
 			case "check":
 				Setup.SingleThreaded();
+#if BENCH_SDM_GPU
+				SdmGpuInfo.Start(opts.GetValueOrDefault("gpu"));
+#endif
 				return Check(opts.GetValueOrDefault("save"), rest);
 
 			case "loop":
@@ -170,6 +195,21 @@ public static class Program
 				return 0;
 
 #endif
+#if BENCH_SDM_GPU
+			case "sdmgpu-info":
+				// The SDM packages and the GPU they use, for the report meta.
+				SdmGpuInfo.Start("auto");
+				Console.WriteLine("sdm:      " + SdmGpuInfo.Describe());
+				return 0;
+
+#endif
+#if BENCH_SKIA_GPU
+			case "skiagpu-info":
+				// SkiaSharp and the device its GPU backend renders on, for the report meta.
+				Console.WriteLine("skia:     " + SkiaGpuInfo.Describe());
+				return 0;
+
+#endif
 #if BENCH_PROGPU
 			case "progpu-info":
 				// The ProGPU package and the adapter it renders on, for the report meta.
@@ -216,6 +256,7 @@ public static class Program
 		"wpf" => "WPF",
 		"impeller" => "Impeller",
 		"progpu" => "ProGPU",
+		"skiagpu" => "SkiaSharp GPU",
 		_ => "Comparators",
 	};
 
@@ -284,6 +325,13 @@ public static class Program
 #endif
 #if BENCH_IMPELLER
 					if (!ImpellerCases.Applies(type.Name, parameters))
+					{
+						continue;
+					}
+#endif
+
+#if BENCH_SKIA_GPU
+					if (!SkiaGpuInfo.Applies(parameters))
 					{
 						continue;
 					}

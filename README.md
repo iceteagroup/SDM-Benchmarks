@@ -44,7 +44,8 @@ rounds:
     runner per target: `sdmdll` (the SDM DLL under test), `gdiplus` (System.Drawing.Common, Windows only) and
     `comparators` (the other libraries), `direct2d` (Direct2D, DirectWrite and WIC, Windows only), `wpf` (WPF,
     Windows only) and `impeller` (Impeller, Flutter's renderer, through its C API on OpenGL ES; Linux only)
-    and `progpu` (ProGPU's System.Drawing.Common on WebGPU, .NET 10).
+    and `progpu` (ProGPU's System.Drawing.Common on WebGPU, .NET 10), `sdmgpu` (SDM with its GPU package, from nuget.org)
+    and `skiagpu` (SkiaSharp on Direct3D 12 or Vulkan, .NET 10).
   - `lib/sdm/`: the prebuilt SDM DLL under test, with `BUILD.txt` (branch, commit and SHA-256).
   - `prepare.py`: downloads and generates the inputs into `bench/inputs` (needs Python with Pillow).
   - `android/`: the Android app, plus a desktop host that runs the same cases.
@@ -139,11 +140,12 @@ tools/run-impeller.sh
 LIBGL_ALWAYS_SOFTWARE=1 SUITES="UiFrame" tools/run-impeller.sh
 ```
 
-## ProGPU
+## ProGPU, SDM GPU and SkiaSharp GPU
 `tools/run-progpu.ps1` (Windows) and `tools/run-progpu.sh` (Linux) run [ProGPU](https://github.com/wieslawsoltes/ProGPU),
-a GPU renderer for .NET on WebGPU, through its System.Drawing.Common package, against SDM, SkiaSharp and (on Windows) GDI+.
+a GPU renderer for .NET on WebGPU, through its System.Drawing.Common package, against SDM and SkiaSharp, both on the CPU and with their own GPU support, and
+(on Windows) GDI+.
 All of them run the same scenes, and ProGPU and SDM the same code. They need the .NET 10 SDK and write
-`out/progpu/report.md`. bench/README.md, "ProGPU", explains what is timed.
+`out/progpu/report.md`. bench/README.md, "ProGPU", and "SDM GPU and SkiaSharp GPU", explain what is timed.
 
 ```
 powershell -ExecutionPolicy Bypass -File tools\run-progpu.ps1

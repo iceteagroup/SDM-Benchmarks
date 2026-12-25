@@ -1,11 +1,14 @@
 // Copyright (c) Ice Tea Group LLC.
 
 using System;
+#if !BENCH_SKIA_GPU
 using ImageMagick;
+#endif
 using SkiaSharp;
 
 namespace DrawingBenchmarks;
 
+#if !BENCH_SKIA_GPU
 /// <summary>
 /// Process-wide set-up of the comparator runner: every library is made single-threaded where it has a setting.
 /// </summary>
@@ -38,6 +41,47 @@ public static class Setup
 
 	private static string Ver(Type t) => t.Assembly.GetName().Version?.ToString() ?? "?";
 }
+
+/// <summary>
+/// The canvas of a SkiaSharp benchmark: here a bitmap in memory, drawn by the CPU. The skiagpu flavour has its own
+/// (SkiaGpu/Target.cs), a surface on the GPU.
+/// </summary>
+internal sealed class SkTarget : IDisposable
+{
+	private readonly SKBitmap bitmap;
+
+	public SkTarget(int width, int height)
+	{
+		this.bitmap = new SKBitmap(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
+		this.Canvas = new SKCanvas(this.bitmap);
+	}
+
+	/// <summary>Gets the name under which the frame times are recorded.</summary>
+	public static string FrameKey => "SkiaSharp";
+
+	/// <summary>Gets the canvas.</summary>
+	public SKCanvas Canvas { get; }
+
+	/// <summary>Ends a drawing operation. The CPU has drawn when a call returns.</summary>
+	public void Finish() => this.Canvas.Flush();
+
+	/// <summary>Returns a copy of the pixels.</summary>
+	public byte[] Pixels() => this.bitmap.GetPixelSpan().ToArray();
+
+	/// <summary>Saves the pixels as PNG.</summary>
+	public void Save(string path)
+	{
+		using var data = this.bitmap.Encode(SKEncodedImageFormat.Png, 100);
+		System.IO.File.WriteAllBytes(path, data.ToArray());
+	}
+
+	public void Dispose()
+	{
+		this.Canvas.Dispose();
+		this.bitmap.Dispose();
+	}
+}
+#endif
 
 /// <summary>
 /// Helpers shared by the comparator benchmarks.
