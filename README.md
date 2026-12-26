@@ -33,7 +33,7 @@ rounds:
 | iOS, Simulator on Apple Silicon (vs SkiaSharp) | [image](results/images/sdm-bench-ios.png) | [reports](results/reports/ios/) |
 | Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
 | ProGPU (System.Drawing on WebGPU) on a GPU (Radeon Pro WX 2100), Windows x64 (vs SDM, GDI+ and SkiaSharp; December 25, 2026, .NET 11) | - | [report](results/reports/progpu/windows-gpu/report.md) |
-| ProGPU (System.Drawing on WebGPU) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 25, 2026, .NET 10) | - | [report](results/reports/progpu/linux-x64-llvmpipe/report.md) |
+| ProGPU, SDM GPU and SkiaSharp GPU on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.11, .NET 10) | - | [report](results/reports/progpu/linux-x64-llvmpipe/report.md) |
 
 [results/README.md](results/README.md) explains how to read the ratios, the machines used and the caveats.
 
