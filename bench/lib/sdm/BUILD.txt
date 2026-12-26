@@ -1,5 +1,5 @@
 System.Drawing.Managed (new SDM, clean-room engine)
+package: IceTeaGroup.SystemDrawing-NT 4.2.1-beta.13 (nuget.org), lib/net8.0
 branch: main
-commit: 5d24eff
-build: dotnet build -c Release -f net8.0
-sha256: 890f8400ab8ad5bfea87829b517f18237c39419e292e79ba26c242704fcadbf6
+commit: 7a8076c
+sha256: 0397a62ea82b5e6854898006326e25f4b2707a3063299dc30e455a27c8faa38a

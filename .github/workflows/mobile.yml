@@ -1,0 +1,250 @@
+# One phone round: SDM (the prebuilt DLL in bench/lib/sdm) against SkiaSharp on the Android emulator (x86_64, on a Linux
+# runner) and the iOS Simulator (Apple Silicon, on a macOS runner), with the apps in bench/android and bench/ios. The
+# default builds run twice (default.md is the first pass, default-rerun.md the second), Android's LLVM build and
+# iOS's NativeAOT build once. The publish job commits the reports into results/reports/android and results/reports/ios.
+#
+# Runs by hand only (Actions tab).
+name: mobile
+
+on:
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: Platforms to run (android, ios or both, space-separated)
+        required: false
+        default: "android ios"
+      suites:
+        description: Suites to run (space-separated; empty = all; a partial run is not published)
+        required: false
+        default: ""
+
+concurrency:
+  group: mobile-${{ inputs.platforms }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: "1"
+
+jobs:
+  # The benchmark inputs and DejaVu Sans, prepared once so that both platforms measure the same files.
+  inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-dejavu-core
+          python -m pip install --quiet Pillow
+          python bench/prepare.py bench/inputs
+          rm -rf bench/inputs/raw
+          mkdir -p bench/inputs/fonts
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf bench/inputs/fonts/
+          du -sh bench/inputs/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inputs
+          path: bench/inputs/
+          retention-days: 3
+
+  android:
+    name: android ${{ matrix.config }}
+    needs: inputs
+    if: contains(inputs.platforms, 'android')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { config: default, passes: "default default-rerun" }
+          - { config: llvm, passes: "llvm" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: inputs
+          path: bench/android/App/Assets/inputs
+      - name: Android workload
+        working-directory: bench/android
+        run: dotnet workload install android
+      - name: Build the app
+        working-directory: bench/android
+        run: |
+          cp ../lib/4-stress.svg App/Assets/inputs/
+          dotnet build App -c Release -p:RuntimeIdentifier=android-x64 -p:BenchConfig=${{ matrix.config }} | tee build.log
+          grep -o 'BENCHSETTINGS .*' build.log | tail -1 | sed 's/^BENCHSETTINGS //' > settings.txt
+          apk=$(find App/bin/Release -name '*-Signed.apk' | head -1); ls -l "$apk"
+          echo "APK=$PWD/$apk" >> "$GITHUB_ENV"
+      - name: Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          image="system-images;android-35;google_apis;x86_64"
+          (yes || true) | $tools/sdkmanager --licenses >/dev/null
+          $tools/sdkmanager --install emulator platform-tools "$image" >/dev/null
+          echo no | $tools/avdmanager create avd -n bench -k "$image"
+          # 2 cores and 4 GB, as in the November 2026 round.
+          nohup $ANDROID_HOME/emulator/emulator -avd bench -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -cores 2 -memory 4096 -partition-size 8192 > emulator.log 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          timeout 900 adb wait-for-device
+          timeout 900 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done'
+          sleep 60
+      - name: Run
+        run: |
+          for pass in ${{ matrix.passes }}; do
+            out=out/$pass
+            bash bench/android/run-device.sh "$APK" "$out" ${{ inputs.suites }}
+            {
+              echo "commit:   $GITHUB_SHA"
+              echo "run:      $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo "machine:  Android emulator, not a phone: $(adb shell getprop ro.product.model | tr -d '\r') (x86_64, Android $(adb shell getprop ro.build.version.release | tr -d '\r'), API $(adb shell getprop ro.build.version.sdk | tr -d '\r'), google_apis system image), 2 vCPUs, 4 GB, KVM;"
+              echo "          on GitHub ubuntu-24.04, host: $(lscpu | sed -n 's/^Model name:[ ]*//p' | head -1), $(nproc) logical cores"
+              cat "$out/device.txt"
+              echo "build:    $(cat bench/android/settings.txt)"
+              echo "dotnet:   SDK $(dotnet --version), net10.0-android"
+              sed 's/^/libs:     /' "$out/libraries.txt"
+              echo "sdm:      $(grep -E '^(package|branch|commit):' bench/lib/sdm/BUILD.txt | paste -sd ' ')"
+            } > "$out/meta.txt"
+            cat "$out/meta.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.config }}
+          path: |
+            out/
+            emulator.log
+
+  ios:
+    name: ios ${{ matrix.config }}
+    needs: inputs
+    if: contains(inputs.platforms, 'ios')
+    runs-on: macos-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { config: default, passes: "default default-rerun", args: "" }
+          - { config: nativeaot, passes: "nativeaot", args: "-p:_IsPublishing=true" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: inputs
+          path: bench/inputs
+      # The workload set 10.0.401 has Microsoft.iOS 26.5, as in the November 2026 round.
+      - name: Xcode and the iOS workload
+        run: |
+          xcode=/Applications/Xcode_26.6.app
+          [ -d "$xcode" ] || xcode=$(ls -d /Applications/Xcode_26*.app | grep -iv beta | sort -V | tail -1)
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          sudo xcodebuild -runFirstLaunch || true
+          xcodebuild -version
+          cd bench/ios && dotnet workload install ios --version 10.0.401
+      - name: Build the app
+        working-directory: bench/ios
+        run: |
+          dotnet build App -c Release -p:BenchConfig=${{ matrix.config }} -p:ValidateXcodeVersion=false ${{ matrix.args }} | tee build.log
+          grep -o 'BENCHSETTINGS .*' build.log | tail -1 | sed 's/^BENCHSETTINGS //' > settings.txt
+          app=$(find App/bin/Release -name 'DrawingBenchmarks.iOS.app' -type d | head -1); du -sh "$app"
+          echo "APP=$PWD/$app" >> "$GITHUB_ENV"
+      - name: Simulator
+        run: |
+          runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["isAvailable"] and x["platform"]=="iOS" and x["version"].startswith("26.")]; print(max(r, key=lambda x: [int(n) for n in x["version"].split(".")])["identifier"])')
+          udid=$(xcrun simctl create sdm-bench com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro "$runtime")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "IOS_DEVICE=$udid" >> "$GITHUB_ENV"
+          echo "IOS_RUNTIME=$runtime" >> "$GITHUB_ENV"
+          sleep 60
+      - name: Run
+        run: |
+          for pass in ${{ matrix.passes }}; do
+            out=out/$pass
+            bash bench/ios/run-device.sh "$APP" "$out" ${{ inputs.suites }}
+            {
+              echo "commit:   $GITHUB_SHA"
+              echo "run:      $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo "machine:  iOS Simulator, not an iPhone: iPhone 17 Pro, ${IOS_RUNTIME##*.}"
+              echo "          mac:     $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.ncpu) cores, $(($(sysctl -n hw.memsize) / 1073741824)) GB"
+              echo "          macos:   macOS $(sw_vers -productVersion), $(xcodebuild -version | paste -sd ' ' -)"
+              cat "$out/device.txt"
+              echo "build:    $(cat bench/ios/settings.txt)"
+              echo "dotnet:   SDK $(dotnet --version), net10.0-ios"
+              sed 's/^/libs:     /' "$out/libraries.txt"
+              echo "sdm:      $(grep -E '^(package|branch|commit):' bench/lib/sdm/BUILD.txt | paste -sd ' ' -)"
+            } > "$out/meta.txt"
+            cat "$out/meta.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-${{ matrix.config }}
+          path: out/
+
+  publish:
+    needs: [android, ios]
+    if: always() && inputs.suites == ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Reports
+        run: |
+          dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll
+          for platform in android ios; do
+            configs=()
+            for pass in default default-rerun llvm nativeaot; do
+              src=$(ls -d artifacts/$platform-*/$pass artifacts/$platform-*/out/$pass 2>/dev/null | head -1)
+              [ -n "$src" ] && ls "$src"/parts/*.json >/dev/null 2>&1 || continue
+              dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out "rendered/$platform-$pass" --baseline SkiaSharp --meta "$src/meta.txt" "$src"/parts/*.json
+              mkdir -p results/reports/$platform
+              cp "rendered/$platform-$pass/report.md" "results/reports/$platform/$pass.md"
+              configs+=("$pass=$src/parts")
+            done
+            [ ${#configs[@]} -gt 0 ] || continue
+            name=Android; [ $platform = ios ] && name=iOS
+            python3 bench/android/compare.py --platform $name results/reports/$platform/configs.md "${configs[@]}"
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/reports
+          if git diff --cached --quiet; then echo "No report changed"; exit 0; fi
+          git commit -m "results: phone round of ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 10)); git pull --rebase origin main
+          done
+          exit 1

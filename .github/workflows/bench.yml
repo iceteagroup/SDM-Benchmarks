@@ -2,7 +2,7 @@
 # SkiaSharp on Linux x64, Linux ARM64 and macOS. Each job uploads its reports; the publish job commits them into
 # results/reports/<platform>/ on main, so a round needs no artifact download.
 #
-# Runs by hand (Actions tab, optional suite list) and on a push to main that changes the SDM DLL (BUILD.txt) or
+# Runs by hand (Actions tab, optional suite and platform lists) and on a push to main that changes the SDM DLL (BUILD.txt) or
 # this workflow.
 name: bench
 
@@ -11,6 +11,10 @@ on:
     inputs:
       suites:
         description: Suites to run (space-separated; empty = all)
+        required: false
+        default: ""
+      platforms:
+        description: Platforms to run (space-separated; empty = windows linux-x64 linux-arm64 macos)
         required: false
         default: ""
       publish:
@@ -36,30 +40,33 @@ env:
   DEFAULT_SUITES: LoadResizeSave JpegEncode JpegDecode FillPolygon DrawText DrawShapes MapRender UiFrame Processing GaussianBlur DetectEdges Throughput
 
 jobs:
+  # The platforms of this round (all of them unless a manual run names some).
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.plan.outputs.include }}
+    steps:
+      - id: plan
+        env:
+          PLATFORMS: ${{ github.event.inputs.platforms }}
+        run: |
+          jq -nc --arg p "$PLATFORMS" '[
+            {platform: "windows", os: "windows-latest", runners: "sdmdll gdiplus comparators", baseline: "GDI+"},
+            {platform: "linux-x64", os: "ubuntu-latest", runners: "sdmdll comparators", baseline: "SkiaSharp"},
+            {platform: "linux-arm64", os: "ubuntu-24.04-arm", runners: "sdmdll comparators", baseline: "SkiaSharp"},
+            {platform: "macos", os: "macos-latest", runners: "sdmdll comparators", baseline: "SkiaSharp"}
+          ] | ($p | split(" ") | map(select(. != ""))) as $w | map(select(($w | length) == 0 or (.platform | IN($w[])))) | "include=" + tojson' -r >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: windows
-            os: windows-latest
-            runners: sdmdll gdiplus comparators
-            baseline: GDI+
-          - platform: linux-x64
-            os: ubuntu-latest
-            runners: sdmdll comparators
-            baseline: SkiaSharp
-          - platform: linux-arm64
-            os: ubuntu-24.04-arm
-            runners: sdmdll comparators
-            baseline: SkiaSharp
-          - platform: macos
-            os: macos-latest
-            runners: sdmdll comparators
-            baseline: SkiaSharp
+        include: ${{ fromJSON(needs.plan.outputs.include) }}
     defaults:
       run:
         shell: bash
@@ -118,7 +125,7 @@ jobs:
               cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "") or sh("lscpu | sed -n 's/^Model name:[ ]*//p'")
               os_name = sh(". /etc/os-release && echo $PRETTY_NAME")
           sdm = open("bench/lib/sdm/BUILD.txt").read().split("\n")
-          sdm = ", ".join(l.strip() for l in sdm if l.startswith(("branch", "commit")))
+          sdm = ", ".join(l.strip() for l in sdm if l.startswith(("package", "branch", "commit")))
           lines = [
               f"commit:  {os.environ['GITHUB_SHA']}",
               f"run:     {os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
