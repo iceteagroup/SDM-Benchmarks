@@ -38,9 +38,9 @@ public static class SkiaGpuInfo
 	/// <summary>Gets the graphics API: Direct3D 12 on Windows, Vulkan elsewhere.</summary>
 	public static string Api => OperatingSystem.IsWindows() ? "Direct3D 12" : "Vulkan";
 
-	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, WARP).</summary>
+	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, VROOOM, WARP).</summary>
 	public static string Kind =>
-		new[] { "llvmpipe", "Basic Render" }.Any(s => Adapter.Value.Contains(s, StringComparison.OrdinalIgnoreCase)) ? "software" : "GPU";
+		new[] { "llvmpipe", "VROOOM", "Basic Render" }.Any(s => Adapter.Value.Contains(s, StringComparison.OrdinalIgnoreCase)) ? "software" : "GPU";
 
 	/// <summary>Describes the version and the device in one line.</summary>
 	public static string Describe() => $"SkiaSharp {typeof(SKBitmap).Assembly.GetName().Version}, Ganesh; {Kind}: {Adapter.Value} ({Api})";

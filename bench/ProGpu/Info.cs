@@ -23,9 +23,9 @@ public static class ProGpuInfo
 
 	static ProGpuInfo() => WgpuContext.OnWebGpuError += (type, message) => error ??= $"{type}: {message}";
 
-	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, WARP, SwiftShader).</summary>
+	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, VROOOM, WARP, SwiftShader).</summary>
 	public static string Kind =>
-		new[] { "llvmpipe", "Basic Render", "SwiftShader", "WARP" }.Any(s => Device.Adapter.Contains(s, StringComparison.OrdinalIgnoreCase)) ? "software" : "GPU";
+		new[] { "llvmpipe", "VROOOM", "Basic Render", "SwiftShader", "WARP" }.Any(s => Device.Adapter.Contains(s, StringComparison.OrdinalIgnoreCase)) ? "software" : "GPU";
 
 	/// <summary>Gets the adapter name and the graphics API of the context that System.Drawing uses.</summary>
 	public static (string Adapter, string Backend) Device

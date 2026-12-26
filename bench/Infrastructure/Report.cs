@@ -25,7 +25,7 @@ public static class Report
 	private static readonly string[] Families =
 	{
 		"SDM new", "SDM GPU", "SDM 4.2", "GDI+", "Direct2D", "Direct2D Readback", "Direct2D (per device)", "Direct2D Readback (per device)",
-		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "Impeller", "Impeller Readback", "ProGPU", "ProGPU Readback", "SkiaSharp", "SkiaSharp GPU", "SkiaSharp GPU Readback", "Magick", "NetVips", "MagicScaler",
+		"Direct2D (shared device)", "Direct2D Readback (shared device)", "WPF (software)", "WIC", "Impeller", "Impeller Readback", "ProGPU", "ProGPU Readback", "SkiaSharp", "SkiaSharp GPU", "SkiaSharp GPU Readback", "SkiaSharp VROOOM", "SkiaSharp VROOOM Readback", "SkiaSharp llvmpipe", "SkiaSharp llvmpipe Readback", "Magick", "NetVips", "MagicScaler",
 	};
 
 	/// <summary>Suite order of the report (unknown suites follow alphabetically).</summary>
