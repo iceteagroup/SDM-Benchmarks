@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds and runs the GPU prototype (gpu-spike/README.md) on this machine: pixel comparison, then CPU and GPU times, in
+  Builds and runs the GPU measuring program (gpu-spike/README.md) on this machine: pixel comparison, then CPU and GPU times, in
   out/gpu-spike/. Takes about six minutes; leave the machine idle meanwhile.
 
 .PARAMETER Backend

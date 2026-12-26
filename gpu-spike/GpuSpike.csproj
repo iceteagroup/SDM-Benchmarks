@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    The GPU prototype of the SDM proposal (README.md). It references a prebuilt SDM DLL and loads wgpu-native, which
+    The GPU measuring program from before the GPU package (README.md). It references a prebuilt SDM DLL and loads wgpu-native, which
     tools/run-gpu-spike.ps1 downloads next to the program; neither SDM nor the benchmarks depend on it.
   -->
   <PropertyGroup>
