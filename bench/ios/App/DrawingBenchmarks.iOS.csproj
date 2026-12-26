@@ -15,10 +15,15 @@
       BenchConfig=aot          Mono AOT without LLVM, as device builds (_RunAotCompiler=true forces it on the simulator)
       BenchConfig=llvm         aot through LLVM (MtouchUseLlvm=true)
       BenchConfig=nativeaot    PublishAot=true: NativeAOT (build with -p:_IsPublishing=true, or publish)
+      BenchConfig=coreclr      .NET 11 (net11.0-ios), where CoreCLR replaced Mono: the Release defaults (composite ReadyToRun)
+    BenchFramework=net11.0 builds another configuration (nativeaot) on .NET 11 too.
     The inputs are bundled from ../../inputs (prepare.py's output, plus fonts/DejaVuSans.ttf) and ../../lib/4-stress.svg.
   -->
   <PropertyGroup>
-    <TargetFramework>net10.0-ios</TargetFramework>
+    <BenchConfig Condition="'$(BenchConfig)' == ''">default</BenchConfig>
+    <BenchFramework Condition="'$(BenchFramework)' == '' And '$(BenchConfig)' == 'coreclr'">net11.0</BenchFramework>
+    <BenchFramework Condition="'$(BenchFramework)' == ''">net10.0</BenchFramework>
+    <TargetFramework>$(BenchFramework)-ios</TargetFramework>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">iossimulator-arm64</RuntimeIdentifier>
     <OutputType>Exe</OutputType>
@@ -27,7 +32,6 @@
     <ApplicationTitle>SDM bench</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <BenchConfig Condition="'$(BenchConfig)' == ''">default</BenchConfig>
     <BenchInputs Condition="'$(BenchInputs)' == ''">$(BenchSource)inputs/</BenchInputs>
   </PropertyGroup>
 
@@ -83,6 +87,7 @@
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>_RunAotCompiler</_Parameter1><_Parameter2>$(_RunAotCompiler)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchUseLlvm</_Parameter1><_Parameter2>$(MtouchUseLlvm)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishAot</_Parameter1><_Parameter2>$(PublishAot)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishReadyToRun</_Parameter1><_Parameter2>$(PublishReadyToRun)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>_IsPublishing</_Parameter1><_Parameter2>$(_IsPublishing)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>MtouchLink</_Parameter1><_Parameter2>$(MtouchLink)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishTrimmed</_Parameter1><_Parameter2>$(PublishTrimmed)</_Parameter2></AssemblyAttribute>
@@ -93,6 +98,6 @@
 
   <!-- Prints the same settings at the end of the build (the workflow copies them into meta.txt). -->
   <Target Name="BenchPrintSettings" AfterTargets="Build">
-    <Message Importance="high" Text="BENCHSETTINGS BenchConfig=$(BenchConfig) Configuration=$(Configuration) TargetFramework=$(TargetFramework) RuntimeIdentifier=$(RuntimeIdentifier) UseMonoRuntime=$(UseMonoRuntime) UseInterpreter=$(UseInterpreter) MtouchInterpreter=$(MtouchInterpreter) _RunAotCompiler=$(_RunAotCompiler) MtouchUseLlvm=$(MtouchUseLlvm) PublishAot=$(PublishAot) _IsPublishing=$(_IsPublishing) MtouchLink=$(MtouchLink) PublishTrimmed=$(PublishTrimmed) TrimMode=$(TrimMode) MtouchDebug=$(MtouchDebug) Optimize=$(Optimize) _SdkIsSimulator=$(_SdkIsSimulator)" />
+    <Message Importance="high" Text="BENCHSETTINGS BenchConfig=$(BenchConfig) Configuration=$(Configuration) TargetFramework=$(TargetFramework) RuntimeIdentifier=$(RuntimeIdentifier) UseMonoRuntime=$(UseMonoRuntime) UseInterpreter=$(UseInterpreter) MtouchInterpreter=$(MtouchInterpreter) _RunAotCompiler=$(_RunAotCompiler) MtouchUseLlvm=$(MtouchUseLlvm) PublishAot=$(PublishAot) PublishReadyToRun=$(PublishReadyToRun) _IsPublishing=$(_IsPublishing) MtouchLink=$(MtouchLink) PublishTrimmed=$(PublishTrimmed) TrimMode=$(TrimMode) MtouchDebug=$(MtouchDebug) Optimize=$(Optimize) _SdkIsSimulator=$(_SdkIsSimulator)" />
   </Target>
 </Project>

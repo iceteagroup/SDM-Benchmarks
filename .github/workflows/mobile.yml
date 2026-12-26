@@ -2,8 +2,9 @@
 # runner) and the iOS Simulator (Apple Silicon, on a macOS runner), with the apps in bench/android and bench/ios. The
 # default builds run twice (default.md is the first pass, default-rerun.md the second), Android's LLVM build and
 # iOS's NativeAOT build once. The publish job commits the reports into results/reports/android and results/reports/ios.
-# The platform net11 compares the runtimes on Android instead: Mono (.NET 10, default and LLVM builds) with CoreCLR and
-# NativeAOT (.NET 11), one after the other on the same emulator, into results/reports/android-net11.
+# The platforms net11-android and net11-ios compare the runtimes instead, one after the other on the same machine:
+# Android's Mono (.NET 10, default and LLVM builds), CoreCLR and NativeAOT (.NET 11) into results/reports/android-net11;
+# iOS's Mono and NativeAOT (.NET 10), CoreCLR and NativeAOT (.NET 11), twice, on two Macs, into results/reports/ios-net11.
 #
 # Runs by hand only (Actions tab).
 name: mobile
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       platforms:
-        description: Platforms to run (android, ios, net11, space-separated)
+        description: Platforms to run (android, ios, net11-android, net11-ios, space-separated)
         required: false
         default: "android ios"
       suites:
@@ -61,7 +62,7 @@ jobs:
   android:
     name: android ${{ matrix.config }}
     needs: inputs
-    if: contains(inputs.platforms, 'android')
+    if: contains(format(' {0} ', inputs.platforms), ' android ')
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -138,9 +139,9 @@ jobs:
             emulator.log
 
   # Mono against CoreCLR and NativeAOT. One runner for all four builds, so that their times can be compared directly.
-  net11:
+  net11-android:
     needs: inputs
-    if: contains(inputs.platforms, 'net11')
+    if: contains(format(' {0} ', inputs.platforms), ' net11-android ')
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
@@ -195,7 +196,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: net11-all
+          name: net11-android-1
           path: |
             out/
             emulator.log
@@ -203,7 +204,7 @@ jobs:
   ios:
     name: ios ${{ matrix.config }}
     needs: inputs
-    if: contains(inputs.platforms, 'ios')
+    if: contains(format(' {0} ', inputs.platforms), ' ios ')
     runs-on: macos-latest
     timeout-minutes: 350
     strategy:
@@ -271,8 +272,95 @@ jobs:
           name: ios-${{ matrix.config }}
           path: out/
 
+  # The same on iOS. The Macs are noisy, so two of them measure the four builds, each on its own.
+  net11-ios:
+    name: net11-ios ${{ matrix.round }}
+    needs: inputs
+    if: contains(format(' {0} ', inputs.platforms), ' net11-ios ')
+    # Microsoft.iOS for .NET 11 needs Xcode 27.
+    runs-on: xcode-27
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { round: 1, suffix: "" }
+          - { round: 2, suffix: "-rerun" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: inputs
+          path: bench/inputs
+      - name: Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_27.3.app /Applications/Xcode_27.2.app /Applications/Xcode.app 2>/dev/null | head -1)
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          sudo xcodebuild -runFirstLaunch || true
+          xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Build the apps
+        working-directory: bench/ios
+        run: |
+          mkdir -p apps
+          build() { # <pass> <BenchConfig> [arguments]
+            local pass=$1 config=$2; shift 2
+            rm -rf App/bin App/obj ../android/Cases.*/bin ../android/Cases.*/obj
+            dotnet build App -c Release -p:BenchConfig=$config -p:ValidateXcodeVersion=false "$@" | tee build.log
+            { grep -o 'BENCHSETTINGS .*' build.log | tail -1 | sed 's/^BENCHSETTINGS //'; echo "dotnet:   SDK $(dotnet --version)"; } > "apps/$pass.txt"
+            mkdir -p "apps/$pass"
+            cp -R "$(find App/bin/Release -name 'DrawingBenchmarks.iOS.app' -type d | head -1)" "apps/$pass/"
+          }
+          dotnet workload install ios
+          build mono-default default
+          build nativeaot-net10 nativeaot -p:_IsPublishing=true
+          # global.json pins the .NET 10 SDK; net11.0-ios needs the .NET 11 one.
+          echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
+          dotnet workload install ios
+          build coreclr coreclr
+          build nativeaot nativeaot -p:BenchFramework=net11.0 -p:_IsPublishing=true
+          du -sh apps/*/*.app
+      - name: Simulator
+        run: |
+          runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["isAvailable"] and x["platform"]=="iOS"]; print(max(r, key=lambda x: [int(n) for n in x["version"].split(".")])["identifier"])')
+          for type in iPhone-17-Pro iPhone-18-Pro iPhone-17; do
+            udid=$(xcrun simctl create sdm-bench com.apple.CoreSimulator.SimDeviceType.$type "$runtime") && break
+          done
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          { echo "IOS_DEVICE=$udid"; echo "IOS_RUNTIME=$runtime"; echo "IOS_TYPE=$type"; } >> "$GITHUB_ENV"
+          sleep 60
+      - name: Run
+        run: |
+          for pass in mono-default nativeaot-net10 coreclr nativeaot; do
+            out=out/$pass${{ matrix.suffix }}
+            bash bench/ios/run-device.sh "bench/ios/apps/$pass/DrawingBenchmarks.iOS.app" "$out" ${{ inputs.suites }}
+            {
+              echo "commit:   $GITHUB_SHA"
+              echo "run:      $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo "machine:  iOS Simulator, not an iPhone: $IOS_TYPE, ${IOS_RUNTIME##*.}"
+              echo "          mac:     $(sysctl -n hw.model), $(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.ncpu) cores, $(($(sysctl -n hw.memsize) / 1073741824)) GB"
+              echo "          macos:   macOS $(sw_vers -productVersion), $(xcodebuild -version | paste -sd ' ' -)"
+              cat "$out/device.txt"
+              echo "build:    $(cat bench/ios/apps/$pass.txt)"
+              sed 's/^/libs:     /' "$out/libraries.txt"
+              echo "sdm:      $(grep -E '^(package|branch|commit):' bench/lib/sdm/BUILD.txt | paste -sd ' ' -)"
+            } > "$out/meta.txt"
+            cat "$out/meta.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: net11-ios-${{ matrix.round }}
+          path: out/
+
   publish:
-    needs: [android, ios, net11]
+    needs: [android, ios, net11-android, net11-ios]
     if: always() && inputs.suites == ''
     runs-on: ubuntu-24.04
     permissions:
@@ -292,10 +380,10 @@ jobs:
       - name: Reports
         run: |
           dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll
-          for platform in android ios net11; do
-            dir=$platform; [ $platform = net11 ] && dir=android-net11
+          for platform in android ios net11-android net11-ios; do
+            dir=$platform; case $platform in net11-*) dir=${platform#net11-}-net11;; esac
             configs=()
-            for pass in default default-rerun llvm mono-default mono-llvm coreclr nativeaot; do
+            for pass in default default-rerun llvm mono-default mono-default-rerun mono-llvm nativeaot-net10 nativeaot-net10-rerun coreclr coreclr-rerun nativeaot nativeaot-rerun; do
               src=$(ls -d artifacts/$platform-*/$pass artifacts/$platform-*/out/$pass 2>/dev/null | head -1)
               [ -n "$src" ] && ls "$src"/parts/*.json >/dev/null 2>&1 || continue
               dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out "rendered/$platform-$pass" --baseline SkiaSharp --meta "$src/meta.txt" "$src"/parts/*.json
@@ -304,7 +392,7 @@ jobs:
               configs+=("$pass=$src/parts")
             done
             [ ${#configs[@]} -gt 0 ] || continue
-            name=Android; [ $platform = ios ] && name=iOS
+            name=Android; case $platform in *ios) name=iOS;; esac
             python3 bench/android/compare.py --platform $name results/reports/$dir/configs.md "${configs[@]}"
           done
       - name: Commit
