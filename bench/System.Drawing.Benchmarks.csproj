@@ -93,7 +93,7 @@
   <!-- sdmgpu: the same System.Drawing benchmarks against SDM's released packages, with the optional GPU package (blurs,
        shadows and resampled images on the GPU where that is faster). The GPU package needs exactly its version of SDM. -->
   <PropertyGroup Condition="'$(BenchTarget)' == 'sdmgpu'">
-    <SdmPackageVersion Condition="'$(SdmPackageVersion)' == ''">4.2.1-beta.11</SdmPackageVersion>
+    <SdmPackageVersion Condition="'$(SdmPackageVersion)' == ''">4.2.1-beta.12</SdmPackageVersion>
     <DefineConstants>$(DefineConstants);BENCH_SYSTEM_DRAWING;BENCH_SDM;BENCH_SDM_GPU;BENCH_ENCODER_PARAMETERS;BENCH_SDM_SVG;BENCH_SDM_EFFECTS</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BenchTarget)' == 'sdmgpu'">
