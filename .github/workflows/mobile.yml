@@ -96,7 +96,10 @@ jobs:
           image="system-images;android-35;google_apis;x86_64"
           (yes || true) | $tools/sdkmanager --licenses >/dev/null
           $tools/sdkmanager --install emulator platform-tools "$image" >/dev/null
+          # avdmanager and the emulator look in different folders unless this is set.
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
           echo no | $tools/avdmanager create avd -n bench -k "$image"
+          $ANDROID_HOME/emulator/emulator -list-avds | grep -x bench
           # 2 cores and 4 GB, as in the November 2026 round.
           nohup $ANDROID_HOME/emulator/emulator -avd bench -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -cores 2 -memory 4096 -partition-size 8192 > emulator.log 2>&1 &
