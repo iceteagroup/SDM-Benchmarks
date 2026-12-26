@@ -2,6 +2,8 @@
 # runner) and the iOS Simulator (Apple Silicon, on a macOS runner), with the apps in bench/android and bench/ios. The
 # default builds run twice (default.md is the first pass, default-rerun.md the second), Android's LLVM build and
 # iOS's NativeAOT build once. The publish job commits the reports into results/reports/android and results/reports/ios.
+# The platform net11 compares the runtimes on Android instead: Mono (.NET 10, default and LLVM builds) with CoreCLR and
+# NativeAOT (.NET 11), one after the other on the same emulator, into results/reports/android-net11.
 #
 # Runs by hand only (Actions tab).
 name: mobile
@@ -10,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       platforms:
-        description: Platforms to run (android, ios or both, space-separated)
+        description: Platforms to run (android, ios, net11, space-separated)
         required: false
         default: "android ios"
       suites:
@@ -88,7 +90,8 @@ jobs:
           grep -o 'BENCHSETTINGS .*' build.log | tail -1 | sed 's/^BENCHSETTINGS //' > settings.txt
           apk=$(find App/bin/Release -name '*-Signed.apk' | head -1); ls -l "$apk"
           echo "APK=$PWD/$apk" >> "$GITHUB_ENV"
-      - name: Emulator
+      - &emulator
+        name: Emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -130,6 +133,69 @@ jobs:
         if: always()
         with:
           name: android-${{ matrix.config }}
+          path: |
+            out/
+            emulator.log
+
+  # Mono against CoreCLR and NativeAOT. One runner for all four builds, so that their times can be compared directly.
+  net11:
+    needs: inputs
+    if: contains(inputs.platforms, 'net11')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: inputs
+          path: bench/android/App/Assets/inputs
+      - name: Build the apps
+        working-directory: bench/android
+        run: |
+          cp ../lib/4-stress.svg App/Assets/inputs/
+          mkdir -p apks
+          build() { # <pass> <BenchConfig> [arguments]
+            rm -rf App/bin App/obj Cases.*/bin Cases.*/obj
+            dotnet build App -c Release -p:RuntimeIdentifier=android-x64 -p:BenchConfig=$2 $3 | tee build.log
+            { grep -o 'BENCHSETTINGS .*' build.log | tail -1 | sed 's/^BENCHSETTINGS //'; echo "dotnet:   SDK $(dotnet --version)"; } > "apks/$1.txt"
+            cp "$(find App/bin/Release -name '*-Signed.apk' | head -1)" "apks/$1.apk"
+          }
+          dotnet workload install android
+          build mono-default default
+          build mono-llvm llvm
+          # global.json pins the .NET 10 SDK; net11.0-android needs the .NET 11 one.
+          echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
+          dotnet workload install android
+          build coreclr coreclr
+          build nativeaot nativeaot -p:_IsPublishing=true
+          ls -l apks
+      - *emulator
+      - name: Run
+        run: |
+          for pass in mono-default mono-llvm coreclr nativeaot; do
+            out=out/$pass
+            bash bench/android/run-device.sh "bench/android/apks/$pass.apk" "$out" ${{ inputs.suites }}
+            {
+              echo "commit:   $GITHUB_SHA"
+              echo "run:      $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo "machine:  Android emulator, not a phone: $(adb shell getprop ro.product.model | tr -d '\r') (x86_64, Android 15, API 35), 2 vCPUs, 4 GB, KVM;"
+              echo "          on GitHub ubuntu-24.04, host: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs), $(nproc) logical cores"
+              cat "$out/device.txt"
+              echo "build:    $(cat bench/android/apks/$pass.txt)"
+              sed 's/^/libs:     /' "$out/libraries.txt"
+              echo "sdm:      $(grep -E '^(package|branch|commit):' bench/lib/sdm/BUILD.txt | paste -sd ' ')"
+            } > "$out/meta.txt"
+            cat "$out/meta.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: net11-all
           path: |
             out/
             emulator.log
@@ -206,7 +272,7 @@ jobs:
           path: out/
 
   publish:
-    needs: [android, ios]
+    needs: [android, ios, net11]
     if: always() && inputs.suites == ''
     runs-on: ubuntu-24.04
     permissions:
@@ -226,19 +292,20 @@ jobs:
       - name: Reports
         run: |
           dotnet build bench/System.Drawing.Benchmarks.csproj -c Release -p:BenchTarget=sdmdll
-          for platform in android ios; do
+          for platform in android ios net11; do
+            dir=$platform; [ $platform = net11 ] && dir=android-net11
             configs=()
-            for pass in default default-rerun llvm nativeaot; do
+            for pass in default default-rerun llvm mono-default mono-llvm coreclr nativeaot; do
               src=$(ls -d artifacts/$platform-*/$pass artifacts/$platform-*/out/$pass 2>/dev/null | head -1)
               [ -n "$src" ] && ls "$src"/parts/*.json >/dev/null 2>&1 || continue
               dotnet bench/bin/sdmdll/Release/net8.0/DrawingBenchmarks.dll report --out "rendered/$platform-$pass" --baseline SkiaSharp --meta "$src/meta.txt" "$src"/parts/*.json
-              mkdir -p results/reports/$platform
-              cp "rendered/$platform-$pass/report.md" "results/reports/$platform/$pass.md"
+              mkdir -p results/reports/$dir
+              cp "rendered/$platform-$pass/report.md" "results/reports/$dir/$pass.md"
               configs+=("$pass=$src/parts")
             done
             [ ${#configs[@]} -gt 0 ] || continue
             name=Android; [ $platform = ios ] && name=iOS
-            python3 bench/android/compare.py --platform $name results/reports/$platform/configs.md "${configs[@]}"
+            python3 bench/android/compare.py --platform $name results/reports/$dir/configs.md "${configs[@]}"
           done
       - name: Commit
         run: |

@@ -102,7 +102,8 @@ public static class Harness
 		Meta("abi", $"{string.Join(",", Build.SupportedAbis ?? Array.Empty<string>())}; process {RuntimeInformation.ProcessArchitecture}");
 		Meta("cpu", $"{Cpu()}, {Environment.ProcessorCount} logical cores");
 		bool mono = Type.GetType("Mono.RuntimeStructs") != null || Type.GetType("Mono.Runtime") != null;
-		Meta("runtime", $"{RuntimeInformation.FrameworkDescription} ({(mono ? "Mono" : "CoreCLR")}), RID {RuntimeInformation.RuntimeIdentifier}, dynamic code supported {System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported}");
+		string engine = mono ? "Mono" : System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported ? "CoreCLR" : "NativeAOT";
+		Meta("runtime", $"{RuntimeInformation.FrameworkDescription} ({engine}), RID {RuntimeInformation.RuntimeIdentifier}, dynamic code supported {System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported}");
 		Meta("build", string.Join(" ", typeof(Harness).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Select(a => $"{a.Key}={a.Value}")));
 		Meta("simd", $"Vector128 accelerated {System.Runtime.Intrinsics.Vector128.IsHardwareAccelerated}, Vector256 {System.Runtime.Intrinsics.Vector256.IsHardwareAccelerated}, Vector<T> {System.Numerics.Vector.IsHardwareAccelerated} ({System.Numerics.Vector<byte>.Count} bytes); " +
 			$"Sse41 {System.Runtime.Intrinsics.X86.Sse41.IsSupported}, Avx2 {System.Runtime.Intrinsics.X86.Avx2.IsSupported}, AdvSimd {System.Runtime.Intrinsics.Arm.AdvSimd.IsSupported}");

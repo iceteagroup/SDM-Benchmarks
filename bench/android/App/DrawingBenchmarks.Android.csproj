@@ -11,10 +11,15 @@
       BenchConfig=fullaot  AndroidEnableProfiledAot=false: every method precompiled (Mono AOT, no LLVM)
       BenchConfig=llvm     fullaot with EnableLLVM=true: every method precompiled through LLVM
       BenchConfig=jit      RunAOTCompilation=false: Mono JIT only
+    Two configurations use .NET 11 (net11.0-android), where CoreCLR replaced Mono:
+      BenchConfig=coreclr    the Release defaults (ReadyToRun code, recompiled by the JIT where it is hot)
+      BenchConfig=nativeaot  PublishAot=true: NativeAOT (build with -p:_IsPublishing=true, or publish; needs the NDK)
     The inputs (prepare.py's output, DejaVu Sans, 4-stress.svg) are bundled from Assets/inputs/ (see run-device.sh).
   -->
   <PropertyGroup>
+    <BenchConfig Condition="'$(BenchConfig)' == ''">default</BenchConfig>
     <TargetFramework>net10.0-android</TargetFramework>
+    <TargetFramework Condition="'$(BenchConfig)' == 'coreclr' Or '$(BenchConfig)' == 'nativeaot'">net11.0-android</TargetFramework>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <OutputType>Exe</OutputType>
     <AssemblyName>DrawingBenchmarks.Android</AssemblyName>
@@ -24,7 +29,6 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <!-- adb installs an APK (Release would produce an AAB). -->
     <AndroidPackageFormat>apk</AndroidPackageFormat>
-    <BenchConfig Condition="'$(BenchConfig)' == ''">default</BenchConfig>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(BenchConfig)' == 'fullaot'">
@@ -36,6 +40,9 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(BenchConfig)' == 'jit'">
     <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchConfig)' == 'nativeaot'">
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
 
   <ItemGroup>
@@ -62,10 +69,12 @@
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishTrimmed</_Parameter1><_Parameter2>$(PublishTrimmed)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>TrimMode</_Parameter1><_Parameter2>$(TrimMode)</_Parameter2></AssemblyAttribute>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>UseInterpreter</_Parameter1><_Parameter2>$(UseInterpreter)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishReadyToRun</_Parameter1><_Parameter2>$(PublishReadyToRun)</_Parameter2></AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>PublishAot</_Parameter1><_Parameter2>$(PublishAot)</_Parameter2></AssemblyAttribute>
   </ItemGroup>
 
   <!-- Prints the same settings at build time (the workflow copies them into meta.txt). -->
   <Target Name="BenchPrintSettings" AfterTargets="Build">
-    <Message Importance="high" Text="BENCHSETTINGS BenchConfig=$(BenchConfig) Configuration=$(Configuration) TargetFramework=$(TargetFramework) RuntimeIdentifier=$(RuntimeIdentifier) UseMonoRuntime=$(UseMonoRuntime) RunAOTCompilation=$(RunAOTCompilation) AndroidEnableProfiledAot=$(AndroidEnableProfiledAot) EnableLLVM=$(EnableLLVM) PublishTrimmed=$(PublishTrimmed) TrimMode=$(TrimMode) UseInterpreter=$(UseInterpreter)" />
+    <Message Importance="high" Text="BENCHSETTINGS BenchConfig=$(BenchConfig) Configuration=$(Configuration) TargetFramework=$(TargetFramework) RuntimeIdentifier=$(RuntimeIdentifier) UseMonoRuntime=$(UseMonoRuntime) RunAOTCompilation=$(RunAOTCompilation) AndroidEnableProfiledAot=$(AndroidEnableProfiledAot) EnableLLVM=$(EnableLLVM) PublishTrimmed=$(PublishTrimmed) TrimMode=$(TrimMode) UseInterpreter=$(UseInterpreter) PublishReadyToRun=$(PublishReadyToRun) PublishAot=$(PublishAot)" />
   </Target>
 </Project>
