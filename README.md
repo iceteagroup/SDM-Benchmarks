@@ -31,6 +31,7 @@ noted, and all the images are from earlier rounds:
 | Linux ARM64 (vs SkiaSharp) | [image](results/images/sdm-bench-linuxarm.png) | [report](results/reports/linux-arm64/report.md) |
 | macOS ARM64 (vs SkiaSharp) | [image](results/images/sdm-bench-macos.png) | [report](results/reports/macos/report.md) |
 | Android, emulator (vs SkiaSharp) | [image](results/images/sdm-bench-android.png) | [reports](results/reports/android/) |
+| Android on .NET 11, emulator: CoreCLR and NativeAOT against Mono on .NET 10 (vs SkiaSharp) | - | [comparison](results/reports/android-net11/configs.md), [reports](results/reports/android-net11/) |
 | iOS, Simulator on Apple Silicon (vs SkiaSharp) | [image](results/images/sdm-bench-ios.png) | [reports](results/reports/ios/) |
 | Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
 | ProGPU, SDM GPU and SkiaSharp GPU on a GPU (Radeon Pro WX 2100), Windows x64 (vs SDM, GDI+ and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.12, .NET 11) | - | [report](results/reports/progpu/windows-gpu/report.md) |
@@ -58,7 +59,7 @@ noted, and all the images are from earlier rounds:
   job commits each `report.md` (and the Windows `memory-report.md`) into `results/reports/<platform>/` on main. It runs
   on a push to main that changes `bench/lib/sdm/BUILD.txt` or the workflow, or by hand with an optional suite and platform
   list (a partial suite list is not published). `mobile.yml`, started
-  by hand, does the same for the Android and iOS apps. Direct2D, WPF and WebAssembly have no workflow yet.
+  by hand, does the same for the Android and iOS apps, and compares .NET 11 (CoreCLR, NativeAOT) with .NET 10 on both. Direct2D, WPF and WebAssembly have no workflow yet.
 - `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
   SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.

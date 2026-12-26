@@ -77,6 +77,26 @@ Counted over the overview rows of each report (one row per suite and case).
 - **Effects** (drop shadow and backdrop blur) are now drawn with SDM's own `ImageEffects`; until December 20 the
   benchmark blurred with its own single-threaded box blur. SDM is faster than SkiaSharp there on every platform.
 
+## Android on .NET 11: CoreCLR and NativeAOT against Mono
+.NET 11 replaced Mono with CoreCLR on Android. The four builds ran one after the other on the same emulator (Intel Xeon
+6975P-C host, December 26, 2026, SDM 4.2.1-beta.13,
+[run 52023121987](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52023121987)), so their times can be compared
+directly. The table gives SDM's time divided by SkiaSharp's, as the geometric mean of the cases (below 1 = SDM faster).
+
+| Work | Mono, default (.NET 10) | Mono, LLVM (.NET 10) | CoreCLR (.NET 11) | NativeAOT (.NET 11) |
+|---|---:|---:|---:|---:|
+| All 47 cases | 1.62 | 1.04 | 0.78 | 0.79 |
+| Text | 4.54 | 2.40 | 1.53 | 1.73 |
+| Shapes and polygons | 2.53 | 1.70 | 1.21 | 1.23 |
+| Image resize | 2.74 | 1.58 | 1.23 | 1.05 |
+| Rotate and skew | 0.92 | 0.82 | 0.60 | 0.60 |
+| JPEG encode | 1.22 | 0.78 | 0.60 | 0.60 |
+| JPEG decode | 2.11 | 1.17 | 0.67 | 0.65 |
+
+SDM itself is about 2.1x as fast on CoreCLR as on the default Mono build; SkiaSharp's times stay the same. The emulator
+offers no AVX2, so SDM ran its 128-bit code. Each build was measured once. Reports: `reports/android-net11/`
+(`configs.md` puts the builds side by side).
+
 ## UI frames (UiFrame suite)
 One complete UI frame per operation, in ms (fps = 1000 / ms).
 

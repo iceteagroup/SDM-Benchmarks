@@ -603,11 +603,14 @@ SkiaSharp 4.154.0 targets `net10.0-android` and `net9.0-android` only, so the ap
 SDK, Mono runtime); the case libraries are `net10.0` and the SDM DLL stays `net8.0`. `-p:BenchConfig=` picks the
 code generation: `default` (Release defaults: AOT with the SDK's startup profile only, everything else JIT-compiled
 by Mono at run time), `fullaot` (`AndroidEnableProfiledAot=false`: every method precompiled, no LLVM), `llvm`
-(`fullaot` through LLVM, `EnableLLVM=true`) or `jit` (`RunAOTCompilation=false`).
+(`fullaot` through LLVM, `EnableLLVM=true`) or `jit` (`RunAOTCompilation=false`). Two more build `net11.0-android`, where
+CoreCLR replaced Mono: `coreclr` (the Release defaults: ReadyToRun code and the JIT) and `nativeaot` (`PublishAot=true`,
+built with `-p:_IsPublishing=true`; needs the Android NDK). They need the .NET 11 SDK: change `android/global.json`.
 
 `.github/workflows/mobile.yml` (started by hand) runs the `default` (twice) and `llvm` configurations on the Android
 emulator (x86_64) of a GitHub runner, not on a phone, and publishes them to `results/reports/android/`. The `fullaot`
-and `jit` reports there are from an earlier round.
+and `jit` reports there are from an earlier round. Its platform `net11-android` runs `default`, `llvm`, `coreclr` and
+`nativeaot` on one emulator, into `results/reports/android-net11/`.
 
 On a phone: `dotnet build android/App -c Release -p:RuntimeIdentifier=android-arm64` (after copying the inputs,
 DejaVuSans.ttf and 4-stress.svg into `android/App/Assets/inputs/`), then
@@ -637,13 +640,15 @@ place from the app bundle.
 `-p:BenchConfig=` picks the code generation: `default` (the SDK's Release defaults), `interpreter`
 (`UseInterpreter=true`), `aot` (Mono AOT without LLVM, as on a device; `_RunAotCompiler=true` forces it on the
 simulator), `llvm` (`aot` with `MtouchUseLlvm=true`) or `nativeaot` (`PublishAot=true`, built with
-`-p:_IsPublishing=true`). Each run reports its build settings and the runtime's view (Mono or NativeAOT, JIT or
+`-p:_IsPublishing=true`). `coreclr` builds `net11.0-ios`, where CoreCLR replaced Mono; `-p:BenchFramework=net11.0` builds
+`nativeaot` on .NET 11 too (both need the .NET 11 SDK, see `ios/global.json`, and Xcode 27). Each run reports its build settings and the runtime's view (Mono or NativeAOT, JIT or
 interpreter or precompiled only) in `meta.txt`.
 
 `.github/workflows/mobile.yml` (started by hand) runs the `default` (twice) and `nativeaot` configurations on the iOS
 Simulator of a GitHub Mac runner and publishes them to `results/reports/ios/` (`configs.md` compares them). The other
 configurations there, and `results/images/sdm-bench-ios.png`, are from an earlier round (iOS 26.5 Simulator,
-iPhone 17 Pro, Apple M2 Pro). What each configuration really
+iPhone 17 Pro, Apple M2 Pro). Its platform `net11-ios` compares .NET 10 (`default`, `nativeaot`) with .NET 11 (`coreclr`,
+`nativeaot`) on two Macs, into `results/reports/ios-net11/`. What each configuration really
 ran on the Apple Silicon simulator:
 
 | Config | Code generation | Notes |
