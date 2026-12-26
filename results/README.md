@@ -6,11 +6,15 @@
 
 # System.Drawing.Managed benchmarks
 
-The current numbers come from two rounds on GitHub's runners (`.github/workflows/bench.yml`), against GDI+
+The current numbers come from two rounds on GitHub's runners (`.github/workflows/bench.yml`, and `mobile.yml` for
+Android and iOS), against GDI+
 (System.Drawing.Common on Windows) and SkiaSharp:
 - **Linux ARM64 and macOS:** System.Drawing.Managed (SDM) 4.2.1-beta.13 from nuget.org, December 26, 2026
   ([run 52015334875](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52015334875)). It has the ARM64 vector
   code of December 20 and the faster blur and image rotation of December 26.
+- **Android and iOS:** the same 4.2.1-beta.13 package, December 26, 2026, on the Android emulator
+  ([run 52018127890](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52018127890)) and the iOS Simulator
+  ([run 52018129816](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52018129816)).
 - **Windows and Linux x64:** SDM from main (build 5d24eff), December 20, 2026
   ([run 50648317916](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50648317916)).
 
@@ -19,7 +23,7 @@ Direct2D and WPF were not part of them: their numbers are from earlier rounds of
 
 ## How to read the numbers
 - Each case shows the mean time per operation and, in brackets, the **ratio to the baseline**.
-- **Baseline:** GDI+ on Windows, and SkiaSharp on Linux, macOS and Android.
+- **Baseline:** GDI+ on Windows, and SkiaSharp on Linux, macOS, Android and iOS.
 - **A ratio below 1 means SDM is faster than the baseline**, and above 1 means slower.
 - Compare ratios within one machine only. The absolute times of different machines can't be compared.
 - "Allocated" is managed memory only. Native memory (GDI+, SkiaSharp) isn't counted in the speed reports; the
@@ -34,9 +38,17 @@ Direct2D and WPF were not part of them: their numbers are from earlier rounds of
 | Linux x64 | AMD EPYC 9V45, 4 cores, Ubuntu 26.04 | `reports/linux-x64/report.md` |
 | Linux ARM64 | Arm Neoverse-N2, 4 cores, Ubuntu 24.04 | `reports/linux-arm64/report.md` |
 | macOS ARM64 | Apple M1 (virtual), 3 cores, macOS 26.7 | `reports/macos/report.md` |
+| Android 15, default build | emulator (x86_64), 2 cores, on an AMD EPYC 9V74 | `reports/android/default.md`, `default-rerun.md` |
+| Android 15, full AOT with LLVM | emulator (x86_64), 2 cores, on an AMD EPYC 9V45 | `reports/android/llvm.md` |
+| iOS 26.5, default build | Simulator, on an Apple M1 (virtual), 3 cores | `reports/ios/default.md`, `default-rerun.md` |
+| iOS 26.5, NativeAOT | Simulator, on an Apple M1 (virtual), 3 cores | `reports/ios/nativeaot.md` |
 
-The images in `images/` and the reports in `reports/windows-direct2d/`, `reports/uiframe/`, `reports/android/`,
-`reports/ios/`, `reports/wasm/` and `reports/impeller/` are from earlier rounds and have not been redrawn for this one.
+`configs.md` in the Android and iOS folders puts the configurations of this round side by side. The other phone
+configurations were not run again and are from the November round (build 39d5e45): `fullaot.md` and `jit.md` for
+Android, `aot.md`, `llvm.md`, `jit.md` and `interpreter.md` for iOS.
+
+The images in `images/` and the reports in `reports/windows-direct2d/`, `reports/uiframe/`, `reports/wasm/` and
+`reports/impeller/` are from earlier rounds and have not been redrawn for this one.
 
 ## Headlines
 Counted over the overview rows of each report (one row per suite and case).
@@ -49,6 +61,19 @@ Counted over the overview rows of each report (one row per suite and case).
 - **Linux ARM64 (Neoverse-N2):** SDM is faster than SkiaSharp in 43 of 83 (32 on December 20). SkiaSharp leads in 18 of
   the 21 JPEG encodes and in the DataGrid and DirtyRegion UI frames; the 1080p frame is about even (1.06x), and SDM leads
   in the 4K and zoomed frames (0.67-0.76x). SkiaSharp's four Processing cases fail on this runner and are not counted.
+- **Android, full AOT with LLVM** (the recommended setting): SDM is faster than SkiaSharp in 30 of 47 (27 in
+  November): load-resize-save (0.25x), every JPEG encode (0.57-0.95x), the map render (0.81x), crop (0.11x), rotate and skew
+  (0.75-0.77x) and multi-threaded image processing (0.58-0.62x). SkiaSharp leads in text (2.0-3.7x), most shapes and
+  polygons (1.1-3.7x), DrawScene (2.7-2.9x), image resize (1.79x) and, narrowly, JPEG decode (1.07x).
+- **Android, default Release build** (profiled AOT): SDM is faster in 4 of 47 (3 in November; second pass). Text is
+  4-9x slower than SkiaSharp there. .NET's default Android build has no vector instructions for SDM's code.
+- **iOS Simulator, NativeAOT** (the fastest configuration for SDM): SDM is faster than SkiaSharp in 24 of 57 (30 in
+  November): 11 of the 21 JPEG encodes, JPEG decode (0.93x), the map render (0.80x), crop, flat and pattern fills, and
+  the 4K and zoomed UI frames (0.58-0.95x). SkiaSharp leads in text (1.1-1.8x), most shapes and polygons, resize,
+  rotate and skew (1.4-3.3x) and the other UI frames (1.04-3.6x). This configuration was measured once, on a noisy
+  machine: see the caveats before comparing it with November.
+- **iOS Simulator, default Release build** (Mono AOT with LLVM): SDM is faster in 11 of 57 in the first pass and 8 in
+  the second (12 and 9 in November).
 - **Effects** (drop shadow and backdrop blur) are now drawn with SDM's own `ImageEffects`; until December 20 the
   benchmark blurred with its own single-threaded box blur. SDM is faster than SkiaSharp there on every platform.
 
@@ -92,29 +117,16 @@ Frames per second with 1 → 2 → 16 workers (each worker draws its own frame; 
 - **The runners changed.** The December 20 and 26 rounds ran on 3-4 core runners (earlier rounds: 2 cores) and on
   different CPUs, so compare their ratios, not their times, with earlier rounds.
 - **macOS runs on a virtual machine** (3 cores of an M1), and its resize timings vary between runs.
+- **Android ran on an x86_64 emulator,** because GitHub-hosted runners can't run ARM64 Android. Real ARM64 devices
+  will differ.
+- **iOS ran on the iOS Simulator,** on a virtual Mac, not on an iPhone. The absolute times are not those of a phone,
+  and this round is noisy: the Mac was a 3-core virtual M1 (November: an M2 Pro) and the two default passes differ by
+  up to several times in single cases. Load-resize-save with NativeAOT (618 ms, 1.68x) is probably such an outlier, as
+  the slower default build took 255-265 ms. Differences of a few cases to November say little.
 
 # Earlier rounds
 These sections are from the earlier rounds of SDM 4.2 (build 39d5e45, November and December 2026), on 2-core
 runners, with the benchmark's own box blur for the Effects case. Their workflows are not in this repository.
-
-## Android and iOS headlines
-- **Android:** with full AOT and LLVM, SDM beats SkiaSharp at load-resize-save (0.26×), every JPEG encode
-  (0.44–0.75×), crop and multi-threaded image processing. Text and vector drawing are still about 2–5× slower than
-  SkiaSharp there.
-- **iOS (Simulator):** the default Release build is Mono AOT with LLVM; NativeAOT is clearly the fastest
-  configuration for SDM (often 1.5–2× faster than Mono AOT). With NativeAOT, SDM beats SkiaSharp at load-resize-save
-  (0.73×), every JPEG encode except two (0.67–1.05×), the map render (0.74×), crop, fills and the large/zoomed UI
-  window frames (0.74–0.83×); text, image transforms, data grids and opacity layers stay 1.5–4× slower.
-
-The Android folder has one report per build configuration:
-- `default.md` / `default-rerun.md`: the default Release build (profiled AOT), measured twice. The image uses the
-  rerun, because the first run includes start-up effects.
-- `llvm.md`: full AOT with LLVM, the recommended Android setting.
-- `fullaot.md`: full AOT without LLVM. It is not recommended, because it is slower than the default.
-- `jit.md`: JIT only.
-- `configs.md`: a side-by-side summary of all configurations.
-
-The Android image shows the previous build's ratio in grey, before the Mono tuning, to show the improvement.
 
 ### Direct2D (WARP)
 The Direct2D round (run 44000573442) measures SDM, GDI+ and Direct2D, with WIC for the image suites, on one Windows
@@ -243,8 +255,6 @@ software path: every frame rebuilds the frame's DrawingVisual content from the d
   rounds, so the ratios aren't comparable with earlier published numbers.
   - On the same machine, this build and the previous one time the same: text 466 vs 467 µs, rotate 24.6 vs 25.1 ms.
   - Linux x64 earlier ran on a newer AMD EPYC 9V45 (Zen 5), where SDM's lead over SkiaSharp was larger.
-- **Android ran on an x86_64 emulator,** because GitHub-hosted runners can't run ARM64 Android. Real ARM64 devices
-  will differ.
 - **iOS ran on the iOS Simulator,** on the Mac's Apple Silicon CPU (more cores, more power, no thermal limits than an
   iPhone): the SDM/SkiaSharp ratios are meaningful, the absolute times are not those of a phone. On the Apple Silicon
   simulator the iOS SDK always AOT-compiles, so the `default`, `jit` and `llvm` configurations are the same Mono AOT

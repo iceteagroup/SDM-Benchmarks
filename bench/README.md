@@ -605,8 +605,9 @@ code generation: `default` (Release defaults: AOT with the SDK's startup profile
 by Mono at run time), `fullaot` (`AndroidEnableProfiledAot=false`: every method precompiled, no LLVM), `llvm`
 (`fullaot` through LLVM, `EnableLLVM=true`) or `jit` (`RunAOTCompilation=false`).
 
-No workflow in this repository runs the Android app. The results in `results/reports/android/` come from an earlier round
-on the Android emulator (x86_64) of a GitHub runner, not from a phone.
+`.github/workflows/mobile.yml` (started by hand) runs the `default` (twice) and `llvm` configurations on the Android
+emulator (x86_64) of a GitHub runner, not on a phone, and publishes them to `results/reports/android/`. The `fullaot`
+and `jit` reports there are from an earlier round.
 
 On a phone: `dotnet build android/App -c Release -p:RuntimeIdentifier=android-arm64` (after copying the inputs,
 DejaVuSans.ttf and 4-stress.svg into `android/App/Assets/inputs/`), then
@@ -639,8 +640,10 @@ simulator), `llvm` (`aot` with `MtouchUseLlvm=true`) or `nativeaot` (`PublishAot
 `-p:_IsPublishing=true`). Each run reports its build settings and the runtime's view (Mono or NativeAOT, JIT or
 interpreter or precompiled only) in `meta.txt`.
 
-No workflow in this repository runs the iOS app. The results of an earlier round (iOS 26.5 Simulator, iPhone 17 Pro, on GitHub's Apple M2 Pro runner) are in `results/reports/ios/`
-(`configs.md` compares every configuration) and `results/images/sdm-bench-ios.png`. What each configuration really
+`.github/workflows/mobile.yml` (started by hand) runs the `default` (twice) and `nativeaot` configurations on the iOS
+Simulator of a GitHub Mac runner and publishes them to `results/reports/ios/` (`configs.md` compares them). The other
+configurations there, and `results/images/sdm-bench-ios.png`, are from an earlier round (iOS 26.5 Simulator,
+iPhone 17 Pro, Apple M2 Pro). What each configuration really
 ran on the Apple Silicon simulator:
 
 | Config | Code generation | Notes |
