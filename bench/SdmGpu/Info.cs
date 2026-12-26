@@ -107,9 +107,13 @@ public static class SdmGpuInfo
 		/// <inheritdoc/>
 		public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
 		{
-			if (results.TotalOperations > 0)
+			// Only the measured iterations: TotalOperations also has the warm-up.
+			long operations = results.Measurements
+				.Where(m => m.IterationMode == IterationMode.Workload && m.IterationStage == IterationStage.Actual)
+				.Sum(m => m.Operations);
+			if (operations > 0)
 			{
-				this.PerOperation[(results.BenchmarkCase.Descriptor.Type.Name, Results.CaseName(results.BenchmarkCase))] = (double)this.count / results.TotalOperations;
+				this.PerOperation[(results.BenchmarkCase.Descriptor.Type.Name, Results.CaseName(results.BenchmarkCase))] = (double)this.count / operations;
 			}
 
 			return Array.Empty<Metric>();
