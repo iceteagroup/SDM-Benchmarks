@@ -11,9 +11,9 @@ GDI+ (System.Drawing.Common on Windows), SkiaSharp, Impeller (Flutter's renderer
 Linux x64/ARM64, macOS, Android and iOS.
 
 ## Latest results
-The latest round measured SDM from main (build 5d24eff) on December 20, 2026. It covers the Windows x64 speed and memory
-reports and the Linux x64, Linux ARM64 and macOS reports. The other reports, and all the images, are from earlier
-rounds:
+The Linux ARM64 and macOS reports measured SDM 4.2.1-beta.13 on December 26, 2026. The Windows x64 speed and memory
+reports and the Linux x64 report measured SDM from main (build 5d24eff) on December 20, 2026. The other reports, unless
+noted, and all the images are from earlier rounds:
 
 | Platform | Image | Report |
 |---|---|---|
@@ -55,8 +55,8 @@ rounds:
 - `.github/workflows/bench.yml`: one benchmark round on GitHub's runners: SDM (`bench/lib/sdm`), GDI+ and the
   comparators on Windows (plus the memory suite), SDM and SkiaSharp on Linux x64, Linux ARM64 and macOS. Its publish
   job commits each `report.md` (and the Windows `memory-report.md`) into `results/reports/<platform>/` on main. It runs
-  on a push to main that changes `bench/lib/sdm/BUILD.txt` or the workflow, or by hand with an optional suite list
-  (a partial run is not published). Direct2D, WPF, Android, iOS and WebAssembly have no workflow yet.
+  on a push to main that changes `bench/lib/sdm/BUILD.txt` or the workflow, or by hand with an optional suite and platform
+  list (a partial suite list is not published). Direct2D, WPF, Android, iOS and WebAssembly have no workflow yet.
 - `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
   SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.

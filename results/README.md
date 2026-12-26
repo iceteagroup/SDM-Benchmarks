@@ -1,17 +1,21 @@
 <p align="center">
-<a href="https://systemdrawing-nt.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/results-dark.svg"><img src="../docs/images/banner/results-light.svg" alt="System.Drawing.Managed on Windows, Linux and macOS, measured December 20, 2026: every platform, every number." width="100%"></picture></a>
+<a href="https://systemdrawing-nt.org"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/results-dark.svg"><img src="../docs/images/banner/results-light.svg" alt="System.Drawing.Managed on Windows, Linux and macOS, measured December 2026: every platform, every number." width="100%"></picture></a>
 <br>
 <a href="https://systemdrawing-nt.org/doom"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/doom-dark.svg"><img src="../docs/images/banner/doom-light.svg" alt="Doom" width="25%"></picture></a><a href="https://systemdrawing-nt.org/performance"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/performance-dark.svg"><img src="../docs/images/banner/performance-light.svg" alt="Performance" width="25%"></picture></a><a href="https://systemdrawing-nt.org/docs/examples/svg/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/examples-dark.svg"><img src="../docs/images/banner/examples-light.svg" alt="Examples" width="25%"></picture></a><a href="https://systemdrawing-nt.org/docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/banner/docs-dark.svg"><img src="../docs/images/banner/docs-light.svg" alt="Docs" width="25%"></picture></a>
 </p>
 
 # System.Drawing.Managed benchmarks
 
-The current round measures System.Drawing.Managed (SDM) from main (build 5d24eff, `bench/lib/sdm/BUILD.txt`) against
-GDI+ (System.Drawing.Common on Windows) and SkiaSharp, on GitHub's runners on December 20, 2026
-([run 50648317916](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50648317916), `.github/workflows/bench.yml`).
-It covers Windows, Linux x64, Linux ARM64 and macOS. Direct2D, WPF, Android and iOS were not part of it: their numbers
-are from earlier rounds of SDM 4.2 (see [Earlier rounds](#earlier-rounds)). Each report lists its machine, OS, SDM
-build and .NET version.
+The current numbers come from two rounds on GitHub's runners (`.github/workflows/bench.yml`), against GDI+
+(System.Drawing.Common on Windows) and SkiaSharp:
+- **Linux ARM64 and macOS:** System.Drawing.Managed (SDM) 4.2.1-beta.13 from nuget.org, December 26, 2026
+  ([run 52015334875](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52015334875)). It has the ARM64 vector
+  code of December 20 and the faster blur and image rotation of December 26.
+- **Windows and Linux x64:** SDM from main (build 5d24eff), December 20, 2026
+  ([run 50648317916](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50648317916)).
+
+Direct2D and WPF were not part of them: their numbers are from earlier rounds of SDM 4.2 (see
+[Earlier rounds](#earlier-rounds)). Each report lists its machine, OS, SDM build and .NET version.
 
 ## How to read the numbers
 - Each case shows the mean time per operation and, in brackets, the **ratio to the baseline**.
@@ -23,7 +27,7 @@ build and .NET version.
 
 ## Files
 
-| Platform | Machine (current round) | Report |
+| Platform | Machine | Report |
 |---|---|---|
 | Windows x64 | AMD EPYC 7763, 4 cores, Windows Server 2025 | `reports/windows/report.md` |
 | Windows x64, memory | same | `reports/windows/memory-report.md` |
@@ -39,12 +43,13 @@ Counted over the overview rows of each report (one row per suite and case).
 - **Windows:** SDM is faster than GDI+ in 84 of 87 cases. The three where GDI+ leads are within 10%: two JPEG
   encodes at quality 100 (1.03-1.06x) and DrawPolygon (1.09x). SDM is faster than SkiaSharp in 80 of 87.
 - **Linux x64:** SDM is faster than SkiaSharp in all 87 cases.
-- **macOS (Apple M1):** SDM is faster than SkiaSharp in 49 of 87. SkiaSharp leads in text (1.5-2.3x), image resize,
-  rotate and skew (Resize 12.4 vs 3.0 ms), JPEG decode and several JPEG encodes, and the DataGrid, DirtyRegion and
+- **macOS (Apple M1):** SDM is faster than SkiaSharp in 49 of 87. SkiaSharp leads in text (1.2-2.0x), most shapes and
+  polygons, image resize (5.8 vs 3.3 ms), JPEG decode, most JPEG encodes at quality 75, and the DataGrid, DirtyRegion and
   OpacityLayers UI frames.
-- **Linux ARM64 (Neoverse-N2):** SDM is faster than SkiaSharp in 32 of 83. SkiaSharp leads in most JPEG encodes and
-  in the UI frames at 1080p (1.2-1.9x); the 4K and zoomed frames are even.
-- **Effects** (drop shadow and backdrop blur) are now drawn with SDM's own `ImageEffects`; until this round the
+- **Linux ARM64 (Neoverse-N2):** SDM is faster than SkiaSharp in 43 of 83 (32 on December 20). SkiaSharp leads in 18 of
+  the 21 JPEG encodes and in the DataGrid and DirtyRegion UI frames; the 1080p frame is about even (1.06x), and SDM leads
+  in the 4K and zoomed frames (0.67-0.76x). SkiaSharp's four Processing cases fail on this runner and are not counted.
+- **Effects** (drop shadow and backdrop blur) are now drawn with SDM's own `ImageEffects`; until December 20 the
   benchmark blurred with its own single-threaded box blur. SDM is faster than SkiaSharp there on every platform.
 
 ## UI frames (UiFrame suite)
@@ -52,20 +57,20 @@ One complete UI frame per operation, in ms (fps = 1000 / ms).
 
 | Case | Windows: SDM | GDI+ | SkiaSharp | Linux x64: SDM | SkiaSharp | ARM64: SDM | SkiaSharp | macOS: SDM | SkiaSharp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WindowFrame 1080p | 4.3 | 11.7 | 5.5 | 2.1 | 10.2 | 4.8 | 3.7 | 4.8 | 3.7 |
-| WindowFrame 4K | 9.6 | 35.0 | 17.9 | 4.6 | 34.3 | 10.8 | 10.7 | 10.5 | 14.0 |
-| WindowFrameZoom 2.0 | 11.0 | 40.6 | 20.8 | 5.2 | 38.0 | 12.2 | 12.6 | 13.9 | 14.6 |
-| OpacityLayers | 9.9 | 60.4 | 16.8 | 3.5 | 32.0 | 17.5 | 14.4 | 11.9 | 9.0 |
-| Effects | 7.4 | 41.3 | 9.5 | 3.6 | 10.0 | 7.1 | 17.6 | 9.9 | 20.4 |
-| DirtyRegion | 0.29 | 0.54 | 0.23 | 0.16 | 0.32 | 0.27 | 0.15 | 0.24 | 0.14 |
-| DataGrid | 6.7 | 12.3 | 4.1 | 3.5 | 4.3 | 5.8 | 3.0 | 8.1 | 2.2 |
-| AnimationTick | 4.3 | 11.8 | 5.8 | 2.2 | 10.6 | 5.1 | 3.9 | 7.2 | 6.7 |
+| WindowFrame 1080p | 4.3 | 11.7 | 5.5 | 2.1 | 10.2 | 4.0 | 3.8 | 3.3 | 3.6 |
+| WindowFrame 4K | 9.6 | 35.0 | 17.9 | 4.6 | 34.3 | 7.5 | 11.2 | 10.4 | 14.7 |
+| WindowFrameZoom 2.0 | 11.0 | 40.6 | 20.8 | 5.2 | 38.0 | 8.9 | 12.8 | 10.2 | 17.1 |
+| OpacityLayers | 9.9 | 60.4 | 16.8 | 3.5 | 32.0 | 12.6 | 14.7 | 9.0 | 6.7 |
+| Effects | 7.4 | 41.3 | 9.5 | 3.6 | 10.0 | 6.0 | 17.9 | 8.1 | 15.3 |
+| DirtyRegion | 0.29 | 0.54 | 0.23 | 0.16 | 0.32 | 0.25 | 0.15 | 0.35 | 0.11 |
+| DataGrid | 6.7 | 12.3 | 4.1 | 3.5 | 4.3 | 5.6 | 3.1 | 6.0 | 2.1 |
+| AnimationTick | 4.3 | 11.8 | 5.8 | 2.2 | 10.6 | 4.3 | 3.9 | 3.7 | 3.8 |
 
 - **Windows:** SDM is faster than GDI+ in every UI frame, by 1.8-6x. Against SkiaSharp it is faster in the window,
   zoom, layer, effects and animation frames, and slower in DataGrid (6.7 vs 4.1 ms) and DirtyRegion.
 - **Linux x64:** SDM is faster than SkiaSharp in every UI frame, by 1.2x (DataGrid) to 9x (OpacityLayers).
-- **ARM64 and macOS:** SDM is faster in Effects and even or faster in the 4K and zoomed frames; SkiaSharp leads in
-  the 1080p frame, DataGrid and DirtyRegion.
+- **ARM64 and macOS:** SDM is faster in Effects and in the 4K and zoomed frames, and about even at 1080p and in
+  AnimationTick. SkiaSharp leads in DataGrid and DirtyRegion on both, and in OpacityLayers on macOS.
 
 ## UI frames on several threads (Throughput suite)
 Frames per second with 1 → 2 → 16 workers (each worker draws its own frame; the runners have 3-4 cores).
@@ -75,17 +80,17 @@ Frames per second with 1 → 2 → 16 workers (each worker draws its own frame; 
 | WindowFrame, Windows | 222 → 388 → 404 | 84 → 65 → 63 | 174 → 312 → 132 |
 | DataGrid, Windows | 137 → 248 → 294 | 78 → 50 → 48 | 230 → 309 → 39 |
 | WindowFrame, Linux x64 | 466 → 874 → 783 | | 97 → 194 → 287 |
-| WindowFrame, Linux ARM64 | 200 → 389 → 711 | | 260 → 501 → 880 |
-| WindowFrame, macOS | 288 → 267 → 654 | | 306 → 343 → 249 |
-| DataGrid, macOS | 188 → 380 → 482 | | 601 → 140 → 82 |
+| WindowFrame, Linux ARM64 | 243 → 473 → 834 | | 259 → 493 → 881 |
+| WindowFrame, macOS | 317 → 365 → 453 | | 208 → 373 → 250 |
+| DataGrid, macOS | 133 → 342 → 323 | | 546 → 216 → 102 |
 
 - **GDI+** loses throughput as soon as a second thread draws and never recovers (a process-wide lock).
 - **SkiaSharp's** text-heavy DataGrid collapses with several threads on Windows (309 → 39 fps) and macOS
-  (601 → 82 fps); SDM keeps scaling on every platform.
+  (546 → 102 fps); SDM keeps its speed on every platform.
 
 ## Caveats
-- **The runners changed.** This round ran on 3-4 core runners (earlier rounds: 2 cores) and on different CPUs, so
-  compare its ratios, not its times, with earlier rounds.
+- **The runners changed.** The December 20 and 26 rounds ran on 3-4 core runners (earlier rounds: 2 cores) and on
+  different CPUs, so compare their ratios, not their times, with earlier rounds.
 - **macOS runs on a virtual machine** (3 cores of an M1), and its resize timings vary between runs.
 
 # Earlier rounds
