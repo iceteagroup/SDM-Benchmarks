@@ -22,6 +22,43 @@ jobs:
           curl -sL -o dv.zip https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip
           unzip -qoj dv.zip '*/DejaVuSans.ttf' -d ../inputs/fonts
           echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
+          mkdir -p /tmp/pt; cat > /tmp/pt/patch.cs <<'CS'
+          #:package Mono.Cecil@0.11.6
+          using System;
+          using System.Linq;
+          using Mono.Cecil;
+          using Mono.Cecil.Cil;
+          // Replaces Matrix3x2 products in SDM by plain scalar code. args: in, out, method name or *
+          var m = ModuleDefinition.ReadModule(args[0]);
+          var calls = (from t in m.GetTypes() from x in t.Methods where x.HasBody && (args[2] == "*" || x.Name == args[2])
+          	from i in x.Body.Instructions where i.OpCode == OpCodes.Call && i.Operand is MethodReference r && r.Name == "op_Multiply"
+          		&& r.DeclaringType.FullName == "System.Numerics.Matrix3x2" && r.Parameters.All(p => p.ParameterType.FullName == "System.Numerics.Matrix3x2") select i).ToList();
+          var mt = ((MethodReference)calls[0].Operand).DeclaringType;
+          var f = m.TypeSystem.Single;
+          var h = new MethodDefinition("SdmMatrixProduct", MethodAttributes.Assembly | MethodAttributes.Static | MethodAttributes.HideBySig, mt);
+          h.Parameters.Add(new ParameterDefinition(mt)); h.Parameters.Add(new ParameterDefinition(mt));
+          h.Body.InitLocals = true; h.Body.Variables.Add(new VariableDefinition(mt));
+          var il = h.Body.GetILProcessor();
+          FieldReference F(int r, int c) => new($"M{r}{c}", f, mt);
+          void A(int p, int r, int c) { il.Emit(OpCodes.Ldarga_S, h.Parameters[p]); il.Emit(OpCodes.Ldfld, F(r, c)); }
+          for (int r = 1; r <= 3; r++) for (int c = 1; c <= 2; c++)
+          {
+          	il.Emit(OpCodes.Ldloca_S, h.Body.Variables[0]);
+          	A(0, r, 1); A(1, 1, c); il.Emit(OpCodes.Mul); A(0, r, 2); A(1, 2, c); il.Emit(OpCodes.Mul); il.Emit(OpCodes.Add);
+          	if (r == 3) { A(1, 3, c); il.Emit(OpCodes.Add); }
+          	il.Emit(OpCodes.Stfld, F(r, c));
+          }
+          il.Emit(OpCodes.Ldloc_0); il.Emit(OpCodes.Ret);
+          var holder = new TypeDefinition("", "SdmDiag", TypeAttributes.NotPublic | TypeAttributes.Abstract | TypeAttributes.Sealed, m.TypeSystem.Object);
+          holder.Methods.Add(h); m.Types.Add(holder);
+          foreach (var i in calls) i.Operand = h;
+          m.Write(args[1]);
+          Console.WriteLine($"replaced {calls.Count}");
+          CS
+          for v in BuildMaskedFill all; do
+            mkdir -p /tmp/pt/$v
+            (cd /tmp/pt && dotnet run patch.cs -- "$GITHUB_WORKSPACE/bench/lib/sdm/System.Drawing.Managed.dll" /tmp/pt/$v/System.Drawing.Managed.dll "$([ $v = all ] && echo '*' || echo $v)")
+          done
           dotnet workload install ios --version 11.0.101.1
           build() { local name=$1; shift
             rm -rf App/bin App/obj ../android/Cases.*/bin ../android/Cases.*/obj
@@ -30,6 +67,8 @@ jobs:
             mkdir -p maps/$name; find App/obj \( -name '*.map' -o -name '*.map.txt' -o -name '*.r2rmap' -o -name '*.rsp' \) -exec cp {} maps/$name/ \; || true
             find apps/$name -name '*.framework' -o -name '*.dylib' | head -20; }
           build aggr "-p:PublishReadyToRunCrossgen2ExtraArgs=--map"
+          build masks -p:SdmDll=/tmp/pt/BuildMaskedFill/System.Drawing.Managed.dll
+          build all -p:SdmDll=/tmp/pt/all/System.Drawing.Managed.dll
       - name: Run
         run: |
           set +e
@@ -37,23 +76,16 @@ jobs:
           export IOS_DEVICE=$(xcrun simctl create d com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro $rt)
           xcrun simctl boot $IOS_DEVICE; xcrun simctl bootstatus $IOS_DEVICE -b; sleep 30
           mkdir -p out
-          app=bench/ios/apps/aggr/DrawingBenchmarks.iOS.app
-          xcrun simctl install $IOS_DEVICE $app
           prof() { local name=$1; shift
-            pid=$(xcrun simctl launch --terminate-running-process $IOS_DEVICE com.sdmbench.ios -run prof -iterations 40 -iterationms 300 "$@" | awk -F': ' '{print $2}')
-            sleep 10; perl -e 'alarm 60; exec @ARGV' sample $pid 5 1 -mayDie -fullPaths -file out/sample-$name.txt
-            vmmap $pid 2>/dev/null | grep -iE 'r2r|coreclr' > out/vmmap-$name.txt
-            cp "$(xcrun simctl get_app_container $IOS_DEVICE com.sdmbench.ios data)/Documents/prof.log" out/prof-$name.log
-            xcrun simctl terminate $IOS_DEVICE com.sdmbench.ios; }
-          prof first -lib sdm -suites DrawText -cases Plain
-          prof text -lib sdm -suites DrawText -cases Plain
-          prof polygon -lib sdm -suites FillPolygon
-          export SIMCTL_CHILD_DOTNET_PerfMapEnabled=1
-          prof perfmap -lib sdm -suites DrawText -cases Plain
-          cp /tmp/perf-*.map out/
-          export SIMCTL_CHILD_DOTNET_JitStdOutFile=/tmp/jit.txt SIMCTL_CHILD_DOTNET_JitDisasmSummary=1
-          prof jit -lib sdm -suites DrawText -cases Plain
-          cp /tmp/jit.txt out/
+            pid=$(xcrun simctl launch --terminate-running-process $IOS_DEVICE com.sdmbench.ios -run prof -iterations 60 -iterationms 300 "$@" | awk -F': ' '{print $2}')
+            sleep 5; perl -e 'alarm 40; exec @ARGV' sample $pid 4 1 -mayDie -file out/sample-$name.txt > /dev/null
+            log="$(xcrun simctl get_app_container $IOS_DEVICE com.sdmbench.ios data)/Documents/prof.log"
+            for i in $(seq 12); do grep -q '^DONE' "$log" && break; sleep 3; done
+            cp "$log" out/prof-$name.log; echo "$name $(grep ^CASE "$log" | cut -c1-120)"; }
+          for round in 1 2; do for app in aggr masks all; do
+            xcrun simctl install $IOS_DEVICE bench/ios/apps/$app/DrawingBenchmarks.iOS.app
+            prof $app-$round -lib sdm -suites DrawText -cases Plain
+          done; done
           true
       - uses: actions/upload-artifact@v4
         if: always()
