@@ -2,64 +2,64 @@
 
 Mean time per operation, SDM new / SkiaSharp, in brackets the ratio (below 1 = SDM faster). SkiaSharp TargetSize and other variants are in each configuration's report.md.
 
-| Suite | Case | mono-default-rerun | nativeaot-net10-rerun | coreclr-rerun | nativeaot-rerun |
-|---|---|---:|---:|---:|---:|
-| LoadResizeSave | - | 215 ms / 309 ms (0.69) | 205 ms / 493 ms (0.42) | 187 ms / 357 ms (0.52) | 190 ms / 323 ms (0.59) |
-| JpegEncode | Image=adobergb-icc.jpg, Quality=100 | 23.7 ms / 21.4 ms (1.11) | 17.6 ms / 16.5 ms (1.07) | 13.8 ms / 14.7 ms (0.94) | 20.2 ms / 14 ms (1.45) |
-| JpegEncode | Image=adobergb-icc.jpg, Quality=75 | 24.4 ms / 14.6 ms (1.67) | 14 ms / 9.62 ms (1.45) | 9.77 ms / 12.4 ms (0.79) | 8.13 ms / 8.9 ms (0.91) |
-| JpegEncode | Image=adobergb-icc.jpg, Quality=90 | 22.4 ms / 15.8 ms (1.42) | 14.3 ms / 12.9 ms (1.11) | 11 ms / 10.5 ms (1.05) | 11.3 ms / 15.2 ms (0.75) |
-| JpegEncode | Image=cmyk.jpg, Quality=100 | 143 ms / 34.9 ms (4.09) | 22.9 ms / 26.1 ms (0.88) | 19.3 ms / 20.8 ms (0.93) | 20.4 ms / 24.4 ms (0.84) |
-| JpegEncode | Image=cmyk.jpg, Quality=75 | 22.4 ms / 15.4 ms (1.45) | 14.5 ms / 12 ms (1.21) | 11.3 ms / 10.7 ms (1.05) | 10.4 ms / 10.4 ms (1.00) |
-| JpegEncode | Image=cmyk.jpg, Quality=90 | 18.7 ms / 23.2 ms (0.80) | 17.1 ms / 17.8 ms (0.96) | 12.8 ms / 14.3 ms (0.90) | 14.8 ms / 13.9 ms (1.06) |
-| JpegEncode | Image=large-badrst-progressive.jpg, Quality=100 | 182 ms / 171 ms (1.07) | 119 ms / 121 ms (0.98) | 96.7 ms / 112 ms (0.87) | 88 ms / 120 ms (0.74) |
-| JpegEncode | Image=large-badrst-progressive.jpg, Quality=75 | 155 ms / 93.9 ms (1.66) | 79.4 ms / 64.7 ms (1.23) | 103 ms / 68.6 ms (1.50) | 76.7 ms / 60.6 ms (1.27) |
-| JpegEncode | Image=large-badrst-progressive.jpg, Quality=90 | 142 ms / 126 ms (1.13) | 88.3 ms / 78.4 ms (1.13) | 112 ms / 72.8 ms (1.53) | 70 ms / 86.1 ms (0.81) |
-| JpegEncode | Image=large.jpg, Quality=100 | 388 ms / 423 ms (0.92) | 254 ms / 288 ms (0.88) | 202 ms / 228 ms (0.88) | 216 ms / 245 ms (0.88) |
-| JpegEncode | Image=large.jpg, Quality=75 | 281 ms / 189 ms (1.49) | 171 ms / 151 ms (1.13) | 134 ms / 121 ms (1.11) | 137 ms / 145 ms (0.94) |
-| JpegEncode | Image=large.jpg, Quality=90 | 554 ms / 273 ms (2.02) | 219 ms / 273 ms (0.80) | 179 ms / 154 ms (1.16) | 182 ms / 181 ms (1.01) |
-| JpegEncode | Image=mid-420-exif.jpg, Quality=100 | 57.9 ms / 37.4 ms (1.55) | 27 ms / 22.9 ms (1.18) | 22.1 ms / 23.8 ms (0.93) | 21.5 ms / 21.3 ms (1.01) |
-| JpegEncode | Image=mid-420-exif.jpg, Quality=75 | 196 ms / 21.8 ms (8.97) | 22.5 ms / 13 ms (1.74) | 14.4 ms / 13.1 ms (1.10) | 13.7 ms / 13.8 ms (0.99) |
-| JpegEncode | Image=mid-420-exif.jpg, Quality=90 | 205 ms / 26.7 ms (7.69) | 20.4 ms / 16 ms (1.28) | 24.2 ms / 15.8 ms (1.53) | 16.4 ms / 20.4 ms (0.80) |
-| JpegEncode | Image=small-444.jpg, Quality=100 | 8.05 ms / 5.82 ms (1.38) | 4.35 ms / 4.84 ms (0.90) | 3.51 ms / 3.84 ms (0.92) | 3.26 ms / 4.1 ms (0.80) |
-| JpegEncode | Image=small-444.jpg, Quality=75 | 8.28 ms / 3.73 ms (2.22) | 3.16 ms / 2.94 ms (1.07) | 2.45 ms / 2.09 ms (1.17) | 2.25 ms / 2.06 ms (1.10) |
-| JpegEncode | Image=small-444.jpg, Quality=90 | 17.5 ms / 5.04 ms (3.47) | 3.3 ms / 4.1 ms (0.81) | 2.86 ms / 2.68 ms (1.07) | 2.11 ms / 2.67 ms (0.79) |
-| JpegEncode | Image=ycck.jpg, Quality=100 | 45.9 ms / 25 ms (1.83) | 17.3 ms / 20.1 ms (0.86) | 17.8 ms / 17 ms (1.05) | 19.3 ms / 18.5 ms (1.04) |
-| JpegEncode | Image=ycck.jpg, Quality=75 | 44.7 ms / 15.2 ms (2.94) | 13.8 ms / 9 ms (1.53) | 9.96 ms / 8.19 ms (1.22) | 8.43 ms / 9.3 ms (0.91) |
-| JpegEncode | Image=ycck.jpg, Quality=90 | 33.3 ms / 14.7 ms (2.27) | 14.4 ms / 12.4 ms (1.16) | 12.4 ms / 9.73 ms (1.27) | 9.91 ms / 13.8 ms (0.72) |
-| JpegDecode | - | 560 ms / 317 ms (1.77) | 283 ms / 236 ms (1.20) | 194 ms / 157 ms (1.24) | 166 ms / 178 ms (0.93) |
-| FillPolygon | Case=all-states | 172 ms / 29.5 ms (5.82) | 25.5 ms / 27.7 ms (0.92) | 25.5 ms / 23.8 ms (1.07) | 29.4 ms / 23.2 ms (1.27) |
-| FillPolygon | Case=mississippi | 1.12 ms / 378 us (2.96) | 496 us / 279 us (1.78) | 429 us / 310 us (1.38) | 462 us / 340 us (1.36) |
-| FillPolygon | Case=utah | 1.07 ms / 312 us (3.42) | 354 us / 195 us (1.81) | 381 us / 237 us (1.61) | 361 us / 204 us (1.77) |
-| DrawText | Case=Decorated | 1.41 ms / 664 us (2.12) | 519 us / 419 us (1.24) | 2.94 ms / 352 us (8.35) | 525 us / 331 us (1.59) |
-| DrawText | Case=Outlined | 43.8 ms / 18.1 ms (2.42) | 14.2 ms / 9.68 ms (1.47) | 17.1 ms / 9.7 ms (1.76) | 14.6 ms / 10.4 ms (1.40) |
-| DrawText | Case=Plain | 1.14 ms / 526 us (2.18) | 450 us / 298 us (1.51) | 2.98 ms / 264 us (11.30) | 460 us / 263 us (1.75) |
-| DrawText | Case=RepeatedGlyphs | 1.81 ms / 1.01 ms (1.80) | 461 us / 265 us (1.74) | 3.06 ms / 254 us (12.09) | 464 us / 267 us (1.74) |
-| DrawShapes | Case=DrawBeziers | 14.6 ms / 6.73 ms (2.17) | 6.21 ms / 5.84 ms (1.06) | 9.18 ms / 4.04 ms (2.27) | 7.74 ms / 5.84 ms (1.32) |
-| DrawShapes | Case=DrawPolygon | 1.68 ms / 1.55 ms (1.08) | 990 us / 923 us (1.07) | 1.39 ms / 990 us (1.41) | 1.22 ms / 887 us (1.38) |
-| DrawShapes | Case=EllipseStressTest | 38.4 ms / 20.2 ms (1.90) | 19.8 ms / 12.6 ms (1.58) | 11.8 ms / 9.96 ms (1.18) | 10.5 ms / 8.85 ms (1.19) |
-| DrawShapes | Case=FillPathGradientBrush | 3.36 ms / 3.34 ms (1.01) | 2.68 ms / 2.38 ms (1.13) | 2.63 ms / 2.03 ms (1.29) | 2.39 ms / 2.11 ms (1.13) |
-| DrawShapes | Case=FillRectangle | 1.13 ms / 1.88 ms (0.60) | 697 us / 859 us (0.81) | 1.62 ms / 767 us (2.12) | 786 us / 816 us (0.96) |
-| DrawShapes | Case=FillWithPattern | 392 us / 758 us (0.52) | 238 us / 710 us (0.34) | 259 us / 496 us (0.52) | 272 us / 491 us (0.55) |
-| MapRender | - | 52 ms / 42.8 ms (1.22) | 28 ms / 43.6 ms (0.64) | 26.1 ms / 28.3 ms (0.92) | 27.8 ms / 27.4 ms (1.01) |
-| ComplexVector | - | 1.14 s / - | 194 ms / - | 301 ms / - | 129 ms / - |
-| Processing | Case=Crop | 614 us / 1.04 ms (0.59) | 110 us / 552 us (0.20) | 103 us / 619 us (0.17) | 108 us / 465 us (0.23) |
-| Processing | Case=Resize | 73.3 ms / 6.63 ms (11.06) | 5.77 ms / 3.84 ms (1.50) | 6.72 ms / 5.07 ms (1.33) | 3.85 ms / 3.19 ms (1.21) |
-| Processing | Case=Rotate | 295 ms / 27.9 ms (10.58) | 9.94 ms / 16.6 ms (0.60) | 8.3 ms / 16.4 ms (0.51) | 9.75 ms / 12.5 ms (0.78) |
-| Processing | Case=Skew | 165 ms / 27.6 ms (5.95) | 8.16 ms / 13.5 ms (0.61) | 8.51 ms / 17 ms (0.50) | 5.8 ms / 11.2 ms (0.52) |
-| GaussianBlur | - | - / 124 ms | - / 82.1 ms | - / 106 ms | - / 76.7 ms |
-| Throughput | Workers=1, Workload=DrawScene | 36.2 ms / 14 ms (2.58) | 8.45 ms / 12.8 ms (0.66) | 7.28 ms / 4.83 ms (1.51) | 6.61 ms / 4.72 ms (1.40) |
-| Throughput | Workers=1, Workload=LoadResizeSave | 77.3 ms / 60.4 ms (1.28) | 45.8 ms / 47.2 ms (0.97) | 37.7 ms / 38 ms (0.99) | 36 ms / 35.7 ms (1.01) |
-| Throughput | Workers=2, Workload=DrawScene | 34.4 ms / 15.1 ms (2.27) | 5.72 ms / 5.74 ms (1.00) | 7.17 ms / 8.52 ms (0.84) | 7.45 ms / 6.87 ms (1.08) |
-| Throughput | Workers=2, Workload=LoadResizeSave | 76.6 ms / 139 ms (0.55) | 37.9 ms / 57.6 ms (0.66) | 50.5 ms / 43.1 ms (1.17) | 45.6 ms / 44.3 ms (1.03) |
-| Throughput | Workers=4, Workload=DrawScene | 50.3 ms / 30.7 ms (1.64) | 11.9 ms / 14.5 ms (0.82) | 14.7 ms / 14.4 ms (1.02) | 10.1 ms / 10.3 ms (0.98) |
-| Throughput | Workers=4, Workload=LoadResizeSave | 120 ms / 205 ms (0.59) | 74.3 ms / 99.4 ms (0.75) | 89.3 ms / 74.6 ms (1.20) | 97.1 ms / 74.6 ms (1.30) |
-| UiFrame | Case=AnimationTick | 14 ms / 7 ms (2.00) | 6.02 ms / 4.76 ms (1.26) | 8.55 ms / 6.39 ms (1.34) | 3.5 ms / 3.47 ms (1.01) |
-| UiFrame | Case=DataGrid | 18.5 ms / 5.95 ms (3.10) | 9.47 ms / 2.7 ms (3.50) | 17.1 ms / 3.08 ms (5.57) | 5.73 ms / 2.03 ms (2.82) |
-| UiFrame | Case=DirtyRegion | 632 us / 250 us (2.53) | 290 us / 143 us (2.03) | 801 us / 183 us (4.37) | 202 us / 129 us (1.57) |
-| UiFrame | Case=Effects | 62.1 ms / 25.9 ms (2.40) | 11.4 ms / 22.8 ms (0.50) | 22.3 ms / 24.3 ms (0.92) | 8.56 ms / 15.8 ms (0.54) |
-| UiFrame | Case=OpacityLayers | 53.3 ms / 16.1 ms (3.31) | 12.5 ms / 10.9 ms (1.14) | 12.7 ms / 11.5 ms (1.10) | 9.62 ms / 7.45 ms (1.29) |
-| UiFrame | Case=WindowFrame-1080p | 12.9 ms / 7.32 ms (1.76) | 7.17 ms / 7.46 ms (0.96) | 7.97 ms / 4.55 ms (1.75) | 3.98 ms / 4.34 ms (0.92) |
-| UiFrame | Case=WindowFrame-4K | 31.8 ms / 24 ms (1.32) | 14.4 ms / 16.5 ms (0.87) | 15.9 ms / 14.1 ms (1.13) | 8.18 ms / 16.1 ms (0.51) |
-| UiFrame | Case=WindowFrameZoom-1.25 | 17.8 ms / 12.4 ms (1.44) | 7.72 ms / 7.63 ms (1.01) | 8.04 ms / 6.91 ms (1.16) | 7.54 ms / 7.69 ms (0.98) |
-| UiFrame | Case=WindowFrameZoom-1.5 | 21.3 ms / 16.1 ms (1.33) | 7.28 ms / 10.9 ms (0.67) | 12 ms / 11 ms (1.09) | 7.57 ms / 9.63 ms (0.79) |
-| UiFrame | Case=WindowFrameZoom-2.0 | 38.3 ms / 27.1 ms (1.41) | 16.3 ms / 16.7 ms (0.98) | 14.3 ms / 20.1 ms (0.71) | 11.1 ms / 15.5 ms (0.72) |
+| Suite | Case | mono-default | mono-default-rerun | nativeaot-net10 | nativeaot-net10-rerun | coreclr | coreclr-rerun | nativeaot | nativeaot-rerun |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| LoadResizeSave | - | 319 ms / 402 ms (0.79) | 215 ms / 309 ms (0.69) | 257 ms / 353 ms (0.73) | 205 ms / 493 ms (0.42) | 173 ms / 417 ms (0.42) | 187 ms / 357 ms (0.52) | 136 ms / 265 ms (0.51) | 190 ms / 323 ms (0.59) |
+| JpegEncode | Image=adobergb-icc.jpg, Quality=100 | 20.5 ms / 28 ms (0.73) | 23.7 ms / 21.4 ms (1.11) | 15.4 ms / 27.3 ms (0.56) | 17.6 ms / 16.5 ms (1.07) | 13.7 ms / 20.4 ms (0.67) | 13.8 ms / 14.7 ms (0.94) | 16.7 ms / 16.4 ms (1.02) | 20.2 ms / 14 ms (1.45) |
+| JpegEncode | Image=adobergb-icc.jpg, Quality=75 | 18.7 ms / 12.7 ms (1.48) | 24.4 ms / 14.6 ms (1.67) | 17.6 ms / 11.3 ms (1.56) | 14 ms / 9.62 ms (1.45) | 9.75 ms / 10.8 ms (0.91) | 9.77 ms / 12.4 ms (0.79) | 10.2 ms / 9.44 ms (1.08) | 8.13 ms / 8.9 ms (0.91) |
+| JpegEncode | Image=adobergb-icc.jpg, Quality=90 | 20.8 ms / 26 ms (0.80) | 22.4 ms / 15.8 ms (1.42) | 13.9 ms / 13.4 ms (1.04) | 14.3 ms / 12.9 ms (1.11) | 11 ms / 12.3 ms (0.90) | 11 ms / 10.5 ms (1.05) | 13.2 ms / 11.3 ms (1.16) | 11.3 ms / 15.2 ms (0.75) |
+| JpegEncode | Image=cmyk.jpg, Quality=100 | 37.7 ms / 34.1 ms (1.10) | 143 ms / 34.9 ms (4.09) | 19.1 ms / 25 ms (0.77) | 22.9 ms / 26.1 ms (0.88) | 20.1 ms / 27.7 ms (0.72) | 19.3 ms / 20.8 ms (0.93) | 21.5 ms / 27.8 ms (0.77) | 20.4 ms / 24.4 ms (0.84) |
+| JpegEncode | Image=cmyk.jpg, Quality=75 | 21.3 ms / 19.9 ms (1.07) | 22.4 ms / 15.4 ms (1.45) | 16.9 ms / 14.5 ms (1.16) | 14.5 ms / 12 ms (1.21) | 12.1 ms / 13.4 ms (0.90) | 11.3 ms / 10.7 ms (1.05) | 10.9 ms / 12.4 ms (0.88) | 10.4 ms / 10.4 ms (1.00) |
+| JpegEncode | Image=cmyk.jpg, Quality=90 | 44.9 ms / 20.3 ms (2.21) | 18.7 ms / 23.2 ms (0.80) | 18.4 ms / 16 ms (1.15) | 17.1 ms / 17.8 ms (0.96) | 16.2 ms / 17.4 ms (0.93) | 12.8 ms / 14.3 ms (0.90) | 14.7 ms / 16.2 ms (0.91) | 14.8 ms / 13.9 ms (1.06) |
+| JpegEncode | Image=large-badrst-progressive.jpg, Quality=100 | 240 ms / 138 ms (1.75) | 182 ms / 171 ms (1.07) | 117 ms / 151 ms (0.77) | 119 ms / 121 ms (0.98) | 88.7 ms / 129 ms (0.69) | 96.7 ms / 112 ms (0.87) | 85 ms / 107 ms (0.79) | 88 ms / 120 ms (0.74) |
+| JpegEncode | Image=large-badrst-progressive.jpg, Quality=75 | 302 ms / 87.2 ms (3.47) | 155 ms / 93.9 ms (1.66) | 89.9 ms / 82.6 ms (1.09) | 79.4 ms / 64.7 ms (1.23) | 101 ms / 87.9 ms (1.15) | 103 ms / 68.6 ms (1.50) | 75.8 ms / 59.1 ms (1.28) | 76.7 ms / 60.6 ms (1.27) |
+| JpegEncode | Image=large-badrst-progressive.jpg, Quality=90 | 271 ms / 122 ms (2.23) | 142 ms / 126 ms (1.13) | 91.6 ms / 120 ms (0.76) | 88.3 ms / 78.4 ms (1.13) | 84.4 ms / 137 ms (0.62) | 112 ms / 72.8 ms (1.53) | 70.2 ms / 82.3 ms (0.85) | 70 ms / 86.1 ms (0.81) |
+| JpegEncode | Image=large.jpg, Quality=100 | 286 ms / 348 ms (0.82) | 388 ms / 423 ms (0.92) | 213 ms / 252 ms (0.85) | 254 ms / 288 ms (0.88) | 216 ms / 195 ms (1.10) | 202 ms / 228 ms (0.88) | 158 ms / 192 ms (0.82) | 216 ms / 245 ms (0.88) |
+| JpegEncode | Image=large.jpg, Quality=75 | 227 ms / 368 ms (0.62) | 281 ms / 189 ms (1.49) | 211 ms / 158 ms (1.33) | 171 ms / 151 ms (1.13) | 177 ms / 96.6 ms (1.83) | 134 ms / 121 ms (1.11) | 119 ms / 113 ms (1.05) | 137 ms / 145 ms (0.94) |
+| JpegEncode | Image=large.jpg, Quality=90 | 256 ms / 238 ms (1.08) | 554 ms / 273 ms (2.02) | 319 ms / 204 ms (1.56) | 219 ms / 273 ms (0.80) | 186 ms / 128 ms (1.45) | 179 ms / 154 ms (1.16) | 135 ms / 151 ms (0.90) | 182 ms / 181 ms (1.01) |
+| JpegEncode | Image=mid-420-exif.jpg, Quality=100 | 162 ms / 34.3 ms (4.73) | 57.9 ms / 37.4 ms (1.55) | 30.6 ms / 31.8 ms (0.96) | 27 ms / 22.9 ms (1.18) | 22.5 ms / 27.2 ms (0.83) | 22.1 ms / 23.8 ms (0.93) | 23.7 ms / 24.1 ms (0.98) | 21.5 ms / 21.3 ms (1.01) |
+| JpegEncode | Image=mid-420-exif.jpg, Quality=75 | 68.1 ms / 18.3 ms (3.72) | 196 ms / 21.8 ms (8.97) | 22.7 ms / 16.4 ms (1.39) | 22.5 ms / 13 ms (1.74) | 14.5 ms / 15.7 ms (0.92) | 14.4 ms / 13.1 ms (1.10) | 15.7 ms / 13.3 ms (1.18) | 13.7 ms / 13.8 ms (0.99) |
+| JpegEncode | Image=mid-420-exif.jpg, Quality=90 | 78.4 ms / 29.4 ms (2.67) | 205 ms / 26.7 ms (7.69) | 22.6 ms / 22 ms (1.03) | 20.4 ms / 16 ms (1.28) | 19.7 ms / 20.9 ms (0.94) | 24.2 ms / 15.8 ms (1.53) | 17.5 ms / 18.9 ms (0.93) | 16.4 ms / 20.4 ms (0.80) |
+| JpegEncode | Image=small-444.jpg, Quality=100 | 13.6 ms / 10 ms (1.36) | 8.05 ms / 5.82 ms (1.38) | 4.67 ms / 5.13 ms (0.91) | 4.35 ms / 4.84 ms (0.90) | 3.53 ms / 5.62 ms (0.63) | 3.51 ms / 3.84 ms (0.92) | 3.66 ms / 3.89 ms (0.94) | 3.26 ms / 4.1 ms (0.80) |
+| JpegEncode | Image=small-444.jpg, Quality=75 | 6.81 ms / 7.49 ms (0.91) | 8.28 ms / 3.73 ms (2.22) | 2.76 ms / 2.67 ms (1.04) | 3.16 ms / 2.94 ms (1.07) | 2.16 ms / 2.2 ms (0.98) | 2.45 ms / 2.09 ms (1.17) | 1.84 ms / 1.9 ms (0.96) | 2.25 ms / 2.06 ms (1.10) |
+| JpegEncode | Image=small-444.jpg, Quality=90 | 13.2 ms / 5.64 ms (2.33) | 17.5 ms / 5.04 ms (3.47) | 3.5 ms / 3.78 ms (0.93) | 3.3 ms / 4.1 ms (0.81) | 2.38 ms / 2.72 ms (0.88) | 2.86 ms / 2.68 ms (1.07) | 2.53 ms / 2.47 ms (1.02) | 2.11 ms / 2.67 ms (0.79) |
+| JpegEncode | Image=ycck.jpg, Quality=100 | 22.9 ms / 22 ms (1.04) | 45.9 ms / 25 ms (1.83) | 25.7 ms / 23.8 ms (1.08) | 17.3 ms / 20.1 ms (0.86) | 19.4 ms / 29.1 ms (0.67) | 17.8 ms / 17 ms (1.05) | 19.9 ms / 24 ms (0.83) | 19.3 ms / 18.5 ms (1.04) |
+| JpegEncode | Image=ycck.jpg, Quality=75 | 17.4 ms / 14.7 ms (1.19) | 44.7 ms / 15.2 ms (2.94) | 13.9 ms / 9.63 ms (1.44) | 13.8 ms / 9 ms (1.53) | 9.53 ms / 12.2 ms (0.78) | 9.96 ms / 8.19 ms (1.22) | 11.6 ms / 10.4 ms (1.12) | 8.43 ms / 9.3 ms (0.91) |
+| JpegEncode | Image=ycck.jpg, Quality=90 | 21.1 ms / 16.3 ms (1.30) | 33.3 ms / 14.7 ms (2.27) | 14 ms / 11.7 ms (1.20) | 14.4 ms / 12.4 ms (1.16) | 15.6 ms / 15.3 ms (1.02) | 12.4 ms / 9.73 ms (1.27) | 13.3 ms / 13 ms (1.02) | 9.91 ms / 13.8 ms (0.72) |
+| JpegDecode | - | 715 ms / 630 ms (1.14) | 560 ms / 317 ms (1.77) | 213 ms / 211 ms (1.01) | 283 ms / 236 ms (1.20) | 275 ms / 153 ms (1.80) | 194 ms / 157 ms (1.24) | 204 ms / 144 ms (1.41) | 166 ms / 178 ms (0.93) |
+| FillPolygon | Case=all-states | 52.9 ms / 31.1 ms (1.70) | 172 ms / 29.5 ms (5.82) | 32.9 ms / 27.4 ms (1.20) | 25.5 ms / 27.7 ms (0.92) | 26.9 ms / 32.8 ms (0.82) | 25.5 ms / 23.8 ms (1.07) | 20.9 ms / 23.5 ms (0.89) | 29.4 ms / 23.2 ms (1.27) |
+| FillPolygon | Case=mississippi | 689 us / 324 us (2.13) | 1.12 ms / 378 us (2.96) | 584 us / 268 us (2.18) | 496 us / 279 us (1.78) | 490 us / 313 us (1.57) | 429 us / 310 us (1.38) | 303 us / 255 us (1.19) | 462 us / 340 us (1.36) |
+| FillPolygon | Case=utah | 462 us / 231 us (2.00) | 1.07 ms / 312 us (3.42) | 460 us / 178 us (2.59) | 354 us / 195 us (1.81) | 376 us / 225 us (1.67) | 381 us / 237 us (1.61) | 291 us / 188 us (1.55) | 361 us / 204 us (1.77) |
+| DrawText | Case=Decorated | 1.31 ms / 543 us (2.41) | 1.41 ms / 664 us (2.12) | 419 us / 398 us (1.05) | 519 us / 419 us (1.24) | 2.81 ms / 405 us (6.94) | 2.94 ms / 352 us (8.35) | 462 us / 556 us (0.83) | 525 us / 331 us (1.59) |
+| DrawText | Case=Outlined | 41.3 ms / 14.2 ms (2.92) | 43.8 ms / 18.1 ms (2.42) | 13 ms / 13.2 ms (0.99) | 14.2 ms / 9.68 ms (1.47) | 16.2 ms / 15.9 ms (1.01) | 17.1 ms / 9.7 ms (1.76) | 14.4 ms / 13.2 ms (1.09) | 14.6 ms / 10.4 ms (1.40) |
+| DrawText | Case=Plain | 971 us / 408 us (2.38) | 1.14 ms / 526 us (2.18) | 360 us / 279 us (1.29) | 450 us / 298 us (1.51) | 2.97 ms / 345 us (8.61) | 2.98 ms / 264 us (11.30) | 422 us / 327 us (1.29) | 460 us / 263 us (1.75) |
+| DrawText | Case=RepeatedGlyphs | 1.1 ms / 361 us (3.05) | 1.81 ms / 1.01 ms (1.80) | 389 us / 343 us (1.13) | 461 us / 265 us (1.74) | 3.98 ms / 422 us (9.43) | 3.06 ms / 254 us (12.09) | 527 us / 285 us (1.85) | 464 us / 267 us (1.74) |
+| DrawShapes | Case=DrawBeziers | 12.3 ms / 5.83 ms (2.11) | 14.6 ms / 6.73 ms (2.17) | 11.3 ms / 3.75 ms (3.02) | 6.21 ms / 5.84 ms (1.06) | 9.32 ms / 5.28 ms (1.77) | 9.18 ms / 4.04 ms (2.27) | 7.35 ms / 3.33 ms (2.21) | 7.74 ms / 5.84 ms (1.32) |
+| DrawShapes | Case=DrawPolygon | 2.03 ms / 1.04 ms (1.96) | 1.68 ms / 1.55 ms (1.08) | 1.98 ms / 994 us (1.99) | 990 us / 923 us (1.07) | 1.14 ms / 1.8 ms (0.63) | 1.39 ms / 990 us (1.41) | 1.12 ms / 720 us (1.55) | 1.22 ms / 887 us (1.38) |
+| DrawShapes | Case=EllipseStressTest | 35.3 ms / 15.5 ms (2.28) | 38.4 ms / 20.2 ms (1.90) | 20.6 ms / 11.1 ms (1.86) | 19.8 ms / 12.6 ms (1.58) | 12.8 ms / 11.2 ms (1.14) | 11.8 ms / 9.96 ms (1.18) | 9.21 ms / 11.2 ms (0.82) | 10.5 ms / 8.85 ms (1.19) |
+| DrawShapes | Case=FillPathGradientBrush | 4.39 ms / 2.89 ms (1.52) | 3.36 ms / 3.34 ms (1.01) | 3.07 ms / 2.36 ms (1.30) | 2.68 ms / 2.38 ms (1.13) | 2.23 ms / 2.21 ms (1.01) | 2.63 ms / 2.03 ms (1.29) | 2.06 ms / 3.1 ms (0.66) | 2.39 ms / 2.11 ms (1.13) |
+| DrawShapes | Case=FillRectangle | 979 us / 1.7 ms (0.58) | 1.13 ms / 1.88 ms (0.60) | 888 us / 807 us (1.10) | 697 us / 859 us (0.81) | 1.39 ms / 1.09 ms (1.27) | 1.62 ms / 767 us (2.12) | 571 us / 714 us (0.80) | 786 us / 816 us (0.96) |
+| DrawShapes | Case=FillWithPattern | 386 us / 764 us (0.51) | 392 us / 758 us (0.52) | 287 us / 490 us (0.59) | 238 us / 710 us (0.34) | 268 us / 473 us (0.57) | 259 us / 496 us (0.52) | 215 us / 534 us (0.40) | 272 us / 491 us (0.55) |
+| MapRender | - | 43.3 ms / 292 ms (0.15) | 52 ms / 42.8 ms (1.22) | 22 ms / 33 ms (0.67) | 28 ms / 43.6 ms (0.64) | 19.6 ms / 28.8 ms (0.68) | 26.1 ms / 28.3 ms (0.92) | 22.6 ms / 34.1 ms (0.66) | 27.8 ms / 27.4 ms (1.01) |
+| ComplexVector | - | 960 ms / - | 1.14 s / - | 278 ms / - | 194 ms / - | 294 ms / - | 301 ms / - | 131 ms / - | 129 ms / - |
+| Processing | Case=Crop | 255 us / 684 us (0.37) | 614 us / 1.04 ms (0.59) | 182 us / 791 us (0.23) | 110 us / 552 us (0.20) | 121 us / 530 us (0.23) | 103 us / 619 us (0.17) | 146 us / 503 us (0.29) | 108 us / 465 us (0.23) |
+| Processing | Case=Resize | 96.2 ms / 4.76 ms (20.22) | 73.3 ms / 6.63 ms (11.06) | 18 ms / 6.06 ms (2.96) | 5.77 ms / 3.84 ms (1.50) | 6.63 ms / 3.25 ms (2.04) | 6.72 ms / 5.07 ms (1.33) | 9.26 ms / 3.65 ms (2.54) | 3.85 ms / 3.19 ms (1.21) |
+| Processing | Case=Rotate | 34.1 ms / 18.3 ms (1.86) | 295 ms / 27.9 ms (10.58) | 42.3 ms / 16.3 ms (2.59) | 9.94 ms / 16.6 ms (0.60) | 11.1 ms / 14.7 ms (0.76) | 8.3 ms / 16.4 ms (0.51) | 19.3 ms / 15.1 ms (1.28) | 9.75 ms / 12.5 ms (0.78) |
+| Processing | Case=Skew | 179 ms / 15.2 ms (11.77) | 165 ms / 27.6 ms (5.95) | 19.1 ms / 14.7 ms (1.30) | 8.16 ms / 13.5 ms (0.61) | 12.9 ms / 15 ms (0.86) | 8.51 ms / 17 ms (0.50) | 13.8 ms / 11.4 ms (1.22) | 5.8 ms / 11.2 ms (0.52) |
+| GaussianBlur | - | - / 107 ms | - / 124 ms | - / 98.4 ms | - / 82.1 ms | - / 106 ms | - / 106 ms | - / 95.7 ms | - / 76.7 ms |
+| Throughput | Workers=1, Workload=DrawScene | 20.9 ms / 13.3 ms (1.58) | 36.2 ms / 14 ms (2.58) | 6.62 ms / 5.94 ms (1.11) | 8.45 ms / 12.8 ms (0.66) | 8.75 ms / 3.96 ms (2.21) | 7.28 ms / 4.83 ms (1.51) | 5.43 ms / 6.78 ms (0.80) | 6.61 ms / 4.72 ms (1.40) |
+| Throughput | Workers=1, Workload=LoadResizeSave | 60.5 ms / 54.4 ms (1.11) | 77.3 ms / 60.4 ms (1.28) | 44.7 ms / 38.7 ms (1.16) | 45.8 ms / 47.2 ms (0.97) | 46.3 ms / 33.2 ms (1.39) | 37.7 ms / 38 ms (0.99) | 36.3 ms / 37.2 ms (0.98) | 36 ms / 35.7 ms (1.01) |
+| Throughput | Workers=2, Workload=DrawScene | 29.2 ms / 21.5 ms (1.36) | 34.4 ms / 15.1 ms (2.27) | 8.02 ms / 8.32 ms (0.96) | 5.72 ms / 5.74 ms (1.00) | 11.8 ms / 5.93 ms (1.98) | 7.17 ms / 8.52 ms (0.84) | 5.68 ms / 4.45 ms (1.28) | 7.45 ms / 6.87 ms (1.08) |
+| Throughput | Workers=2, Workload=LoadResizeSave | 68.8 ms / 161 ms (0.43) | 76.6 ms / 139 ms (0.55) | 48.6 ms / 50.6 ms (0.96) | 37.9 ms / 57.6 ms (0.66) | 61.7 ms / 89.3 ms (0.69) | 50.5 ms / 43.1 ms (1.17) | 46.2 ms / 38.7 ms (1.19) | 45.6 ms / 44.3 ms (1.03) |
+| Throughput | Workers=4, Workload=DrawScene | 52.9 ms / 23 ms (2.30) | 50.3 ms / 30.7 ms (1.64) | 15.4 ms / 11.2 ms (1.37) | 11.9 ms / 14.5 ms (0.82) | 22 ms / 11.3 ms (1.95) | 14.7 ms / 14.4 ms (1.02) | 7.88 ms / 8.05 ms (0.98) | 10.1 ms / 10.3 ms (0.98) |
+| Throughput | Workers=4, Workload=LoadResizeSave | 127 ms / 151 ms (0.84) | 120 ms / 205 ms (0.59) | 83.3 ms / 62.9 ms (1.32) | 74.3 ms / 99.4 ms (0.75) | 75.5 ms / 64 ms (1.18) | 89.3 ms / 74.6 ms (1.20) | 61.1 ms / 54.5 ms (1.12) | 97.1 ms / 74.6 ms (1.30) |
+| UiFrame | Case=AnimationTick | 12.9 ms / 6.09 ms (2.12) | 14 ms / 7 ms (2.00) | 6.23 ms / 6.57 ms (0.95) | 6.02 ms / 4.76 ms (1.26) | 5.8 ms / 4.67 ms (1.24) | 8.55 ms / 6.39 ms (1.34) | 3.58 ms / 3.51 ms (1.02) | 3.5 ms / 3.47 ms (1.01) |
+| UiFrame | Case=DataGrid | 14.8 ms / 4.8 ms (3.09) | 18.5 ms / 5.95 ms (3.10) | 11.6 ms / 3.21 ms (3.60) | 9.47 ms / 2.7 ms (3.50) | 15 ms / 2.88 ms (5.20) | 17.1 ms / 3.08 ms (5.57) | 6.64 ms / 1.92 ms (3.46) | 5.73 ms / 2.03 ms (2.82) |
+| UiFrame | Case=DirtyRegion | 699 us / 204 us (3.43) | 632 us / 250 us (2.53) | 316 us / 179 us (1.77) | 290 us / 143 us (2.03) | 656 us / 194 us (3.38) | 801 us / 183 us (4.37) | 207 us / 109 us (1.89) | 202 us / 129 us (1.57) |
+| UiFrame | Case=Effects | 90.6 ms / 33 ms (2.75) | 62.1 ms / 25.9 ms (2.40) | 23.7 ms / 23.6 ms (1.01) | 11.4 ms / 22.8 ms (0.50) | 17.2 ms / 22.1 ms (0.78) | 22.3 ms / 24.3 ms (0.92) | 6.79 ms / 15.7 ms (0.43) | 8.56 ms / 15.8 ms (0.54) |
+| UiFrame | Case=OpacityLayers | 42.4 ms / 16.1 ms (2.63) | 53.3 ms / 16.1 ms (3.31) | 17.5 ms / 12 ms (1.45) | 12.5 ms / 10.9 ms (1.14) | 11.5 ms / 9.86 ms (1.16) | 12.7 ms / 11.5 ms (1.10) | 8.31 ms / 7.39 ms (1.12) | 9.62 ms / 7.45 ms (1.29) |
+| UiFrame | Case=WindowFrame-1080p | 12.5 ms / 6.26 ms (2.01) | 12.9 ms / 7.32 ms (1.76) | 6.65 ms / 5.39 ms (1.23) | 7.17 ms / 7.46 ms (0.96) | 8.13 ms / 4.75 ms (1.71) | 7.97 ms / 4.55 ms (1.75) | 3.96 ms / 3.17 ms (1.25) | 3.98 ms / 4.34 ms (0.92) |
+| UiFrame | Case=WindowFrame-4K | 22.5 ms / 18.4 ms (1.22) | 31.8 ms / 24 ms (1.32) | 10.9 ms / 19.1 ms (0.57) | 14.4 ms / 16.5 ms (0.87) | 11.1 ms / 18.4 ms (0.60) | 15.9 ms / 14.1 ms (1.13) | 7.93 ms / 13.2 ms (0.60) | 8.18 ms / 16.1 ms (0.51) |
+| UiFrame | Case=WindowFrameZoom-1.25 | 18.1 ms / 8.18 ms (2.22) | 17.8 ms / 12.4 ms (1.44) | 5.86 ms / 8.57 ms (0.68) | 7.72 ms / 7.63 ms (1.01) | 7.32 ms / 7.51 ms (0.97) | 8.04 ms / 6.91 ms (1.16) | 3.75 ms / 6.49 ms (0.58) | 7.54 ms / 7.69 ms (0.98) |
+| UiFrame | Case=WindowFrameZoom-1.5 | 17.7 ms / 14.4 ms (1.23) | 21.3 ms / 16.1 ms (1.33) | 7.66 ms / 16.7 ms (0.46) | 7.28 ms / 10.9 ms (0.67) | 10.5 ms / 11.5 ms (0.91) | 12 ms / 11 ms (1.09) | 5.55 ms / 8.29 ms (0.67) | 7.57 ms / 9.63 ms (0.79) |
+| UiFrame | Case=WindowFrameZoom-2.0 | 32.6 ms / 24.5 ms (1.33) | 38.3 ms / 27.1 ms (1.41) | 15.7 ms / 24.6 ms (0.64) | 16.3 ms / 16.7 ms (0.98) | 14.3 ms / 23.8 ms (0.60) | 14.3 ms / 20.1 ms (0.71) | 9.27 ms / 14.5 ms (0.64) | 11.1 ms / 15.5 ms (0.72) |
