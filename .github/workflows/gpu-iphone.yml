@@ -1,0 +1,78 @@
+# Temporary: builds the app of gpu-spike/ios for .NET 11 (CoreCLR, and NativeAOT for comparison), unsigned for an iPhone,
+# and starts it once in the simulator. The speeds are measured on a real iPhone.
+name: gpu-iphone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: iceteagroup/System.Drawing.Managed
+          path: sdm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Tools
+        working-directory: gpu-spike/ios
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          sudo xcodebuild -runFirstLaunch || true
+          echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
+          dotnet workload install ios --version 11.0.101.1
+          git -C ../../sdm log -1 --format='sdm %h %s'
+          sed -i '' 's/IsOSPlatform(OSPlatform.OSX))/IsOSPlatform(OSPlatform.OSX) || RuntimeInformation.IsOSPlatform(OSPlatform.Create("IOS")))/' ../../sdm/Gpu/Engine/GpuDevice.cs
+          grep -n '"IOS"' ../../sdm/Gpu/Engine/GpuDevice.cs
+      - name: Frameworks
+        working-directory: gpu-spike/ios
+        run: |
+          make() { # <archive> <sha256> <folder> <platform>
+            curl -sLo $3.zip https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-$1-release.zip
+            echo "$2  $3.zip" | shasum -a 256 -c -
+            unzip -q $3.zip -d x-$3; f=$3/wgpu_native.framework; mkdir -p $f
+            cp x-$3/lib/libwgpu_native.dylib $f/wgpu_native
+            install_name_tool -id @rpath/wgpu_native.framework/wgpu_native $f/wgpu_native
+            plutil -create xml1 $f/Info.plist
+            for kv in CFBundleExecutable=wgpu_native CFBundleName=wgpu_native CFBundleIdentifier=com.sdmbench.wgpunative CFBundlePackageType=FMWK CFBundleVersion=1.0 CFBundleShortVersionString=1.0 MinimumOSVersion=15.0; do
+              plutil -insert ${kv%%=*} -string "${kv#*=}" $f/Info.plist; done
+            plutil -insert CFBundleSupportedPlatforms -json "[\"$4\"]" $f/Info.plist
+            codesign -f -s - $f
+          }
+          make ios-aarch64 e36c9913b9e5095a530fa9121c50b16a4e3dd020e1eebf601f2f47ce24d56941 device iPhoneOS
+          make ios-aarch64-simulator 750e706765bef3744313745194774d095c916fc21d2a0e7d4d7b0bc4d0c92789 sim iPhoneSimulator
+      - name: Build
+        working-directory: gpu-spike/ios
+        run: |
+          set -o pipefail
+          build() { # <name> <rid> <framework> [arguments]
+            local name=$1 rid=$2 fw=$3; shift 3
+            rm -rf bin obj
+            dotnet build probe.csproj -c Release -p:RuntimeIdentifier=$rid -p:Sdm=$PWD/../../sdm -p:Framework=$PWD/$fw/wgpu_native.framework -p:ValidateXcodeVersion=false "$@" | tail -15
+            mkdir -p apps/$name; cp -R "$(find bin/Release -name probe.app -type d | head -1)" apps/$name/; du -sh apps/$name/probe.app
+          }
+          build coreclr-sim iossimulator-arm64 sim
+          build coreclr-device ios-arm64 device -p:EnableCodeSigning=false
+          build aot-device ios-arm64 device -p:EnableCodeSigning=false -p:Aot=true -p:_IsPublishing=true -p:ApplicationId=com.sdmbench.gpuprobe.aot11
+          tar czf apps.tgz -C apps coreclr-device aot-device
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apps
+          path: gpu-spike/ios/apps.tgz
+          retention-days: 7
+      - name: Start in the simulator
+        working-directory: gpu-spike/ios
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot $id; xcrun simctl bootstatus $id
+          xcrun simctl install $id apps/coreclr-sim/probe.app
+          for a in "" "-force"; do perl -e 'alarm 600; exec @ARGV' xcrun simctl launch --console $id com.sdmbench.gpuprobe $a; done

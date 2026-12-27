@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0-ios</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion><RuntimeIdentifier Condition="'$(RuntimeIdentifier)'==''">ios-arm64</RuntimeIdentifier><ValidateXcodeVersion>false</ValidateXcodeVersion>
+<ApplicationId Condition="'$(ApplicationId)'==''">com.sdmbench.gpuprobe</ApplicationId><ApplicationTitle>SDM GPU probe</ApplicationTitle><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>1.0</ApplicationDisplayVersion><PublishAot Condition="'$(Aot)'=='true'">true</PublishAot></PropertyGroup>
+<ItemGroup><ProjectReference Include="$(Sdm)/Gpu/System.Drawing.Managed.Gpu.csproj"/><NativeReference Include="$(Framework)" Kind="Framework"/>
+<TrimmerRootAssembly Include="System.Drawing.Managed.Gpu" RootMode="All"/></ItemGroup></Project>
