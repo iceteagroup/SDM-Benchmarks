@@ -158,6 +158,7 @@ jobs:
       - name: Build the apps
         working-directory: bench/android
         run: |
+          set -o pipefail
           cp ../lib/4-stress.svg App/Assets/inputs/
           mkdir -p apks
           build() { # <pass> <BenchConfig> [arguments]
@@ -299,14 +300,14 @@ jobs:
           path: bench/inputs
       - name: Xcode
         run: |
-          xcode=$(ls -d /Applications/Xcode_27.3.app /Applications/Xcode_27.2.app /Applications/Xcode.app 2>/dev/null | head -1)
-          sudo xcode-select -s "$xcode/Contents/Developer"
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
           sudo xcodebuild -runFirstLaunch || true
           xcodebuild -version
           xcrun simctl list runtimes
       - name: Build the apps
         working-directory: bench/ios
         run: |
+          set -o pipefail
           mkdir -p apps
           build() { # <pass> <BenchConfig> [arguments]
             local pass=$1 config=$2; shift 2
@@ -316,21 +317,22 @@ jobs:
             mkdir -p "apps/$pass"
             cp -R "$(find App/bin/Release -name 'DrawingBenchmarks.iOS.app' -type d | head -1)" "apps/$pass/"
           }
-          dotnet workload install ios
+          # These workload sets have Microsoft.iOS 27.2, for Xcode 27.2.
+          dotnet workload install ios --version 10.0.405.1
           build mono-default default
           build nativeaot-net10 nativeaot -p:_IsPublishing=true
           # global.json pins the .NET 10 SDK; net11.0-ios needs the .NET 11 one.
           echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
-          dotnet workload install ios
+          dotnet workload install ios --version 11.0.101.1
           build coreclr coreclr
           build nativeaot nativeaot -p:BenchFramework=net11.0 -p:_IsPublishing=true
           du -sh apps/*/*.app
       - name: Simulator
         run: |
-          runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["isAvailable"] and x["platform"]=="iOS"]; print(max(r, key=lambda x: [int(n) for n in x["version"].split(".")])["identifier"])')
-          for type in iPhone-17-Pro iPhone-18-Pro iPhone-17; do
-            udid=$(xcrun simctl create sdm-bench com.apple.CoreSimulator.SimDeviceType.$type "$runtime") && break
-          done
+          # The newest iOS runtime that has the iPhone 17 Pro (there are runtimes for a single other device).
+          type=iPhone-17-Pro
+          runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["isAvailable"] and x["platform"]=="iOS" and any(d["identifier"].endswith("."+sys.argv[1]) for d in x["supportedDeviceTypes"])]; print(max(r, key=lambda x: [int(n) for n in x["version"].split(".")])["identifier"])' $type)
+          udid=$(xcrun simctl create sdm-bench com.apple.CoreSimulator.SimDeviceType.$type "$runtime")
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           { echo "IOS_DEVICE=$udid"; echo "IOS_RUNTIME=$runtime"; echo "IOS_TYPE=$type"; } >> "$GITHUB_ENV"
