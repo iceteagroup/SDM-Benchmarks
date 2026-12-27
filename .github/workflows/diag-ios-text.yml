@@ -1,0 +1,77 @@
+# Temporary: finds out why text is slow with CoreCLR on iOS. Removed when done.
+name: diag-ios-text
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build
+        working-directory: bench/ios
+        run: |
+          set -o pipefail
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          mkdir -p ../inputs/{lrs,jpeg,geo,fonts} apps; echo '{}' > ../inputs/manifest.json
+          curl -sL -o dv.zip https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip
+          unzip -qoj dv.zip '*/DejaVuSans.ttf' -d ../inputs/fonts
+          echo '{ "sdk": { "version": "11.0.100", "rollForward": "latestFeature" } }' > global.json
+          mkdir -p /tmp/pt; cat > /tmp/pt/patch.cs <<'CS'
+          #:package Mono.Cecil@0.11.6
+          using Mono.Cecil;
+          var m = ModuleDefinition.ReadModule(args[0]);
+          int n = 0;
+          foreach (var t in m.GetTypes()) foreach (var x in t.Methods)
+          	if (((int)x.ImplAttributes & 0x200) != 0) { x.ImplAttributes = (MethodImplAttributes)((int)x.ImplAttributes & ~0x200); n++; }
+          m.Write(args[1]);
+          System.Console.WriteLine($"cleared {n}");
+          CS
+          (cd /tmp/pt && dotnet run patch.cs -- "$GITHUB_WORKSPACE/bench/lib/sdm/System.Drawing.Managed.dll" /tmp/pt/System.Drawing.Managed.dll)
+          dotnet workload install ios --version 11.0.101.1
+          build() { local name=$1; shift
+            rm -rf App/bin App/obj ../android/Cases.*/bin ../android/Cases.*/obj
+            dotnet build App -c Release -p:BenchConfig=coreclr -p:ValidateXcodeVersion=false "$@" -bl:out-$name.binlog > build-$name.log || { tail -40 build-$name.log; exit 1; }
+            mkdir -p apps/$name; cp -R "$(find App/bin/Release -name 'DrawingBenchmarks.iOS.app' -type d | head -1)" apps/$name/
+            mkdir -p maps/$name; find App/obj \( -name '*.map' -o -name '*.map.txt' -o -name '*.r2rmap' -o -name '*.rsp' \) -exec cp {} maps/$name/ \; || true
+            find apps/$name -name '*.framework' -o -name '*.dylib' | head -20; }
+          build aggr "-p:PublishReadyToRunCrossgen2ExtraArgs=--map"
+          build noaggr -p:SdmDll=/tmp/pt/System.Drawing.Managed.dll
+      - name: Run
+        run: |
+          set +e
+          rt=com.apple.CoreSimulator.SimRuntime.iOS-27-2
+          export IOS_DEVICE=$(xcrun simctl create d com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro $rt)
+          xcrun simctl boot $IOS_DEVICE; xcrun simctl bootstatus $IOS_DEVICE -b; sleep 30
+          mkdir -p out; export BENCH_CASES=Plain
+          run() { local name=$1 app=$2; shift 2; echo "=== $name"; env "$@" bash bench/ios/run-device.sh bench/ios/apps/$app/DrawingBenchmarks.iOS.app out/$name DrawText | grep -E 'CASE|FAILED|died'; grep 'META jit' out/$name/logs/sdm-DrawText.log; }
+          P=SIMCTL_CHILD_DOTNET
+          run aggr aggr A=1
+          run noaggr noaggr A=1
+          run r2roff aggr ${P}_ReadyToRun=0
+          run notier aggr ${P}_TieredCompilation=0
+          run nointerp aggr ${P}_InterpMode=0
+          run jitlist aggr ${P}_JitStdOutFile=/tmp/jit.txt ${P}_JitDisasmSummary=1
+          cp /tmp/jit.txt out/ ; run r2rlog aggr ${P}_ReadyToRunLogFile=/tmp/r2r.txt; cp /tmp/r2r.txt* out/
+          # A profile of the text loop, both builds.
+          for app in aggr noaggr; do
+            xcrun simctl install $IOS_DEVICE bench/ios/apps/$app/DrawingBenchmarks.iOS.app
+            pid=$(xcrun simctl launch --terminate-running-process $IOS_DEVICE com.sdmbench.ios -run prof -lib sdm -suites DrawText -cases Plain -iterations 60 -iterationms 300 | awk -F': ' '{print $2}')
+            sleep 6; sample $pid 6 1 -mayDie -fullPaths -file out/sample-$app.txt
+            sleep 1; xcrun simctl terminate $IOS_DEVICE com.sdmbench.ios
+          done
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag
+          path: |
+            out/
+            bench/ios/maps/
+            bench/ios/build-*.log
+            bench/ios/*.binlog
