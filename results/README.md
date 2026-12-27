@@ -97,6 +97,28 @@ SDM itself is about 2.1x as fast on CoreCLR as on the default Mono build; SkiaSh
 offers no AVX2, so SDM ran its 128-bit code. Each build was measured once. Reports: `reports/android-net11/`
 (`configs.md` puts the builds side by side).
 
+## iOS on .NET 11: CoreCLR and NativeAOT against .NET 10
+The same comparison on the iOS 27.2 Simulator, on two of GitHub's Macs (Apple M1, virtual, 3 cores; December 27, 2026,
+SDM 4.2.1-beta.13, [run 52030561747](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52030561747)). The table
+gives SDM's time divided by SkiaSharp's, as the geometric mean of the cases and of both Macs (below 1 = SDM faster).
+
+| Work | Mono, default (.NET 10) | NativeAOT (.NET 10) | CoreCLR (.NET 11) | NativeAOT (.NET 11) |
+|---|---:|---:|---:|---:|
+| All 57 cases | 1.72 | 1.06 | 1.20 | 0.99 |
+| Text | 2.36 | 1.28 | 5.74 | 1.40 |
+| Shapes and polygons | 1.55 | 1.30 | 1.19 | 1.08 |
+| Image resize | 14.9 | 2.12 | 1.64 | 1.75 |
+| Rotate and skew | 6.10 | 1.05 | 0.64 | 0.88 |
+| JPEG encode | 1.69 | 1.06 | 0.99 | 0.95 |
+| JPEG decode | 1.41 | 1.10 | 1.49 | 1.15 |
+| UI frames | 2.01 | 1.06 | 1.38 | 0.96 |
+
+- **Text on CoreCLR:** the Plain, Decorated and RepeatedGlyphs cases take 2.8-4.0 ms, against 0.4-0.5 ms with NativeAOT,
+  on both Macs. The cause isn't known yet. On Android, CoreCLR doesn't show this.
+- **Noise:** the Macs were busy, most of all during the Mono pass, so single cases vary a lot between them.
+
+Reports: `reports/ios-net11/` (the second Mac's have `-rerun` in their names).
+
 ## UI frames (UiFrame suite)
 One complete UI frame per operation, in ms (fps = 1000 / ms).
 

@@ -33,6 +33,7 @@ noted, and all the images are from earlier rounds:
 | Android, emulator (vs SkiaSharp) | [image](results/images/sdm-bench-android.png) | [reports](results/reports/android/) |
 | Android on .NET 11, emulator: CoreCLR and NativeAOT against Mono on .NET 10 (vs SkiaSharp) | - | [comparison](results/reports/android-net11/configs.md), [reports](results/reports/android-net11/) |
 | iOS, Simulator on Apple Silicon (vs SkiaSharp) | [image](results/images/sdm-bench-ios.png) | [reports](results/reports/ios/) |
+| iOS on .NET 11, Simulator: CoreCLR and NativeAOT against .NET 10 (vs SkiaSharp) | - | [comparison](results/reports/ios-net11/configs.md), [reports](results/reports/ios-net11/) |
 | Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
 | ProGPU, SDM GPU and SkiaSharp GPU on a GPU (Radeon Pro WX 2100), Windows x64 (vs SDM, GDI+ and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.12, .NET 11) | - | [report](results/reports/progpu/windows-gpu/report.md) |
 | ProGPU, SDM GPU and SkiaSharp GPU on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.11, .NET 10) | - | [report](results/reports/progpu/linux-x64-llvmpipe/report.md) |
