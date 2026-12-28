@@ -15,7 +15,6 @@ public class LargeImages : CmpCanvasBenchmark
 	private readonly SKSamplingOptions cubic = new(SKCubicResampler.Mitchell);
 	private readonly SKPaint antialiased = new() { IsAntialias = true };
 	private SKImage source = null!;
-	private SKPaint blur = null!;
 	private SKPaint shadow = null!;
 
 	/// <summary>Gets or sets the case.</summary>
@@ -31,7 +30,6 @@ public class LargeImages : CmpCanvasBenchmark
 		using var photo = SKBitmap.Decode(Inputs.ProcessingImage);
 		using var scaled = photo.Resize(new SKImageInfo(w, h), this.cubic);
 		this.source = SKImage.FromBitmap(scaled);
-		this.blur = new SKPaint { ImageFilter = SKImageFilter.CreateBlur(LargeImageCases.Sigma, LargeImageCases.Sigma, SKShaderTileMode.Clamp) };
 		this.shadow = new SKPaint { IsAntialias = true, ImageFilter = SKImageFilter.CreateDropShadowOnly(LargeImageCases.ShadowOffset, LargeImageCases.ShadowOffset, LargeImageCases.Sigma, LargeImageCases.Sigma, SKColors.Black) };
 	}
 
@@ -39,7 +37,6 @@ public class LargeImages : CmpCanvasBenchmark
 	public override void GlobalCleanup()
 	{
 		this.source?.Dispose();
-		this.blur?.Dispose();
 		this.shadow?.Dispose();
 		base.GlobalCleanup();
 	}
@@ -63,7 +60,14 @@ public class LargeImages : CmpCanvasBenchmark
 				c.DrawImage(this.source, SKRect.Create(0, 0, w / 2, h / 2), SKRect.Create(0, 0, w, h), this.cubic, null);
 				break;
 			case "Blur":
-				c.DrawImage(this.source, 0, 0, SKSamplingOptions.Default, this.blur);
+				// A new filter each time: Skia keeps the result of a filter over an image, and would only copy it from the
+				// second operation on.
+				using (var filter = SKImageFilter.CreateBlur(LargeImageCases.Sigma, LargeImageCases.Sigma, SKShaderTileMode.Clamp))
+				using (var paint = new SKPaint { ImageFilter = filter })
+				{
+					c.DrawImage(this.source, 0, 0, SKSamplingOptions.Default, paint);
+				}
+
 				break;
 			case "Shadow":
 				c.DrawOval(SKRect.Create(LargeImageCases.ShadowInset, LargeImageCases.ShadowInset, w - 2 * LargeImageCases.ShadowInset, h - 2 * LargeImageCases.ShadowInset), this.shadow);
