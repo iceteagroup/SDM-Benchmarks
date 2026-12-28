@@ -15,12 +15,23 @@ UIApplication.Main(args, null, typeof(AppDelegate));
 [Register("AppDelegate")]
 public class AppDelegate : UIApplicationDelegate
 {
-	public override bool FinishedLaunching(UIApplication app, NSDictionary? options)
+	public override bool FinishedLaunching(UIApplication app, NSDictionary? options) => true;
+}
+
+[Register("SceneDelegate")]
+public class SceneDelegate : UIResponder, IUIWindowSceneDelegate
+{
+	[Export("window")]
+	public UIWindow? Window { get; set; }
+
+	[Export("scene:willConnectToSession:options:")]
+	public void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions options)
 	{
-		app.IdleTimerDisabled = true;
+		Window = new UIWindow((UIWindowScene)scene) { RootViewController = new UIViewController() };
+		Window.MakeKeyAndVisible();
+		UIApplication.SharedApplication.IdleTimerDisabled = true;
 		string[] a = NSProcessInfo.ProcessInfo.Arguments;
 		new Thread(() => { int code = 0; try { Probe.Run(Array.IndexOf(a, "-force") >= 0); } catch (Exception e) { Probe.Log("FAILED " + e); code = 1; } Probe.Log("DONE"); Environment.Exit(code); }, 16 << 20).Start();
-		return true;
 	}
 }
 
