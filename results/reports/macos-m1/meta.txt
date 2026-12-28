@@ -1,0 +1,9 @@
+sdm:      IceTeaGroup.SystemDrawing-NT and .Gpu 4.2.1-mac.3, an UNRELEASED local build of System.Drawing.Managed commit ec64e050befca41496349eb9ad6280e57028e194; SDM new = GPU off, SDM GPU = GPU on Auto; Ready: Apple M1 (Metal)
+skiagpu:  SkiaSharp 4.154.0, Ganesh; GPU: Apple M1 (Metal)
+progpu:   ProGPU.System.Drawing.Common 0.1.0-preview.73+9e5e8055947688edf39dc86d6a3ad93f5db9649f; GPU: Apple M1 (Metal)
+others:   SkiaSharp 4.154.0 (CPU), Magick.NET 15.0.0, NetVips 3.2.0 (libvips 8.18.7), MagicScaler 0.15.0 (failed: its JPEG codec has no macOS build)
+machine:  Mac mini (Macmini9,1), Apple M1, 8 CPU cores (4 performance + 4 efficiency), 8-core GPU, 16 GB
+os:       macOS 27.2.1 (26B131), Arm64
+runtime:  .NET 10.0.5 (every engine)
+commit:   a4ba4d331fa809de26f1e53848743d9511d5833a (SDM-Benchmarks)
+time:     main run 2026-12-28 08:20:21 to 08:51:34 EST; repeats 08:52:12 to 09:16:24 EST, same day
