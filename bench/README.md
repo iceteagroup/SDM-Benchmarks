@@ -48,7 +48,7 @@ builds one runner per target from shared sources:
 | `impeller` | `-p:BenchTarget=impeller` | `Impeller/` | not referenced (Impeller through its C API on OpenGL ES/EGL; Linux only at run time; `tools/get-impeller.sh` fetches the library) |
 | `progpu` | `-p:BenchTarget=progpu` | `SystemDrawing/`, `ProGpu/` | ProGPU.System.Drawing.Common (WebGPU through wgpu-native; `net10.0`) |
 | `sdmgpu` | `-p:BenchTarget=sdmgpu [-p:SdmPackageVersion=<version>]` | `SystemDrawing/`, `SdmGpu/` | SDM and its optional GPU package, both from nuget.org |
-| `skiagpu` | `-p:BenchTarget=skiagpu` | the drawing suites of `Comparators/`, `SkiaGpu/` | not referenced (SkiaSharp on Direct3D 12 or Vulkan; `net10.0`) |
+| `skiagpu` | `-p:BenchTarget=skiagpu` | the drawing suites of `Comparators/`, `SkiaGpu/` | not referenced (SkiaSharp on Direct3D 12, Metal or Vulkan; `net10.0`) |
 | `wpf` | `-p:BenchTarget=wpf` | `Wpf/` (plus the System.Drawing UI painter for `wpf-window`) | the SDM DLL in `lib/sdm/`, used only by `wpf-window` (WPF; `net8.0-windows`, `UseWPF`, Windows only at run time) |
 
 The project also has an `sdm` flavour, the default without `BenchTarget`, which builds SDM from source. It expects the
@@ -401,8 +401,8 @@ there is no readback variant. The runner waits for the package's own start (`War
   shows only what having the package costs then.
 
 **`SkiaSharp GPU`** is SkiaSharp with Skia's GPU backend Ganesh: a `GRContext` on Direct3D 12 on Windows (the adapter
-Windows ranks fastest) and on Vulkan elsewhere, through SkiaSharp's packages `SkiaSharp.Direct3D.Vortice` and
-`SkiaSharp.Vulkan.SharpVk`. It runs the same drawing code as the `SkiaSharp` column. Skia records, like ProGPU, so there
+Windows ranks fastest), on Metal on macOS (the default GPU) and on Vulkan elsewhere, through SkiaSharp's packages `SkiaSharp.Direct3D.Vortice` and
+`SkiaSharp.Vulkan.SharpVk` (Metal needs none). It runs the same drawing code as the `SkiaSharp` column. Skia records, like ProGPU, so there
 are the same two variants:
 
 | Variant | One operation |

@@ -35,8 +35,8 @@ public static class SkiaGpuInfo
 		return context.Adapter;
 	});
 
-	/// <summary>Gets the graphics API: Direct3D 12 on Windows, Vulkan elsewhere.</summary>
-	public static string Api => OperatingSystem.IsWindows() ? "Direct3D 12" : "Vulkan";
+	/// <summary>Gets the graphics API: Direct3D 12 on Windows, Metal on macOS, Vulkan elsewhere.</summary>
+	public static string Api => OperatingSystem.IsWindows() ? "Direct3D 12" : OperatingSystem.IsMacOS() ? "Metal" : "Vulkan";
 
 	/// <summary>Gets the kind of device: "GPU", or "software" (Mesa llvmpipe, VROOOM, WARP).</summary>
 	public static string Kind =>
@@ -71,8 +71,8 @@ internal static class MemoryCases
 }
 
 /// <summary>
-/// A Skia GPU context with its own device queue: Direct3D 12 on the adapter Windows ranks fastest, or the first Vulkan
-/// device.
+/// A Skia GPU context with its own device queue: Direct3D 12 on the adapter Windows ranks fastest, Metal on the
+/// default GPU of a Mac, or the first Vulkan device.
 /// </summary>
 internal sealed class SkiaGpuContext : IDisposable
 {
@@ -88,7 +88,8 @@ internal sealed class SkiaGpuContext : IDisposable
 		}
 	}
 
-	public SkiaGpuContext() => this.context = OperatingSystem.IsWindows() ? this.CreateDirect3D() : this.CreateVulkan();
+	public SkiaGpuContext() => this.context =
+		OperatingSystem.IsWindows() ? this.CreateDirect3D() : OperatingSystem.IsMacOS() ? this.CreateMetal() : this.CreateVulkan();
 
 	/// <summary>Gets the name of the adapter.</summary>
 	public string Adapter { get; private set; } = string.Empty;
@@ -103,6 +104,9 @@ internal sealed class SkiaGpuContext : IDisposable
 	/// </summary>
 	public void Finish(SKSurface surface, SKImageInfo info, IntPtr pixels)
 	{
+#pragma warning disable CA1416 // Does nothing on the other systems.
+		using var pool = new Metal.AutoreleasePool();
+#pragma warning restore CA1416
 		if (pixels == IntPtr.Zero)
 		{
 			surface.Flush();
@@ -141,6 +145,23 @@ internal sealed class SkiaGpuContext : IDisposable
 		return GRContext.CreateDirect3D(backend) ?? throw new NotSupportedException("Skia: no Direct3D 12 context");
 	}
 
+	[SupportedOSPlatform("macos")]
+	private GRContext CreateMetal()
+	{
+		using var pool = new Metal.AutoreleasePool();
+		IntPtr device = Metal.CreateSystemDefaultDevice();
+		if (device == IntPtr.Zero)
+		{
+			throw new NotSupportedException("Metal: no device");
+		}
+
+		this.Own(new MetalObject(device));
+		this.Adapter = Metal.DeviceName(device);
+		IntPtr queue = this.Own(new MetalObject(Metal.CreateQueue(device))).Handle;
+		var backend = this.Own(new GRMtlBackendContext { DeviceHandle = device, QueueHandle = queue });
+		return GRContext.CreateMetal(backend) ?? throw new NotSupportedException("Skia: no Metal context");
+	}
+
 	private GRContext CreateVulkan()
 	{
 		const uint version = (1 << 22) | (1 << 12);
@@ -172,5 +193,14 @@ internal sealed class SkiaGpuContext : IDisposable
 	{
 		this.owned.Add(item);
 		return item;
+	}
+
+	/// <summary>A Metal object that is released with the context.</summary>
+	[SupportedOSPlatform("macos")]
+	private sealed class MetalObject(IntPtr handle) : IDisposable
+	{
+		public IntPtr Handle => handle;
+
+		public void Dispose() => Metal.Release(handle);
 	}
 }

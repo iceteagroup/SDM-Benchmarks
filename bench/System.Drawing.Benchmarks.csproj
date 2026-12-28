@@ -20,7 +20,7 @@
                    (EGL; a GPU, or Mesa's llvmpipe in software). Linux only at run time.
       progpu       SystemDrawing/*.cs again, against ProGPU.System.Drawing.Common (WebGPU), plus ProGpu/*.cs. net10.0.
       skiagpu      The SkiaSharp drawing benchmarks of Comparators/ on Skia's own GPU backend (Ganesh): Direct3D 12 on
-                   Windows, Vulkan elsewhere, plus SkiaGpu/*.cs. net10.0.
+                   Windows, Metal on macOS, Vulkan elsewhere, plus SkiaGpu/*.cs. net10.0.
 
     Infrastructure/*.cs (inputs, job, result export, report) is shared by all flavours and uses only the BCL.
     This project is a test tool and is never packed or shipped.

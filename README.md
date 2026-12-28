@@ -50,7 +50,7 @@ noted, and all the images are from earlier rounds:
     `comparators` (the other libraries), `direct2d` (Direct2D, DirectWrite and WIC, Windows only), `wpf` (WPF,
     Windows only) and `impeller` (Impeller, Flutter's renderer, through its C API on OpenGL ES; Linux only)
     and `progpu` (ProGPU's System.Drawing.Common on WebGPU, .NET 10), `sdmgpu` (SDM with its GPU package, from nuget.org)
-    and `skiagpu` (SkiaSharp on Direct3D 12 or Vulkan, .NET 10).
+    and `skiagpu` (SkiaSharp on Direct3D 12, Metal or Vulkan, .NET 10).
   - `lib/sdm/`: the prebuilt SDM DLL under test, with `BUILD.txt` (branch, commit and SHA-256).
   - `prepare.py`: downloads and generates the inputs into `bench/inputs` (needs Python with Pillow).
   - `android/`: the Android app, plus a desktop host that runs the same cases.
