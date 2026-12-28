@@ -37,6 +37,7 @@ noted, and all the images are from earlier rounds:
 | Impeller (Flutter's renderer) on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp; December 2026, not the SDM round) | - | [report](results/reports/impeller/linux-x64-llvmpipe/report.md) |
 | ProGPU, SDM GPU and SkiaSharp GPU on a GPU (Radeon Pro WX 2100), Windows x64 (vs SDM, GDI+ and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.12, .NET 11) | - | [report](results/reports/progpu/windows-gpu/report.md) |
 | ProGPU, SDM GPU and SkiaSharp GPU on Mesa llvmpipe, software, Linux x64 (vs SDM and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.11, .NET 10) | - | [report](results/reports/progpu/linux-x64-llvmpipe/report.md) |
+| ProGPU and SDM GPU on a GPU (Apple M1, Mac mini), macOS ARM64 (vs SDM, SkiaSharp, Magick.NET and NetVips on the CPU; December 27, 2026, an unreleased SDM build with Metal, 4.2.1-mac.1, .NET 10) | - | [report](results/reports/progpu/macos-m1/report.md), [SDM 4.2.1-beta.14, CPU only](results/reports/progpu/macos-m1/report-beta.14.md) |
 | SkiaSharp on [VROOOM](https://github.com/google/vrooom) (Google's software Vulkan driver) and on Mesa llvmpipe, Linux x64 (vs SDM and SkiaSharp on the CPU; December 26, 2026, SDM 4.2.1-beta.12, .NET 10) | - | [summary](results/reports/vrooom/README.md), [report](results/reports/vrooom/linux-x64/report.md) |
 
 [results/README.md](results/README.md) explains how to read the ratios, the machines used and the caveats.
