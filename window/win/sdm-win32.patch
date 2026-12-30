@@ -1,0 +1,442 @@
+diff --git a/Gpu/Engine/GpuDevice.Surfaces.cs b/Gpu/Engine/GpuDevice.Surfaces.cs
+index 46153fb..fda640b 100644
+--- a/Gpu/Engine/GpuDevice.Surfaces.cs
++++ b/Gpu/Engine/GpuDevice.Surfaces.cs
+@@ -11,9 +11,12 @@ internal sealed unsafe partial class GpuDevice
+ 	/// <summary>Creates the surface of a window, or returns 0.</summary>
+ 	public static nint CreateSurface(in WindowTarget target)
+ 	{
+-		SurfaceSource source = target.Kind == WindowTargetKind.MetalLayer
+-			? new SurfaceSource { SType = 4, First = target.Handle }
+-			: new SurfaceSource { SType = 6, First = target.Display, Second = (ulong)target.Handle };
++		SurfaceSource source = target.Kind switch
++		{
++			WindowTargetKind.MetalLayer => new SurfaceSource { SType = 4, First = target.Handle },
++			WindowTargetKind.X11Window => new SurfaceSource { SType = 6, First = target.Display, Second = (ulong)target.Handle },
++			_ => new SurfaceSource { SType = 5, First = target.Display, Second = (ulong)target.Handle },
++		};
+ 		SurfaceDescriptor descriptor = new() { Next = &source };
+ 		return wgpuInstanceCreateSurface(instance, &descriptor);
+ 	}
+@@ -74,10 +77,10 @@ internal sealed unsafe partial class GpuDevice
+ 		}
+ 	}
+ 
+-	/// <summary>Copies a picture to a configured surface of its size.</summary>
++	/// <summary>Copies an area of a picture to a configured surface of its size.</summary>
+ 	/// <returns>What happened; <see langword="null"/> when the surface has to be configured again.</returns>
+ 	/// <exception cref="GpuException">The device failed.</exception>
+-	public SurfaceResult? Present(nint surface, GpuTexture picture)
++	public SurfaceResult? Present(nint surface, GpuTexture picture, Rectangle area)
+ 	{
+ 		SurfaceTexture next = default;
+ 		wgpuSurfaceGetCurrentTexture(surface, &next);
+@@ -104,7 +107,7 @@ internal sealed unsafe partial class GpuDevice
+ 			}
+ 
+ 			this.Begin();
+-			this.Copy(picture, next.Texture, new Rectangle(0, 0, picture.Width, picture.Height), Point.Empty);
++			this.Copy(picture, next.Texture, area, Point.Empty);
+ 			this.Submit();
+ 			_ = wgpuSurfacePresent(surface);
+ 			ThrowIfFailed();
+diff --git a/Gpu/Engine/GpuDevice.cs b/Gpu/Engine/GpuDevice.cs
+index b1bd4db..f849993 100644
+--- a/Gpu/Engine/GpuDevice.cs
++++ b/Gpu/Engine/GpuDevice.cs
+@@ -72,7 +72,7 @@ internal sealed unsafe partial class GpuDevice
+ 			// wgpu aborts the process unless the structure is aligned to 8 bytes, which locals are not in 32 bit.
+ 			byte* memory = stackalloc byte[sizeof(InstanceExtras) + 8];
+ 			InstanceExtras* extras = (InstanceExtras*)(((nuint)memory + 7) & ~(nuint)7);
+-			*extras = new InstanceExtras { SType = 0x00030004, Backends = instanceBackend };
++			*extras = new InstanceExtras { SType = 0x00030004, Backends = instanceBackend, Dx12Swapchain = SwapchainFromVisual };
+ 			InstanceDescriptor settings = new() { Next = extras };
+ 			instance = wgpuCreateInstance(&settings);
+ 			if (instance == 0)
+diff --git a/Gpu/Engine/GpuPicture.cs b/Gpu/Engine/GpuPicture.cs
+index 3eb0c62..c97c060 100644
+--- a/Gpu/Engine/GpuPicture.cs
++++ b/Gpu/Engine/GpuPicture.cs
+@@ -153,7 +153,7 @@ internal sealed unsafe partial class GpuPicture : PictureCanvas
+ 
+ 	/// <summary>Shows the picture in a window.</summary>
+ 	/// <returns><see cref="SurfaceResult.Unavailable"/> when the window cannot have it.</returns>
+-	public SurfaceResult Show(GpuSurface surface)
++	public SurfaceResult Show(GpuSurface surface, Rectangle area)
+ 	{
+ 		if (!this.engine.Take(this.gpu))
+ 		{
+@@ -169,7 +169,7 @@ internal sealed unsafe partial class GpuPicture : PictureCanvas
+ 			works = this.closed || this.engine.Run(() =>
+ 			{
+ 				this.Draw(this.whole);
+-				shown = surface.Show(this.gpu, this.texture!);
++				shown = surface.Show(this.gpu, this.texture!, area);
+ 			});
+ 		}
+ 		finally
+diff --git a/Gpu/Engine/GpuSurface.cs b/Gpu/Engine/GpuSurface.cs
+index 309e427..692ff86 100644
+--- a/Gpu/Engine/GpuSurface.cs
++++ b/Gpu/Engine/GpuSurface.cs
+@@ -23,19 +23,19 @@ internal sealed unsafe class GpuSurface : WindowSurface
+ 	}
+ 
+ 	/// <inheritdoc/>
+-	public override SurfaceResult Show(RemotePixels pixels) => pixels is GpuPicture picture ? picture.Show(this) : SurfaceResult.Unavailable;
++	public override SurfaceResult Show(RemotePixels pixels, Rectangle area) => pixels is GpuPicture picture ? picture.Show(this, area) : SurfaceResult.Unavailable;
+ 
+-	/// <summary>Copies a texture to the window. The caller holds the device.</summary>
++	/// <summary>Copies an area of a texture to the window. The caller holds the device.</summary>
+ 	/// <returns><see cref="SurfaceResult.Unavailable"/> when the window takes no pictures now.</returns>
+ 	/// <exception cref="GpuException">The device failed.</exception>
+-	public SurfaceResult Show(GpuDevice gpu, GpuTexture picture)
++	public SurfaceResult Show(GpuDevice gpu, GpuTexture picture, Rectangle area)
+ 	{
+ 		// A window that was resized or moved to another screen wants to be configured again.
+ 		for (int attempt = 0; attempt < 2; attempt++)
+ 		{
+-			if (attempt > 0 || !ReferenceEquals(this.configured, gpu) || this.size != new Size(picture.Width, picture.Height))
++			if (attempt > 0 || !ReferenceEquals(this.configured, gpu) || this.size != area.Size)
+ 			{
+-				this.Configure(gpu, picture);
++				this.Configure(gpu, area.Size);
+ 			}
+ 
+ 			if (!this.accepted)
+@@ -43,7 +43,7 @@ internal sealed unsafe class GpuSurface : WindowSurface
+ 				return SurfaceResult.Unavailable;
+ 			}
+ 
+-			if (gpu.Present(this.surface, picture) is { } shown)
++			if (gpu.Present(this.surface, picture, area) is { } shown)
+ 			{
+ 				return shown;
+ 			}
+@@ -68,15 +68,15 @@ internal sealed unsafe class GpuSurface : WindowSurface
+ 		}
+ 	}
+ 
+-	private void Configure(GpuDevice gpu, GpuTexture picture)
++	private void Configure(GpuDevice gpu, Size area)
+ 	{
+ 		if (this.surface == 0)
+ 		{
+ 			this.surface = GpuDevice.CreateSurface(this.target);
+ 		}
+ 
+-		this.size = new Size(picture.Width, picture.Height);
++		this.size = area;
+ 		this.configured = gpu;
+-		this.accepted = gpu.Configure(this.surface, picture.Width, picture.Height, this.target.Opaque);
++		this.accepted = gpu.Configure(this.surface, area.Width, area.Height, this.target.Opaque);
+ 	}
+ }
+diff --git a/Gpu/Engine/Wgpu.cs b/Gpu/Engine/Wgpu.cs
+index 8b874e5..db12207 100644
+--- a/Gpu/Engine/Wgpu.cs
++++ b/Gpu/Engine/Wgpu.cs
+@@ -32,6 +32,9 @@ internal static unsafe class Wgpu
+ 	// WGPUTextureUsage
+ 	public const int SurfaceTimeout = 3;
+ 	public const int SurfaceOccluded = 0x00030001;
++
++	/// <summary>WGPUDx12SwapchainKind: over the window with DirectComposition, which honors alpha.</summary>
++	public const int SwapchainFromVisual = 2;
+ 	public const ulong TextureCopySrc = 1;
+ 	public const ulong TextureCopyDst = 2;
+ 	public const ulong TextureBinding = 4;
+@@ -81,7 +84,7 @@ internal static unsafe class Wgpu
+ 		public nint RequiredLimits;
+ 	}
+ 
+-	// WGPUInstanceExtras: what follows the flags keeps its default, zero.
++	// WGPUInstanceExtras: what has no name here keeps its default, zero.
+ 	[StructLayout(LayoutKind.Sequential)]
+ 	public struct InstanceExtras
+ 	{
+@@ -89,10 +92,19 @@ internal static unsafe class Wgpu
+ 		public int SType;
+ 		public ulong Backends;
+ 		public ulong Flags;
++		public int Dx12Compiler;
++		public int Gles3Minor;
++		public int GlFence;
++		public StringView DxcPath;
++		public int DxcModel;
++		public int Dx12Swapchain;
+ 		public fixed ulong Rest[32];
+ 	}
+ 
+-	/// <summary>WGPUSurfaceSourceMetalLayer (a layer) and WGPUSurfaceSourceXlibWindow (a display and a window).</summary>
++	/// <summary>
++	/// WGPUSurfaceSourceMetalLayer (a layer), WGPUSurfaceSourceXlibWindow (a display and a window) and
++	/// WGPUSurfaceSourceWindowsHWND (a module and a window).
++	/// </summary>
+ 	[StructLayout(LayoutKind.Sequential)]
+ 	public struct SurfaceSource
+ 	{
+diff --git a/NET/System/Drawing/Engine/WindowSurface.cs b/NET/System/Drawing/Engine/WindowSurface.cs
+index cbb7079..069d916 100644
+--- a/NET/System/Drawing/Engine/WindowSurface.cs
++++ b/NET/System/Drawing/Engine/WindowSurface.cs
+@@ -7,9 +7,9 @@ namespace System.Drawing.Engine;
+ /// <summary>Shows pictures of a <see cref="PixelAccelerator"/> in a window.</summary>
+ internal abstract class WindowSurface : IDisposable
+ {
+-	/// <summary>Shows a picture.</summary>
++	/// <summary>Shows an area of a picture.</summary>
+ 	/// <returns><see cref="SurfaceResult.Unavailable"/> when the window cannot have it.</returns>
+-	public abstract SurfaceResult Show(RemotePixels pixels);
++	public abstract SurfaceResult Show(RemotePixels pixels, Rectangle area);
+ 
+ 	/// <inheritdoc/>
+ 	public abstract void Dispose();
+diff --git a/NET/System/Drawing/Engine/WindowTargetKind.cs b/NET/System/Drawing/Engine/WindowTargetKind.cs
+index 39146c2..fe064bd 100644
+--- a/NET/System/Drawing/Engine/WindowTargetKind.cs
++++ b/NET/System/Drawing/Engine/WindowTargetKind.cs
+@@ -7,4 +7,5 @@ internal enum WindowTargetKind
+ {
+ 	MetalLayer,
+ 	X11Window,
++	Win32Window,
+ }
+diff --git a/NET/System/Drawing/Imaging/PresentResult.cs b/NET/System/Drawing/Imaging/PresentResult.cs
+index 4fc31b6..8dcc9f4 100644
+--- a/NET/System/Drawing/Imaging/PresentResult.cs
++++ b/NET/System/Drawing/Imaging/PresentResult.cs
+@@ -2,7 +2,7 @@
+ 
+ namespace System.Drawing.Imaging;
+ 
+-/// <summary>What <see cref="WindowPresenter.TryPresent"/> did.</summary>
++/// <summary>What <see cref="WindowPresenter.TryPresent(Bitmap)"/> did.</summary>
+ public enum PresentResult
+ {
+ 	/// <summary>Nothing: read the pixels of the bitmap and show them as without a GPU.</summary>
+diff --git a/NET/System/Drawing/Imaging/WindowPresenter.cs b/NET/System/Drawing/Imaging/WindowPresenter.cs
+index 8b2e53e..9bd0c61 100644
+--- a/NET/System/Drawing/Imaging/WindowPresenter.cs
++++ b/NET/System/Drawing/Imaging/WindowPresenter.cs
+@@ -9,7 +9,7 @@ namespace System.Drawing.Imaging;
+ /// <summary>
+ /// Shows bitmaps in a window directly from the GPU, without a copy to memory, while the package
+ /// <c>IceTeaGroup.SystemDrawing-NT.Gpu</c> holds their pixels there. It is meant for the code that puts finished pictures on
+-/// the screen; without that package <see cref="TryPresent"/> never shows anything. This is an extension of
++/// the screen; without that package <see cref="TryPresent(Bitmap)"/> never shows anything. This is an extension of
+ /// System.Drawing.Managed.
+ /// </summary>
+ /// <remarks>
+@@ -41,7 +41,18 @@ public sealed class WindowPresenter : IDisposable
+ 		=> new(new WindowTarget(WindowTargetKind.X11Window, NotZero(window, nameof(window)), NotZero(display, nameof(display)), opaque));
+ 
+ 	/// <summary>
+-	/// Returns whether <see cref="TryPresent"/> is worth a call for a bitmap: the GPU holds its pixels, or lost them.
++	/// Creates a presenter for a window of Windows. It shows the bitmaps over what GDI draws in the window, and below its
++	/// child windows, until it is disposed.
++	/// </summary>
++	/// <param name="hwnd">The window.</param>
++	/// <param name="opaque">Whether the window ignores the alpha of the bitmaps.</param>
++	/// <returns>The presenter.</returns>
++	/// <exception cref="ArgumentException"><paramref name="hwnd"/> is zero.</exception>
++	public static WindowPresenter ForWin32Window(IntPtr hwnd, bool opaque)
++		=> new(new WindowTarget(WindowTargetKind.Win32Window, NotZero(hwnd, nameof(hwnd)), IntPtr.Zero, opaque));
++
++	/// <summary>
++	/// Returns whether <see cref="TryPresent(Bitmap)"/> is worth a call for a bitmap: the GPU holds its pixels, or lost them.
+ 	/// </summary>
+ 	/// <param name="bitmap">The bitmap.</param>
+ 	/// <returns><see langword="false"/> when the pixels are in memory.</returns>
+@@ -75,6 +86,23 @@ public sealed class WindowPresenter : IDisposable
+ 	public PresentResult TryPresent(Bitmap bitmap)
+ 	{
+ 		Arguments.ThrowIfNull(bitmap);
++		return this.TryPresent(bitmap, new Rectangle(0, 0, bitmap.Width, bitmap.Height));
++	}
++
++	/// <summary>Shows a part of a bitmap, which fills the window, if the GPU holds its pixels.</summary>
++	/// <param name="bitmap">The bitmap. Its pixels stay on the GPU.</param>
++	/// <param name="area">The part, in pixels of the bitmap: as large as the window.</param>
++	/// <returns>What happened: only after <see cref="PresentResult.Shown"/> the window has the picture.</returns>
++	/// <exception cref="ArgumentOutOfRangeException"><paramref name="area"/> is empty or not within the bitmap.</exception>
++	/// <exception cref="ObjectDisposedException">The presenter is disposed.</exception>
++	public PresentResult TryPresent(Bitmap bitmap, Rectangle area)
++	{
++		Arguments.ThrowIfNull(bitmap);
++		if (area.Width <= 0 || area.Height <= 0 || !new Rectangle(0, 0, bitmap.Width, bitmap.Height).Contains(area))
++		{
++			throw new ArgumentOutOfRangeException(nameof(area));
++		}
++
+ 		if (this.disposed)
+ 		{
+ 			throw new ObjectDisposedException(nameof(WindowPresenter));
+@@ -85,7 +113,7 @@ public sealed class WindowPresenter : IDisposable
+ 		if (pixels.Remote is { } remote && PixelAccelerator.Current is { } accelerator)
+ 		{
+ 			this.surface ??= accelerator.CreateSurface(this.target);
+-			SurfaceResult result = this.surface.Show(remote);
++			SurfaceResult result = this.surface.Show(remote, area);
+ 			if (result != SurfaceResult.Unavailable)
+ 			{
+ 				pixels.KeptReads = 0;
+diff --git a/PublicAPI/PublicAPI.Unshipped.txt b/PublicAPI/PublicAPI.Unshipped.txt
+index a8018b7..1d67f18 100644
+--- a/PublicAPI/PublicAPI.Unshipped.txt
++++ b/PublicAPI/PublicAPI.Unshipped.txt
+@@ -126,6 +126,7 @@ System.Drawing.Imaging.PresentResult.Shown = 1 -> System.Drawing.Imaging.Present
+ System.Drawing.Imaging.WindowPresenter
+ System.Drawing.Imaging.WindowPresenter.Dispose() -> void
+ System.Drawing.Imaging.WindowPresenter.TryPresent(System.Drawing.Bitmap! bitmap) -> System.Drawing.Imaging.PresentResult
++System.Drawing.Imaging.WindowPresenter.TryPresent(System.Drawing.Bitmap! bitmap, System.Drawing.Rectangle area) -> System.Drawing.Imaging.PresentResult
+ System.Drawing.Markup.MarkupDocument
+ System.Drawing.Markup.MarkupDocument.Append(string! text) -> void
+ System.Drawing.Markup.MarkupDocument.Draw(System.Drawing.Graphics! graphics, System.Drawing.PointF location) -> void
+diff --git a/PublicAPI/net10.0-windows/PublicAPI.Unshipped.txt b/PublicAPI/net10.0-windows/PublicAPI.Unshipped.txt
+index ccf6121..d91a01f 100644
+--- a/PublicAPI/net10.0-windows/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net10.0-windows/PublicAPI.Unshipped.txt
+@@ -2,4 +2,5 @@
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect) -> System.Drawing.Graphics!
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect, System.Drawing.RectangleF srcRect = default(System.Drawing.RectangleF), System.Drawing.Drawing2D.Matrix? transform = null, System.Drawing.GraphicsUnit srcUnit = System.Drawing.GraphicsUnit.Pixel, System.Drawing.Imaging.ImageAttributes? imageAttr = null) -> System.Drawing.Graphics!
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net10.0/PublicAPI.Unshipped.txt b/PublicAPI/net10.0/PublicAPI.Unshipped.txt
+index ccf6121..d91a01f 100644
+--- a/PublicAPI/net10.0/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net10.0/PublicAPI.Unshipped.txt
+@@ -2,4 +2,5 @@
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect) -> System.Drawing.Graphics!
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect, System.Drawing.RectangleF srcRect = default(System.Drawing.RectangleF), System.Drawing.Drawing2D.Matrix? transform = null, System.Drawing.GraphicsUnit srcUnit = System.Drawing.GraphicsUnit.Pixel, System.Drawing.Imaging.ImageAttributes? imageAttr = null) -> System.Drawing.Graphics!
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net48/PublicAPI.Unshipped.txt b/PublicAPI/net48/PublicAPI.Unshipped.txt
+index 92d9dfa..fdf6515 100644
+--- a/PublicAPI/net48/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net48/PublicAPI.Unshipped.txt
+@@ -1,3 +1,4 @@
+ #nullable enable
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(System.IntPtr layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(System.IntPtr hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(System.IntPtr display, System.IntPtr window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net8.0-windows/PublicAPI.Unshipped.txt b/PublicAPI/net8.0-windows/PublicAPI.Unshipped.txt
+index f1c847f..49e1cb0 100644
+--- a/PublicAPI/net8.0-windows/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net8.0-windows/PublicAPI.Unshipped.txt
+@@ -1,3 +1,4 @@
+ #nullable enable
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net8.0/PublicAPI.Unshipped.txt b/PublicAPI/net8.0/PublicAPI.Unshipped.txt
+index f1c847f..49e1cb0 100644
+--- a/PublicAPI/net8.0/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net8.0/PublicAPI.Unshipped.txt
+@@ -1,3 +1,4 @@
+ #nullable enable
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net9.0-windows/PublicAPI.Unshipped.txt b/PublicAPI/net9.0-windows/PublicAPI.Unshipped.txt
+index ccf6121..d91a01f 100644
+--- a/PublicAPI/net9.0-windows/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net9.0-windows/PublicAPI.Unshipped.txt
+@@ -2,4 +2,5 @@
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect) -> System.Drawing.Graphics!
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect, System.Drawing.RectangleF srcRect = default(System.Drawing.RectangleF), System.Drawing.Drawing2D.Matrix? transform = null, System.Drawing.GraphicsUnit srcUnit = System.Drawing.GraphicsUnit.Pixel, System.Drawing.Imaging.ImageAttributes? imageAttr = null) -> System.Drawing.Graphics!
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/PublicAPI/net9.0/PublicAPI.Unshipped.txt b/PublicAPI/net9.0/PublicAPI.Unshipped.txt
+index ccf6121..d91a01f 100644
+--- a/PublicAPI/net9.0/PublicAPI.Unshipped.txt
++++ b/PublicAPI/net9.0/PublicAPI.Unshipped.txt
+@@ -2,4 +2,5 @@
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect) -> System.Drawing.Graphics!
+ static System.Drawing.Fluent.GraphicsFluentExtensions.Image(this System.Drawing.Graphics! graphics, System.Drawing.Image! image, System.Drawing.Imaging.Effects.Effect! effect, System.Drawing.RectangleF srcRect = default(System.Drawing.RectangleF), System.Drawing.Drawing2D.Matrix? transform = null, System.Drawing.GraphicsUnit srcUnit = System.Drawing.GraphicsUnit.Pixel, System.Drawing.Imaging.ImageAttributes? imageAttr = null) -> System.Drawing.Graphics!
+ static System.Drawing.Imaging.WindowPresenter.ForMetalLayer(nint layer, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
++static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+ static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/tests/System.Drawing.Gpu.Tests/PresenterTests.cs b/tests/System.Drawing.Gpu.Tests/PresenterTests.cs
+index 5add88e..04a4c65 100644
+--- a/tests/System.Drawing.Gpu.Tests/PresenterTests.cs
++++ b/tests/System.Drawing.Gpu.Tests/PresenterTests.cs
+@@ -54,7 +54,20 @@ public class PresenterTests : GpuTest
+ 	}
+ 
+ 	[Fact]
+-	public void AWindowShowsThePicture()
++	public void AWindowShowsAPartOfThePicture()
++	{
++		using Bitmap bitmap = new(Width, Height);
++		using WindowPresenter presenter = WindowPresenter.ForWin32Window(1, opaque: false);
++		Assert.Equal(PresentResult.InMemory, presenter.TryPresent(bitmap, new Rectangle(8, 0, Width - 16, Height - 8)));
++		Assert.Throws<ArgumentOutOfRangeException>(() => presenter.TryPresent(bitmap, new Rectangle(8, 0, Width, Height)));
++		Assert.Throws<ArgumentOutOfRangeException>(() => presenter.TryPresent(bitmap, Rectangle.Empty));
++		this.ShowInWindow(new Rectangle(8, 3, Width - 16, Height - 8));
++	}
++
++	[Fact]
++	public void AWindowShowsThePicture() => this.ShowInWindow(new Rectangle(0, 0, Width, Height));
++
++	private void ShowInWindow(Rectangle area)
+ 	{
+ 		if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || Environment.GetEnvironmentVariable("DISPLAY") is not { Length: > 0 })
+ 		{
+@@ -68,7 +81,7 @@ public class PresenterTests : GpuTest
+ 			return;
+ 		}
+ 
+-		nint window = XCreateSimpleWindow(display, XDefaultRootWindow(display), 0, 0, Width, Height, 0, 0, 0);
++		nint window = XCreateSimpleWindow(display, XDefaultRootWindow(display), 0, 0, (uint)area.Width, (uint)area.Height, 0, 0, 0);
+ 		XMapWindow(display, window);
+ 		XSync(display, 0);
+ 		try
+@@ -78,13 +91,14 @@ public class PresenterTests : GpuTest
+ 			for (int frame = 0; frame < 5; frame++)
+ 			{
+ 				WindowPresenter.TryMovePixels(bitmap, new Rectangle(0, 0, Width, Height), 0, 7);
+-				Assert.Equal(PresentResult.Shown, presenter.TryPresent(bitmap));
++				Assert.Equal(PresentResult.Shown, presenter.TryPresent(bitmap, area));
+ 				Assert.True(WindowPresenter.CanPresent(bitmap));
+ 				Thread.Sleep(50);
+ 			}
+ 
+-			int[] seen = Screen(display, window);
+-			Assert.Equal(Pixels(bitmap).Select(p => p & 0xFFFFFF), seen.Select(p => p & 0xFFFFFF));
++			int[] seen = Screen(display, window, area.Size);
++			using Bitmap part = bitmap.Clone(area, PixelFormat.Format32bppArgb);
++			Assert.Equal(Pixels(part).Select(p => p & 0xFFFFFF), seen.Select(p => p & 0xFFFFFF));
+ 			Assert.Equal(PresentResult.InMemory, presenter.TryPresent(bitmap));
+ 		}
+ 		finally
+@@ -217,20 +231,20 @@ public class PresenterTests : GpuTest
+ 
+ 	private static int[] Pixels(Bitmap bitmap, PixelFormat format = PixelFormat.Format32bppArgb)
+ 	{
+-		int[] pixels = new int[Width * Height];
+-		BitmapData data = bitmap.LockBits(new Rectangle(0, 0, Width, Height), ImageLockMode.ReadOnly, format);
++		int[] pixels = new int[bitmap.Width * bitmap.Height];
++		BitmapData data = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, format);
+ 		Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+ 		bitmap.UnlockBits(data);
+ 		return pixels;
+ 	}
+ 
+-	private static int[] Screen(nint display, nint window)
++	private static int[] Screen(nint display, nint window, Size size)
+ 	{
+-		nint image = XGetImage(display, window, 0, 0, Width, Height, unchecked((nuint)(-1)), 2);
+-		int[] pixels = new int[Width * Height];
++		nint image = XGetImage(display, window, 0, 0, (uint)size.Width, (uint)size.Height, unchecked((nuint)(-1)), 2);
++		int[] pixels = new int[size.Width * size.Height];
+ 		for (int i = 0; i < pixels.Length; i++)
+ 		{
+-			pixels[i] = (int)XGetPixel(image, i % Width, i / Width);
++			pixels[i] = (int)XGetPixel(image, i % size.Width, i / size.Width);
+ 		}
+ 
+ 		return pixels;

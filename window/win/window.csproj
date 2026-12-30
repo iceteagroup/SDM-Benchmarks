@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- win/run.ps1 copies this folder to tools/_gpuwin of a WinForms-NT clone, for its settings and signing key. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><AssemblyName>System.Windows.Forms.Win32.Tests</AssemblyName><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ReferencesSdm>true</ReferencesSdm><ImplicitUsings>enable</ImplicitUsings><UseAppHost>false</UseAppHost>
+    <NoWarn>$(NoWarn);WFNT0001;WFO5001;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/System.Windows.Forms/System.Windows.Forms.csproj" />
+    <ProjectReference Include="../../src/System.Windows.Forms.Win32/System.Windows.Forms.Win32.csproj" />
+    <Reference Include="../../../sdm/Gpu/bin/Release/net8.0/System.Drawing.Managed.Gpu.dll" />
+  </ItemGroup>
+</Project>
