@@ -67,6 +67,41 @@ index 083a8fb..2b54f9e 100644
  			|| (mode == AcceleratorMode.Default ? this.mode : mode) != AcceleratorMode.Auto
  			|| (this.speed is { } known && !known.GpuWins(work, out _)))
  		{
+diff --git a/Gpu/Engine/GpuInstance.cs b/Gpu/Engine/GpuInstance.cs
+index 29c1af5..6192080 100644
+--- a/Gpu/Engine/GpuInstance.cs
++++ b/Gpu/Engine/GpuInstance.cs
+@@ -40,6 +40,7 @@ internal enum GpuPaintKind : uint
+ 	SamplePicture,
+ 	Tint,
+ 	Radial,
++	ScalePicture,
+ }
+ 
+ /// <summary>What <see cref="GpuProgram.Read"/> does.</summary>
+diff --git a/Gpu/Engine/GpuPicture.Record.cs b/Gpu/Engine/GpuPicture.Record.cs
+index 3eb4c8c..104c7a1 100644
+--- a/Gpu/Engine/GpuPicture.Record.cs
++++ b/Gpu/Engine/GpuPicture.Record.cs
+@@ -441,6 +441,18 @@ internal sealed unsafe partial class GpuPicture
+ 				description.AnchorY = dy;
+ 				return image is not null;
+ 
++			case ICopyPaintSource pixels when pixels.TryGetScaled(out PixelBuffer source, out int dx, out int dy, out System.Numerics.Vector4 factors, out bool ofAlpha):
++				image = this.Picture(source);
++				description.Kind = GpuPaintKind.ScalePicture;
++				description.AnchorX = dx;
++				description.AnchorY = dy;
++				description.Stride = ofAlpha ? 1U : 0U;
++				description.M11 = factors.X;
++				description.M12 = factors.Y;
++				description.M21 = factors.Z;
++				description.M22 = factors.W;
++				return image is not null;
++
+ 			case ImageSampler sampler:
+ 				return this.Describe(sampler, ref description, out image);
+ 
 diff --git a/Gpu/Engine/GpuPicture.cs b/Gpu/Engine/GpuPicture.cs
 index 3eb0c62..c97c060 100644
 --- a/Gpu/Engine/GpuPicture.cs
@@ -205,6 +240,97 @@ index ebe17a1..c9c4159 100644
  
  `GpuMode.Auto` still decides for every operation. The result of a blur, or of an image drawn on a bitmap that a window
  shows, then stays on the GPU until something reads it; where that happens every time, it is copied at once, as before.
+diff --git a/Gpu/Shaders/picture.wgsl b/Gpu/Shaders/picture.wgsl
+index 4f9cf6c..4b7d46f 100644
+--- a/Gpu/Shaders/picture.wgsl
++++ b/Gpu/Shaders/picture.wgsl
+@@ -22,6 +22,7 @@ const SAMPLE_PICTURE = 5u;
+ const TINT = 6u;            // The alpha of the pixels in data times a colour.
+ 
+ const RADIAL = 7u;          // A table by the distance from the centre.
++const SCALE_PICTURE = 8u;   // COPY_PICTURE times p.matrix or, when p.stride is 1, its alpha times p.matrix.
+ 
+ const CONSTANT = 0x80000000u;
+ 
+@@ -141,6 +142,10 @@ fn plain(p: Paint, x: vec2<i32>) -> vec4<f32> {
+ 		case RADIAL: { return radial(p, x); }
+ 		case COPY: { return unpack(data[p.offset + u32(x.y - p.anchor.y) * p.stride + u32(x.x - p.anchor.x)]); }
+ 		case COPY_PICTURE: { return textureLoad(image, x - p.anchor, 0) * 255.0; }
++		case SCALE_PICTURE: {
++			let c = textureLoad(image, x - p.anchor, 0) * 255.0;
++			return floor(select(c, c.wwww, p.stride == 1u) * p.matrix + 0.5);
++		}
+ 		case TINT: { return floor(unpack(p.color) * (unpack(data[p.offset + u32(x.y - p.anchor.y) * p.stride + u32(x.x - p.anchor.x)]).w / 255.0) + 0.5); }
+ 		default: { return unpack(p.color); }
+ 	}
+diff --git a/NET/System/Drawing/Engine/Paint/IPaintSource.cs b/NET/System/Drawing/Engine/Paint/IPaintSource.cs
+index 2c088e7..e5719b3 100644
+--- a/NET/System/Drawing/Engine/Paint/IPaintSource.cs
++++ b/NET/System/Drawing/Engine/Paint/IPaintSource.cs
+@@ -30,6 +30,12 @@ internal interface ICopyPaintSource : IPaintSource
+ 	/// Returns the buffer when its pixels are copied unchanged: the pixel (x, y) of the device is (x - dx, y - dy) there.
+ 	/// </summary>
+ 	bool TryGetSource(out PixelBuffer source, out int dx, out int dy);
++
++	/// <summary>
++	/// Returns the buffer as <see cref="TryGetSource"/> does when its premultiplied pixels are only multiplied by factors
++	/// (<see cref="ColorTransform.TryDescribe"/>).
++	/// </summary>
++	bool TryGetScaled(out PixelBuffer source, out int dx, out int dy, out System.Numerics.Vector4 factors, out bool ofAlpha);
+ }
+ 
+ /// <summary>A paint source that can blend its pixels itself, faster than through a span of colours.</summary>
+diff --git a/NET/System/Drawing/Engine/Pixels/ImageAttributesState.cs b/NET/System/Drawing/Engine/Pixels/ImageAttributesState.cs
+index 2f9cd42..b02136d 100644
+--- a/NET/System/Drawing/Engine/Pixels/ImageAttributesState.cs
++++ b/NET/System/Drawing/Engine/Pixels/ImageAttributesState.cs
+@@ -421,6 +421,46 @@ internal sealed class ColorTransform
+ 		}
+ 	}
+ 
++	/// <summary>
++	/// Describes a transform that only multiplies premultiplied colours: an opacity, or a matrix that replaces every colour
++	/// by one and scales the alpha, as shadows do.
++	/// </summary>
++	/// <param name="factors">Receives the factors of red, green, blue and alpha.</param>
++	/// <param name="ofAlpha">
++	/// Receives whether they multiply the alpha of the pixel, for a colour that replaces its own, or each its own channel.
++	/// </param>
++	/// <returns><see langword="false"/> for any other transform.</returns>
++	public bool TryDescribe(out System.Numerics.Vector4 factors, out bool ofAlpha)
++	{
++		factors = default;
++		ofAlpha = false;
++		if (this.matrix is not { } m || this.flag != ColorMatrixFlagKind.Default || !(m[18] >= 0 && m[18] <= 1) || m[23] != 0
++			|| this.remap != null || this.hasKey || this.channel != null || this.gammaTable != null || this.thresholdTable != null)
++		{
++			return false;
++		}
++
++		if (this.opacityOnly)
++		{
++			factors = new System.Numerics.Vector4(m[18]);
++			return true;
++		}
++
++		for (int row = 0; row < 4; row++)
++		{
++			if (m[row * 5] != 0 || m[(row * 5) + 1] != 0 || m[(row * 5) + 2] != 0 || (row < 3 && m[(row * 5) + 3] != 0))
++			{
++				return false;
++			}
++		}
++
++		ofAlpha = true;
++		factors = new System.Numerics.Vector4(Channel(m[20]), Channel(m[21]), Channel(m[22]), 1) * m[18];
++		return true;
++
++		static float Channel(float value) => (float)Math.Round(MathCompat.Clamp(value, 0F, 255F)) / 255;
++	}
++
+ 	/// <summary>Applies the transform to straight ARGB colours in place.</summary>
+ 	public void Apply(Span<uint> argb)
+ 	{
 diff --git a/NET/System/Drawing/Engine/WindowSurface.cs b/NET/System/Drawing/Engine/WindowSurface.cs
 index cbb7079..069d916 100644
 --- a/NET/System/Drawing/Engine/WindowSurface.cs
@@ -232,6 +358,27 @@ index 39146c2..01d7bb7 100644
 +	Win32Window,
 +	WaylandSurface,
  }
+diff --git a/NET/System/Drawing/Graphics.DrawImage.cs b/NET/System/Drawing/Graphics.DrawImage.cs
+index a2c002b..750df64 100644
+--- a/NET/System/Drawing/Graphics.DrawImage.cs
++++ b/NET/System/Drawing/Graphics.DrawImage.cs
+@@ -934,6 +934,16 @@ public partial class Graphics
+ 			return this.source != null && this.adjuster == null;
+ 		}
+ 
++		public bool TryGetScaled(out PixelBuffer source, out int dx, out int dy, out Vector4 factors, out bool ofAlpha)
++		{
++			source = this.source!;
++			dx = this.dx;
++			dy = this.dy;
++			factors = default;
++			ofAlpha = false;
++			return this.source != null && this.adjuster?.TryDescribe(out factors, out ofAlpha) == true;
++		}
++
+ 		public bool TryBlend(int x, int y, Span<uint> destination)
+ 		{
+ #if NET
 diff --git a/NET/System/Drawing/Graphics.FillCore.cs b/NET/System/Drawing/Graphics.FillCore.cs
 index a99c9dc..2c24f39 100644
 --- a/NET/System/Drawing/Graphics.FillCore.cs
@@ -434,6 +581,75 @@ index ccf6121..0530582 100644
 +static System.Drawing.Imaging.WindowPresenter.ForWaylandSurface(nint display, nint surface, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
 +static System.Drawing.Imaging.WindowPresenter.ForWin32Window(nint hwnd, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
  static System.Drawing.Imaging.WindowPresenter.ForX11Window(nint display, nint window, bool opaque) -> System.Drawing.Imaging.WindowPresenter!
+diff --git a/tests/System.Drawing.Gpu.Tests/PictureTests.cs b/tests/System.Drawing.Gpu.Tests/PictureTests.cs
+index 6811e12..dc0554e 100644
+--- a/tests/System.Drawing.Gpu.Tests/PictureTests.cs
++++ b/tests/System.Drawing.Gpu.Tests/PictureTests.cs
+@@ -14,6 +14,42 @@ public class PictureTests : GpuTest
+ 	private const int Width = 400;
+ 	private const int Height = 300;
+ 
++	[Fact]
++	public void AFadedOrTintedLayerStaysOnTheGpu()
++	{
++		Start();
++		using Bitmap bitmap = new(Width, Height, PixelFormat.Format32bppPArgb);
++		using Bitmap layer = new(300, 280, PixelFormat.Format32bppPArgb);
++		using Graphics g = Graphics.FromImage(bitmap), lg = Graphics.FromImage(layer);
++		g.SetGpuMode(GpuMode.Full);
++		lg.SetGpuMode(GpuMode.Full);
++		lg.Clear(Color.Red);
++		Assert.True(WindowPresenter.CanPresent(layer));
++		DrawAdjusted(g, layer, 0, 0, new ColorMatrix { Matrix33 = 0.4F });
++		DrawAdjusted(g, layer, 50, 0, Tint(Color.FromArgb(150, 200, 60, 20)));
++		Assert.True(WindowPresenter.CanPresent(layer));
++		Assert.True(WindowPresenter.CanPresent(bitmap));
++	}
++
++	private static void DrawAdjusted(Graphics g, Bitmap layer, int x, int y, ColorMatrix matrix)
++	{
++		using ImageAttributes attributes = new();
++		attributes.SetColorMatrix(matrix);
++		g.DrawImage(layer, new Rectangle(x, y, layer.Width, layer.Height), 0, 0, layer.Width, layer.Height, GraphicsUnit.Pixel, attributes);
++	}
++
++	/// <summary>Replaces every colour by one, times the alpha of the pixel.</summary>
++	private static ColorMatrix Tint(Color color) => new()
++	{
++		Matrix00 = 0,
++		Matrix11 = 0,
++		Matrix22 = 0,
++		Matrix33 = color.A / 255F,
++		Matrix40 = color.R / 255F,
++		Matrix41 = color.G / 255F,
++		Matrix42 = color.B / 255F,
++	};
++
+ 	public static TheoryData<string> Names()
+ 	{
+ 		TheoryData<string> data = new();
+@@ -197,6 +233,21 @@ public class PictureTests : GpuTest
+ 				g.DrawImage(layer, new Rectangle(200, 40 * i, 90 + (30 * i), 110));
+ 			}
+ 		},
++		["faded and tinted layers"] = g =>
++		{
++			g.Clear(Color.White);
++			using Bitmap layer = new(300, 280, PixelFormat.Format32bppPArgb);
++			using (Graphics lg = Graphics.FromImage(layer))
++			{
++				lg.SmoothingMode = SmoothingMode.AntiAlias;
++				using SolidBrush translucent = new(Color.FromArgb(120, 30, 190, 200));
++				lg.FillClosedCurve(Brushes.Purple, new[] { new Point(60, 110), new Point(135, 60), new Point(210, 110), new Point(135, 160) });
++				lg.FillClosedCurve(translucent, new[] { new Point(90, 120), new Point(180, 20), new Point(270, 120), new Point(180, 220) });
++			}
++
++			DrawAdjusted(g, layer, 10, 5, new ColorMatrix { Matrix33 = 0.4F });
++			DrawAdjusted(g, layer, 90, 15, Tint(Color.FromArgb(150, 200, 60, 20)));
++		},
+ 		["blurred layer"] = g =>
+ 		{
+ 			g.Clear(Color.White);
 diff --git a/tests/System.Drawing.Gpu.Tests/PresenterTests.cs b/tests/System.Drawing.Gpu.Tests/PresenterTests.cs
 index 5add88e..6bdb629 100644
 --- a/tests/System.Drawing.Gpu.Tests/PresenterTests.cs

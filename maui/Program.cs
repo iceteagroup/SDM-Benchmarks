@@ -85,7 +85,6 @@ static partial class Program
 			}
 		}
 		await Show(grid);
-		var frame = 0;
 		await Run("text", () => { frame++; var color = Color.FromHsv(frame % 360, 80, 50); foreach (var l in labels) l.TextColor = color; });
 
 		// Cards with gradients, rounded corners and shadows that move.
@@ -183,6 +182,9 @@ static partial class Program
 		throw new InvalidOperationException("No window host");
 	}
 
+	// The step of the animations.
+	static int frame;
+
 	static async Task Show(View content)
 	{
 		Page.Content = content;
@@ -210,6 +212,10 @@ static partial class Program
 		var used = (Process.GetCurrentProcess().TotalProcessorTime - cpu).TotalMilliseconds / times.Count;
 		times.Sort();
 		Console.WriteLine(FormattableString.Invariant($"{s_mode},{name},median {times[times.Count / 2]:0.00},p95 {times[times.Count * 95 / 100]:0.00},cpu {used:0.00},frames {times.Count},shown from gpu {gpu}"));
+		// The same step in every mode, to compare their pictures too.
+		frame = 1000;
+		change();
+		Frame();
 		await Check(name);
 	}
 

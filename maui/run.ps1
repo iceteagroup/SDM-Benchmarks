@@ -12,7 +12,7 @@ switch ($Step) {
       Run git -C sdm apply --ignore-whitespace "$here\sdm.patch"
     }
     if (!(Test-Path maui)) { Run git clone -q --depth 1 --no-single-branch -c core.longpaths=true -b $branch https://github.com/iceteagroup/MAUI-NT maui }
-    Run dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q "-p:Version=99.0.4" "-p:TargetFrameworks=net10.0" -o "$Root\feed"
+    Run dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q "-p:Version=99.0.5" "-p:TargetFrameworks=net10.0" -o "$Root\feed"
     Run dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj -c Release -v q -f net8.0
     Run dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj "-t:FetchWgpuNative" "-p:SdmWgpuNative=host" -v q -f net8.0
     foreach ($side in 'new', 'old') {

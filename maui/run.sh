@@ -13,7 +13,7 @@ build)
   if [ ! -d maui ]; then
     git clone -q --depth 1 --no-single-branch -b $branch https://github.com/iceteagroup/MAUI-NT maui
   fi
-  [ -f feed/IceTeaGroup.SystemDrawing-NT.99.0.4.nupkg ] || dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q -p:Version=99.0.4 -p:TargetFrameworks=net10.0 -o "$root/feed"
+  [ -f feed/IceTeaGroup.SystemDrawing-NT.99.0.5.nupkg ] || dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q -p:Version=99.0.5 -p:TargetFrameworks=net10.0 -o "$root/feed"
   dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj -c Release -v q -f net8.0
   dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj -t:FetchWgpuNative -p:SdmWgpuNative=host -v q -f net8.0
   for side in new old; do
