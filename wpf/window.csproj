@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- run.sh and run.ps1 copy this folder to samples/_gpuwin of a WPF-NT clone. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><AssemblyName>GpuWindow</AssemblyName><RootNamespace>GpuWindow</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><UseAppHost>false</UseAppHost>
+    <IsShipping>false</IsShipping><Platforms>x64;arm64</Platforms><NoWarn>$(NoWarn);CS1591;IDE1006;CA1416;CS0618</NoWarn>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild><EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+  <Import Project="$(WpfNtRoot)eng/WPF-NT/WpfNtApp.targets" />
+  <ItemGroup>
+    <Reference Include="$(SdmGpu)" />
+    <PackageReference Update="IceTeaGroup.SystemDrawing-NT" ExcludeAssets="none" />
+  </ItemGroup>
+  <!-- System.Drawing is SDM's here. -->
+  <Target Name="HideSystemDrawingCommon" AfterTargets="FindReferenceAssembliesForReferences" BeforeTargets="CoreCompile">
+    <ItemGroup><ReferencePathWithRefAssemblies Update="@(ReferencePathWithRefAssemblies)" Condition="'%(Filename)' == 'System.Drawing.Common'" Aliases="SystemDrawingCommon" /></ItemGroup>
+  </Target>
+</Project>
