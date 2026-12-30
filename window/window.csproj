@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- run-mac.sh copies this folder to tools/_gpuwin of a WinForms-NT clone, for its settings and signing key. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><AssemblyName>MacSmoke</AssemblyName><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ReferencesSdm>true</ReferencesSdm><ImplicitUsings>enable</ImplicitUsings><UseAppHost>false</UseAppHost>
+    <NoWarn>$(NoWarn);WFNT0001;WFO5001;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/System.Windows.Forms/System.Windows.Forms.csproj" />
+    <ProjectReference Include="../../src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmGpuVersion)" />
+  </ItemGroup>
+</Project>

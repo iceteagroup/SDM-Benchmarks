@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- run.sh and run.ps1 copy this folder to samples/_gpuwin of a MAUI-NT clone. The name gives access to MAUI-NT's window host. -->
+  <PropertyGroup>
+    <AssemblyName>MauiNt.Tests</AssemblyName><RootNamespace>GpuWindow</RootNamespace><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <MauiNtGenerateEntryPoint>false</MauiNtGenerateEntryPoint><UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <Import Project="../MauiNt.Sample.props" />
+  <ItemGroup>
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmGpuVersion)" />
+  </ItemGroup>
+</Project>

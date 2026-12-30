@@ -65,6 +65,9 @@ noted, and all the images are from earlier rounds:
   on a push to main that changes `bench/lib/sdm/BUILD.txt` or the workflow, or by hand with an optional suite and platform
   list (a partial suite list is not published). `mobile.yml`, started
   by hand, does the same for the Android and iOS apps, and compares .NET 11 (CoreCLR, NativeAOT) with .NET 10 on both. Direct2D, WPF and WebAssembly have no workflow yet.
+- `window/`, `maui/` and `wpf/`: time real windows of WinForms-NT, MAUI-NT and WPF-NT, before and after they show their picture
+  directly from the GPU (`run-mac.sh`, `run.sh` on macOS, `run.ps1` on Windows; steps `build`, `check` and `time`). The times are
+  in WinForms-NT PR 92, MAUI-NT PR 217 and WPF-NT PR 194.
 - `tools/`: `get-impeller.sh` (downloads Flutter's prebuilt Impeller SDK), `run-impeller.sh` (Impeller vs SDM and
   SkiaSharp on a Linux machine, GPU or llvmpipe), `run-windows-gpu.ps1` (the Direct2D and WPF comparison on your own GPU; `run-direct2d.ps1` is its former
   name) and `compare-outputs.py`.
