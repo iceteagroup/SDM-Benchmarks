@@ -13,9 +13,9 @@ switch ($Step) {
       Run git -C sdm apply --ignore-whitespace "$here\sdm-win32.patch"
     }
     if (!(Test-Path winforms)) { Run git clone -q -b $branch https://github.com/iceteagroup/WinForms-NT winforms }
-    Run dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q -p:Version=99.0.2 -p:TargetFrameworks=net10.0 -o "$Root\feed"
+    Run dotnet pack sdm/System.Drawing.Managed.csproj -c Release -v q "-p:Version=99.0.2" "-p:TargetFrameworks=net10.0" -o "$Root\feed"
     Run dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj -c Release -v q -f net8.0
-    Run dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj -t:FetchWgpuNative -p:SdmWgpuNative=host -v q -f net8.0
+    Run dotnet build sdm/Gpu/System.Drawing.Managed.Gpu.csproj "-t:FetchWgpuNative" "-p:SdmWgpuNative=host" -v q -f net8.0
     foreach ($side in 'new', 'old') {
       Run git -C winforms checkout -q $(if ($side -eq 'new') { "origin/$branch" } else { 'origin/main' })
       git -C winforms log -1 --format="$side winforms %h %s"
