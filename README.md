@@ -13,7 +13,8 @@ Linux x64/ARM64, macOS, Android and iOS.
 ## Latest results
 The Linux ARM64, macOS, Android and iOS reports measured SDM 4.2.1-beta.13 on December 26, 2026 (for the phones: the
 default builds, Android's LLVM build and iOS's NativeAOT build). The Windows x64 speed and memory
-reports and the Linux x64 report measured SDM from main (build 5d24eff) on December 20, 2026. The other reports, unless
+reports and the Linux x64 report measured the same package on December 30, 2026, with SkiaSharp's `SKGraphics.Init()`
+([why](results/README.md#skiasharp-on-x64)). The other reports, unless
 noted, and all the images are from earlier rounds:
 
 | Platform | Image | Report |

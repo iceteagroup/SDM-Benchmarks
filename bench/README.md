@@ -65,7 +65,7 @@ named after the library, with a suffix for variants (`SkiaSharp TargetSize`, `Ma
 ## Suites
 
 All suites are single-threaded except `Throughput`. NetVips runs with concurrency 1 and no operation cache, Magick.NET
-with one thread. SDM's SVG filters can use several threads (only
+with one thread. SkiaSharp gets `SKGraphics.Init()`: without it, SkiaSharp 4 draws with SSE2 only on x64. SDM's SVG filters can use several threads (only
 `ComplexVector`). Drawing canvases are cleared to white before each operation; drawing is antialiased.
 
 | Suite | What one operation does | Implementations |

@@ -6,7 +6,7 @@
 
 # System.Drawing.Managed benchmarks
 
-The current numbers come from two rounds on GitHub's runners (`.github/workflows/bench.yml`, and `mobile.yml` for
+The current numbers come from three rounds on GitHub's runners (`.github/workflows/bench.yml`, and `mobile.yml` for
 Android and iOS), against GDI+
 (System.Drawing.Common on Windows) and SkiaSharp:
 - **Linux ARM64 and macOS:** System.Drawing.Managed (SDM) 4.2.1-beta.13 from nuget.org, December 26, 2026
@@ -15,8 +15,9 @@ Android and iOS), against GDI+
 - **Android and iOS:** the same 4.2.1-beta.13 package, December 26, 2026, on the Android emulator
   ([run 52018127890](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52018127890)) and the iOS Simulator
   ([run 52018129816](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52018129816)).
-- **Windows and Linux x64:** SDM from main (build 5d24eff), December 20, 2026
-  ([run 50648317916](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/50648317916)).
+- **Windows and Linux x64:** the same 4.2.1-beta.13 package, December 30, 2026
+  ([run 52749136791](https://github.com/iceteagroup/SDM-Benchmarks/actions/runs/52749136791)), the first round in which
+  SkiaSharp is set up with `SKGraphics.Init()`: see [SkiaSharp on x64](#skiasharp-on-x64).
 
 Direct2D and WPF were not part of them: their numbers are from earlier rounds of SDM 4.2 (see
 [Earlier rounds](#earlier-rounds)). Each report lists its machine, OS, SDM build and .NET version.
@@ -33,9 +34,9 @@ Direct2D and WPF were not part of them: their numbers are from earlier rounds of
 
 | Platform | Machine | Report |
 |---|---|---|
-| Windows x64 | AMD EPYC 7763, 4 cores, Windows Server 2025 | `reports/windows/report.md` |
+| Windows x64 | AMD EPYC 9V74, 4 cores, Windows Server 2025 | `reports/windows/report.md` |
 | Windows x64, memory | same | `reports/windows/memory-report.md` |
-| Linux x64 | AMD EPYC 9V45, 4 cores, Ubuntu 26.04 | `reports/linux-x64/report.md` |
+| Linux x64 | Intel Xeon Platinum 8573C, 4 cores, Ubuntu 26.04 | `reports/linux-x64/report.md` |
 | Linux ARM64 | Arm Neoverse-N2, 4 cores, Ubuntu 24.04 | `reports/linux-arm64/report.md` |
 | macOS ARM64 | Apple M1 (virtual), 3 cores, macOS 26.7 | `reports/macos/report.md` |
 | Android 15, default build | emulator (x86_64), 2 cores, on an AMD EPYC 9V74 | `reports/android/default.md`, `default-rerun.md` |
@@ -52,9 +53,10 @@ The images in `images/` and the reports in `reports/windows-direct2d/`, `reports
 
 ## Headlines
 Counted over the overview rows of each report (one row per suite and case).
-- **Windows:** SDM is faster than GDI+ in 84 of 87 cases. The three where GDI+ leads are within 10%: two JPEG
-  encodes at quality 100 (1.03-1.06x) and DrawPolygon (1.09x). SDM is faster than SkiaSharp in 80 of 87.
-- **Linux x64:** SDM is faster than SkiaSharp in all 87 cases.
+- **Windows:** SDM is faster than GDI+ in all 87 cases. It is faster than SkiaSharp in 74 of 87. SkiaSharp leads in image
+  resize (3.0 vs 1.9 ms), DataGrid (1.8x) and DirtyRegion (1.75x), the 1080p window frame and AnimationTick (1.1-1.2x), the path gradient,
+  for which it draws a substitute (1.3x), and one polygon (1.2x); OpacityLayers on 2 and 4 threads is about even.
+- **Linux x64:** SDM is faster than SkiaSharp in 86 of 87 cases. SkiaSharp leads in image resize (4.4 vs 2.6 ms).
 - **macOS (Apple M1):** SDM is faster than SkiaSharp in 49 of 87. SkiaSharp leads in text (1.2-2.0x), most shapes and
   polygons, image resize (5.8 vs 3.3 ms), JPEG decode, most JPEG encodes at quality 75, and the DataGrid, DirtyRegion and
   OpacityLayers UI frames.
@@ -119,23 +121,32 @@ gives SDM's time divided by SkiaSharp's, as the geometric mean of the cases and 
 
 Reports: `reports/ios-net11/` (the second Mac's have `-rerun` in their names).
 
+## SkiaSharp on x64
+SkiaSharp 4 draws with SSE2 only on x64 until the application calls `SKGraphics.Init()`. The benchmarks did not call it
+before December 30, 2026, so the x64 reports measured before that show SkiaSharp too slow: the earlier Windows and Linux x64 UI frame rounds,
+the Direct2D, Impeller, VROOOM and ProGPU reports for x64, and perhaps the Android reports (an x86_64 emulator without AVX2). They have not been measured again,
+except where they say so. ARM64 (Linux, macOS, iOS) is not affected: on an Apple M1 the call changes nothing.
+
+What it changes depends on the case. With SkiaSharp 4.154.0 on one x64 machine, a hatch pattern became 3x and a gradient 1.7x as fast; curves and
+outlines gained nothing.
+
 ## UI frames (UiFrame suite)
 One complete UI frame per operation, in ms (fps = 1000 / ms).
 
 | Case | Windows: SDM | GDI+ | SkiaSharp | Linux x64: SDM | SkiaSharp | ARM64: SDM | SkiaSharp | macOS: SDM | SkiaSharp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WindowFrame 1080p | 4.3 | 11.7 | 5.5 | 2.1 | 10.2 | 4.0 | 3.8 | 3.3 | 3.6 |
-| WindowFrame 4K | 9.6 | 35.0 | 17.9 | 4.6 | 34.3 | 7.5 | 11.2 | 10.4 | 14.7 |
-| WindowFrameZoom 2.0 | 11.0 | 40.6 | 20.8 | 5.2 | 38.0 | 8.9 | 12.8 | 10.2 | 17.1 |
-| OpacityLayers | 9.9 | 60.4 | 16.8 | 3.5 | 32.0 | 12.6 | 14.7 | 9.0 | 6.7 |
-| Effects | 7.4 | 41.3 | 9.5 | 3.6 | 10.0 | 6.0 | 17.9 | 8.1 | 15.3 |
-| DirtyRegion | 0.29 | 0.54 | 0.23 | 0.16 | 0.32 | 0.25 | 0.15 | 0.35 | 0.11 |
-| DataGrid | 6.7 | 12.3 | 4.1 | 3.5 | 4.3 | 5.6 | 3.1 | 6.0 | 2.1 |
-| AnimationTick | 4.3 | 11.8 | 5.8 | 2.2 | 10.6 | 4.3 | 3.9 | 3.7 | 3.8 |
+| WindowFrame 1080p | 3.2 | 9.8 | 2.6 | 4.5 | 13.0 | 4.0 | 3.8 | 3.3 | 3.6 |
+| WindowFrame 4K | 6.0 | 30.4 | 7.3 | 9.3 | 44.6 | 7.5 | 11.2 | 10.4 | 14.7 |
+| WindowFrameZoom 2.0 | 6.7 | 34.1 | 8.6 | 10.5 | 49.2 | 8.9 | 12.8 | 10.2 | 17.1 |
+| OpacityLayers | 5.9 | 48.9 | 6.5 | 8.5 | 39.0 | 12.6 | 14.7 | 9.0 | 6.7 |
+| Effects | 4.9 | 35.0 | 6.2 | 6.5 | 15.5 | 6.0 | 17.9 | 8.1 | 15.3 |
+| DirtyRegion | 0.22 | 0.40 | 0.13 | 0.26 | 0.46 | 0.25 | 0.15 | 0.35 | 0.11 |
+| DataGrid | 5.0 | 10.0 | 2.8 | 6.5 | 9.0 | 5.6 | 3.1 | 6.0 | 2.1 |
+| AnimationTick | 3.3 | 10.1 | 2.9 | 4.6 | 14.3 | 4.3 | 3.9 | 3.7 | 3.8 |
 
-- **Windows:** SDM is faster than GDI+ in every UI frame, by 1.8-6x. Against SkiaSharp it is faster in the window,
-  zoom, layer, effects and animation frames, and slower in DataGrid (6.7 vs 4.1 ms) and DirtyRegion.
-- **Linux x64:** SDM is faster than SkiaSharp in every UI frame, by 1.2x (DataGrid) to 9x (OpacityLayers).
+- **Windows:** SDM is faster than GDI+ in every UI frame, by 1.8-8.3x. Against SkiaSharp it is faster in the 4K, zoomed,
+  layer and effects frames, and slower at 1080p (3.2 vs 2.6 ms), in AnimationTick, DataGrid and DirtyRegion.
+- **Linux x64:** SDM is faster than SkiaSharp in every UI frame, by 1.4x (DataGrid) to 4.8x (4K).
 - **ARM64 and macOS:** SDM is faster in Effects and in the 4K and zoomed frames, and about even at 1080p and in
   AnimationTick. SkiaSharp leads in DataGrid and DirtyRegion on both, and in OpacityLayers on macOS.
 
@@ -144,19 +155,19 @@ Frames per second with 1 → 2 → 16 workers (each worker draws its own frame; 
 
 | fps, 1 → 2 → 16 workers | SDM | GDI+ | SkiaSharp |
 |---|---:|---:|---:|
-| WindowFrame, Windows | 222 → 388 → 404 | 84 → 65 → 63 | 174 → 312 → 132 |
-| DataGrid, Windows | 137 → 248 → 294 | 78 → 50 → 48 | 230 → 309 → 39 |
-| WindowFrame, Linux x64 | 466 → 874 → 783 | | 97 → 194 → 287 |
+| WindowFrame, Windows | 306 → 589 → 562 | 102 → 89 → 83 | 376 → 694 → 224 |
+| DataGrid, Windows | 199 → 371 → 397 | 100 → 73 → 68 | 325 → 505 → 59 |
+| WindowFrame, Linux x64 | 216 → 422 → 384 | | 73 → 143 → 213 |
 | WindowFrame, Linux ARM64 | 243 → 473 → 834 | | 259 → 493 → 881 |
 | WindowFrame, macOS | 317 → 365 → 453 | | 208 → 373 → 250 |
 | DataGrid, macOS | 133 → 342 → 323 | | 546 → 216 → 102 |
 
 - **GDI+** loses throughput as soon as a second thread draws and never recovers (a process-wide lock).
-- **SkiaSharp's** text-heavy DataGrid collapses with several threads on Windows (309 → 39 fps) and macOS
+- **SkiaSharp's** text-heavy DataGrid collapses with several threads on Windows (325 → 59 fps) and macOS
   (546 → 102 fps); SDM keeps its speed on every platform.
 
 ## Caveats
-- **The runners changed.** The December 20 and 26 rounds ran on 3-4 core runners (earlier rounds: 2 cores) and on
+- **The runners changed.** The December rounds ran on 3-4 core runners (earlier rounds: 2 cores) and on
   different CPUs, so compare their ratios, not their times, with earlier rounds.
 - **macOS runs on a virtual machine** (3 cores of an M1), and its resize timings vary between runs.
 - **Android ran on an x86_64 emulator,** because GitHub-hosted runners can't run ARM64 Android. Real ARM64 devices
