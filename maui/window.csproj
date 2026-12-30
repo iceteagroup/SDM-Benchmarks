@@ -6,6 +6,6 @@
   </PropertyGroup>
   <Import Project="../MauiNt.Sample.props" />
   <ItemGroup>
-    <Reference Include="$(SdmGpu)" />
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmGpuVersion)" />
   </ItemGroup>
 </Project>

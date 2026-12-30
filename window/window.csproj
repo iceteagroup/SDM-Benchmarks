@@ -8,6 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/System.Windows.Forms/System.Windows.Forms.csproj" />
     <ProjectReference Include="../../src/System.Windows.Forms.Mac/System.Windows.Forms.Mac.csproj" />
-    <Reference Include="../../../sdm/Gpu/bin/Release/net8.0/System.Drawing.Managed.Gpu.dll" />
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmGpuVersion)" />
   </ItemGroup>
 </Project>

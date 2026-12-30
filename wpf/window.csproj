@@ -8,7 +8,7 @@
   </PropertyGroup>
   <Import Project="$(WpfNtRoot)eng/WPF-NT/WpfNtApp.targets" />
   <ItemGroup>
-    <Reference Include="$(SdmGpu)" />
+    <PackageReference Include="IceTeaGroup.SystemDrawing-NT.Gpu" Version="$(SdmGpuVersion)" />
     <PackageReference Update="IceTeaGroup.SystemDrawing-NT" ExcludeAssets="none" />
   </ItemGroup>
   <!-- System.Drawing is SDM's here. -->
