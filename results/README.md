@@ -124,10 +124,10 @@ Reports: `reports/ios-net11/` (the second Mac's have `-rerun` in their names).
 ## SkiaSharp on x64
 SkiaSharp 4 draws with SSE2 only on x64 until the application calls `SKGraphics.Init()`. The benchmarks did not call it
 before December 30, 2026, so the x64 reports measured before that show SkiaSharp too slow: the earlier Windows and Linux x64 UI frame rounds,
-the Direct2D, Impeller, VROOOM and ProGPU reports for x64, and perhaps the Android reports (an x86_64 emulator without AVX2). They have not been measured again,
-except where they say so. ARM64 (Linux, macOS, iOS) is not affected: on an Apple M1 the call changes nothing.
+the Direct2D, Impeller, VROOOM and ProGPU reports for x64, and perhaps the Android reports (an x86_64 emulator without AVX2). Of these only the
+[Windows PC report](reports/progpu/windows-gpu-ec64e05/report.md) has new SkiaSharp numbers: SDM is faster in 84 of 95 tests there, not in 94. ARM64 (Linux, macOS, iOS) is not affected: on an Apple M1 the call changes nothing.
 
-What it changes depends on the case. With SkiaSharp 4.154.0 on one x64 machine, a hatch pattern became 3x and a gradient 1.7x as fast; curves and
+What it changes depends on the case. On the Windows PC, window frames and opacity layers became up to 2x as fast. With SkiaSharp 4.154.0 on one Linux x64 machine, a hatch pattern became 3x and a gradient 1.7x as fast; curves and
 outlines gained nothing.
 
 ## UI frames (UiFrame suite)
