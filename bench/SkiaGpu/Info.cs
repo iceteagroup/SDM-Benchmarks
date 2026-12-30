@@ -18,10 +18,11 @@ namespace DrawingBenchmarks;
 /// </summary>
 public static class Setup
 {
-	/// <summary>Nothing to set: Skia records on the calling thread.</summary>
-	public static void SingleThreaded()
-	{
-	}
+	/// <summary>
+	/// Skia records on the calling thread. SKGraphics.Init lets its CPU part (glyphs, paths, image codecs) use the vector
+	/// instructions of the processor.
+	/// </summary>
+	public static void SingleThreaded() => SKGraphics.Init();
 }
 
 /// <summary>

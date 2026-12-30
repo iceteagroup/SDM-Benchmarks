@@ -16,6 +16,7 @@ public static class HostInit
 	/// <returns>The SkiaSharp and native Skia versions.</returns>
 	public static string Init(string fontFile)
 	{
+		SKGraphics.Init();   // Without it SkiaSharp 4 draws with SSE2 only on x64, as on the emulator.
 		using var typeface = SKTypeface.FromFile(fontFile);
 		return $"SkiaSharp {typeof(SKBitmap).Assembly.GetName().Version} (native {SkiaSharpVersion.Native}); typeface {typeface?.FamilyName ?? "NOT LOADED"} from {fontFile}";
 	}

@@ -16,7 +16,42 @@ run:      December 28, 2026, 08:26 to 09:08 EST, one suite at a time
 
 **This SDM is an unreleased build** (4.2.1-win.1, built locally from commit ec64e05). No package on nuget.org has this version.
 
-## Result
+**The SkiaSharp (CPU) numbers of December 28 are too slow.** They were measured without `SKGraphics.Init()`, and SkiaSharp 4 draws with SSE2 only on x64
+until that call. With it, SDM is faster in **84 of 95** tests, not 94: see [SkiaSharp measured again](#skiasharp-measured-again-december-30-2026). The tables
+below still show the December 28 numbers.
+
+## SkiaSharp measured again, December 30, 2026
+
+The same PC, runtime (.NET 11.0.0), inputs, suites and order, with SkiaSharp on the CPU alone. SDM's times are those of December 28, as rounded in this report, so
+both sides come from different days. Without the call, 94 of 95 tests repeated the December 28 times within 10%.
+
+| SDM on the CPU against SkiaSharp (CPU) | Tests | SDM faster | more than 5% faster | within 5% | more than 5% slower |
+|---|---:|---:|---:|---:|---:|
+| 4.154.0 without the call | 95 | 94 | 94 | 0 | 1 |
+| **4.154.0 with the call** | 95 | **84** | 82 | 5 | 8 |
+| 4.154.0 with the call, without the 7 tests below | 88 | **78** | 76 | 5 | 7 |
+| 4.154.0 with the call, without the 6 Effects tests | 89 | **78** | 76 | 5 | 8 |
+| 3.119.1, an older version, with the call | 95 | **81** | 77 | 6 | 12 |
+
+The call makes window frames and opacity layers up to 2x as fast. JPEG, LoadResizeSave and MapRender do not change. The tests where SkiaSharp 4.154.0 now leads:
+
+| Test | SDM | SkiaSharp, Dec 28 | SkiaSharp with the call | SDM / SkiaSharp |
+|---|---:|---:|---:|---:|
+| DrawShapes FillPathGradientBrush (a substitute in SkiaSharp) | 2.72 ms | 2.16 ms | 0.96 ms | 2.83 |
+| Throughput, 4 workers, OpacityLayers | 14.6 ms | 22.0 ms | 13.8 ms | 1.06 |
+| Throughput, 8 workers, OpacityLayers | 28.6 ms | 36.5 ms | 24.1 ms | 1.19 |
+| Throughput, 16 workers, OpacityLayers | 60.6 ms | 69.6 ms | 47.3 ms | 1.28 |
+| Throughput, 4 workers, WindowFrame4K | 27.4 ms | 38.1 ms | 26.1 ms | 1.05 |
+| Throughput, 8 workers, WindowFrame4K | 54.2 ms | 66.8 ms | 47.0 ms | 1.15 |
+| Throughput, 16 workers, WindowFrame4K | 110.8 ms | 140.2 ms | 107.5 ms | 1.03 |
+| Throughput, 2 workers, WindowFrameZoom2 | 15.5 ms | 26.6 ms | 15.0 ms | 1.03 |
+| Throughput, 4 workers, WindowFrameZoom2 | 29.9 ms | 39.8 ms | 26.2 ms | 1.14 |
+| Throughput, 8 workers, WindowFrameZoom2 | 62.0 ms | 79.2 ms | 51.7 ms | 1.20 |
+| Throughput, 16 workers, WindowFrameZoom2 | 127.0 ms | 154.0 ms | 118.6 ms | 1.07 |
+
+SkiaSharp on the GPU was measured again with the call too. The totals hardly move (SDM faster in 27 of 69 when the frame stays on the GPU, and in 63 of 69 with readback).
+
+## Result, December 28
 
 | SDM on the CPU against | Tests | SDM faster | more than 5% faster | within 5% | more than 5% slower |
 |---|---:|---:|---:|---:|---:|
