@@ -16,10 +16,12 @@ public static class Setup
 {
 	/// <summary>
 	/// NetVips: concurrency 1, operation cache off. Magick.NET: one thread. SkiaSharp and MagicScaler draw on the
-	/// calling thread.
+	/// calling thread. SkiaSharp 4 uses the vector instructions of an x64 processor beyond SSE2 only after
+	/// <see cref="SKGraphics.Init"/>.
 	/// </summary>
 	public static void SingleThreaded()
 	{
+		SKGraphics.Init();
 		string vips;
 		try
 		{
