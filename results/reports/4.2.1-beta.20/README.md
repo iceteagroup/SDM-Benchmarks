@@ -45,3 +45,6 @@ SDM (`GpuMode.Full`) and SkiaSharp 4.159.0 both draw whole 1920 x 1080 frames on
 
 Equal means within 5%. SDM leads mostly in the heavy scenes, SkiaSharp in the light ones. SkiaSharp's GPU times vary more between runs than the others.
 The four demos made of custom shaders are left out, because SDM has none. The Linux machine has no graphics card.
+
+**On the CPU, SDM is slow in these demos.** Filling a whole window with a `PathGradientBrush` made from an ellipse takes SDM about 180 ms there, so on the PC 10 of the 15 demos needed 163 to 656 ms
+per frame. The 95 tests have only a small path gradient and don't show this.

@@ -86,7 +86,7 @@ Median over 5 rounds of the median frame time of each round, ms. The frame stays
 
 SDM is faster in 7, within 5% in 1 and slower in 7. SDM leads mostly in the heavy scenes, SkiaSharp in the light ones. The four demos made of custom shaders are left out: SDM has none.
 
-The CPU times of the demos are not reported. The test program draws radial and sweep gradients over the whole window with `PathGradientBrush`, which is slow on the CPU (183 ms for one such gradient on a 4-core Linux machine). They would mostly show that one brush.
+The demos were also run with SDM on the CPU. Those times are not in the table, because one weakness of SDM decides them: filling the whole window with a `PathGradientBrush` made from an ellipse takes SDM about 180 ms on the CPU (a linear gradient: 1.3 ms, both on a 4-core Linux machine). With it, SDM needed 163 to 656 ms per frame in 10 of the 15 demos on this PC and was slower than SkiaSharp on the CPU in 11 of 15.
 
 ## C. SDM on the CPU against libraries on the GPU
 
