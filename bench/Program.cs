@@ -29,7 +29,7 @@ namespace DrawingBenchmarks;
 /// DrawingBenchmarks wpf-info                                                  (wpf flavour) print the WPF runtime and rendering tier
 /// DrawingBenchmarks wpf-window --out dir [--cases a,b] [--modes hardware,software,sdm] [--frames 300] [--warmup 60] [--capture dir]
 ///                                                                             (wpf flavour) on-screen frame times in a real WPF window
-/// The sdmgpu flavour also takes --gpu off (run, check): SDM without its GPU package's acceleration.
+/// The sdmgpu flavour also takes --gpu off (run, check): SDM without its GPU package's acceleration, and --gpu full: whole pictures on the GPU.
 /// </code>
 /// </summary>
 public static class Program
@@ -73,6 +73,7 @@ public static class Program
 				SdmGpuInfo.Start(opts.GetValueOrDefault("gpu"));
 				BenchConfig.JobId = "Bench-SDM-" + SdmGpuInfo.Kind;
 				BenchConfig.Diagnoser = SdmGpuInfo.Usage;
+				BenchConfig.CaseFilter = bc => SdmGpuInfo.Applies(bc.Descriptor.WorkloadMethod.Name);
 				Console.WriteLine("SDM: " + SdmGpuInfo.Describe());
 #endif
 				var bdnArgs = new List<string>();

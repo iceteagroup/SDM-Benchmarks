@@ -71,11 +71,13 @@ $runners = @(
   @{ Target = 'gdiplus'; Label = 'GDI+'; Tfm = 'net8.0'; Filter = '*.{0}.*' },
   @{ Target = 'progpu'; Label = 'ProGPU'; Tfm = 'net10.0'; Filter = '*.{0}.*' },
   @{ Target = 'comparators'; Label = 'Comparators'; Tfm = 'net8.0'; Filter = '*.{0}.SkiaSharp*' },
-  @{ Target = 'skiagpu'; Label = 'SkiaSharp GPU'; Tfm = 'net10.0'; Filter = '*.{0}.*'; Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LargeImages', 'Throughput') }
+  @{ Target = 'skiagpu'; Label = 'SkiaSharp GPU'; Tfm = 'net10.0'; Filter = '*.{0}.*'; Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LargeImages', 'Throughput') },
+  # Whole pictures on the GPU.
+  @{ Target = 'sdmgpu'; Label = 'SDM Full'; Tfm = 'net8.0'; Filter = '*.{0}.*'; Options = @('--gpu', 'full'); Suites = @('FillPolygon', 'DrawText', 'DrawShapes', 'MapRender', 'UiFrame', 'Processing', 'LargeImages', 'Throughput') }
 )
 foreach ($r in $runners) {
   $r.Dll = Join-Path $root "bench\bin\$($r.Target)\Release\$($r.Tfm)\DrawingBenchmarks.dll"
-  if ($r.Label -eq 'SDM GPU') { continue }
+  if ($r.Label -in 'SDM GPU', 'SDM Full') { continue }
   Write-Host "Building the $($r.Target) runner"
   & dotnet build bench/System.Drawing.Benchmarks.csproj -c Release "-p:BenchTarget=$($r.Target)" --nologo -v q
   if ($LASTEXITCODE -ne 0) { Fail "The $($r.Target) build failed." }

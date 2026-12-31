@@ -87,6 +87,10 @@ public class UiFrame : SdCanvasBenchmark
 	/// <summary>The same operation, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
 	[Benchmark]
 	public void ProGPU_Readback() => Sd.WithReadback(this.SystemDrawing);
+#elif BENCH_SDM_GPU
+	/// <summary>The same operation with GpuMode.Full, completed by reading the pixels back into memory (<see cref="Sd.Finish"/>).</summary>
+	[Benchmark]
+	public void SDM_Full_Readback() => Sd.WithReadback(this.SystemDrawing);
 #endif
 }
 #endif

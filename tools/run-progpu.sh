@@ -51,6 +51,8 @@ for s in $SUITES; do
   run sdmgpu "SDM new" "$s" "*.$s.*" --gpu off
   # The suites with operations that SDM's GPU package can take over.
   case $s in UiFrame|Processing|LargeImages|LoadResizeSave|Throughput) run sdmgpu "SDM GPU" "$s" "*.$s.*" --gpu auto ;; esac
+  # Whole pictures on the GPU; needs a GPU (it stops on a software driver).
+  case $s in LoadResizeSave|JpegDecode|JpegEncode) ;; *) run sdmgpu "SDM Full" "$s" "*.$s.*" --gpu full ;; esac
   run progpu "ProGPU" "$s" "*.$s.*"
   run comparators "Comparators" "$s" "*.$s.SkiaSharp*"
   case $s in LoadResizeSave|JpegDecode|JpegEncode) ;; *) run skiagpu "SkiaSharp GPU" "$s" "*.$s.*" ;; esac
