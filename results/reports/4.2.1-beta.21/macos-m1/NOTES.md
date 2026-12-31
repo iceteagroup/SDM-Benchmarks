@@ -1,0 +1,14 @@
+# Notes on this run (December 31, 2026, Mac mini, Apple M1)
+
+- **Hardware:** Mac mini (Macmini9,1), Apple M1, 8 CPU cores (4 performance, 4 efficiency), 8-core GPU, 16 GB memory, macOS 27.2.1 (26B131). The Metal driver is part of macOS. .NET 10.0.5 for every engine.
+- **SDM is the released build:** IceTeaGroup.SystemDrawing-NT and .Gpu 4.2.1-beta.21 (commit 7913739) from nuget.org. SDM-Benchmarks is at 0393577, with its benchmarks unchanged.
+- **Times (EST):** SkiaSharp, SkiaSharp GPU, ProGPU, Magick.NET and NetVips 12:04:27 to 12:27:33; SDM 12:28:57 to 12:36:31; repeats of all of them 12:36:31 to 12:56:00.
+- **Order:** the packages of SDM appeared on nuget.org while the other libraries were being measured, so SDM's first run came after theirs, not between them. In the repeats the engines ran one right after the other in each suite.
+- **SDM's whole-picture mode was not measured.** `GpuMode.Full` does not start on Metal in this version: a shader has a field named `half`, which is a type in Metal, so it does not compile. "SDM Full" ended with that error in all 8 suites and in the repeats. The 15 demos were not run, because SDM would have drawn them on the CPU.
+- **Everything was measured anew,** one suite and one engine at a time. The suites are those of tools/run-progpu.sh, started by a script of our own because that one reads /proc/cpuinfo. Magick.NET and NetVips were added. The script's last step, saving pictures to compare by eye, was not run.
+- **Repeats:** 31 cases ran twice more on every engine, the last time with the engines in reverse order. The report uses the median of the three runs for every library. Repeated were cases with SDM / SkiaSharp between 0.92 and 1.09 on the CPU in the first run, cases with a standard error above 3% (CPU) or 5% (GPU), and all of Processing and LargeImages.
+- **The Mac was idle.** There was no keyboard or mouse input from about 23 hours before the start until the end. No build, backup or update ran during a measurement; SDM was built between the two parts of the first run.
+- **Background work:** Photos analysis used about 57 s of CPU time over the 52 minutes, some 37 s of it between about 12:54 and 12:55:30, during the third run of Processing and DrawText. The median of three runs limits the effect. The Claude desktop app and its session, which started the run, used about 8 s.
+- **The least stable values** (slowest / fastest of the three runs): SkiaSharp GPU up to 43% (DrawText Decorated), SDM CPU 36% in Processing Resize (2.05 to 2.79 ms) and 25 to 28% in JpegEncode ycck.jpg. Cases outside the repeats were measured once.
+- **"SDM GPU" is Auto mode,** and it does start on Metal. LargeImages Rotate-4K ran on the GPU, and Throughput Effects with 8 workers sent about 8 in 100 operations to it. Everything else ran on the CPU, so its differences from "SDM new" are measurement variation.
+- **MagicScaler failed,** because its JPEG codec has no macOS build.
