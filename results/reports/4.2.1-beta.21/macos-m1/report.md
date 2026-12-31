@@ -1,4 +1,4 @@
-# SDM 4.2.1-beta.21 on macOS ARM64 (Mac mini, Apple M1), December 31, 2026
+# SDM 4.2.1-beta.21 (CPU) and 4.2.1-beta.22 (graphics card) on macOS ARM64 (Mac mini, Apple M1), December 31, 2026
 
 ```
 sdm:      IceTeaGroup.SystemDrawing-NT and .Gpu 4.2.1-beta.21+79137395664598b9e1e440639a9838fe2d4b05f7, released packages from nuget.org; SDM new = GPU off, SDM GPU = GPU on Auto; Ready: Apple M1 (Metal). Faster here than the CPU: bicubic rotation from 0.39 megapixels.
@@ -10,16 +10,18 @@ runtime:  .NET 10.0.5 (every engine)
 os:       macOS 27.2.1 (26B131), Arm64
 commit:   0393577f63ff81875537c74a166d593c2dd8d568 (SDM-Benchmarks)
 time:     2026-12-31 EST: other libraries 12:04:27 to 12:27:33, SDM 12:28:57 to 12:36:31, repeats of all 12:36:31 to 12:56:00
+
+part B:   IceTeaGroup.SystemDrawing-NT and .Gpu 4.2.1-beta.22+41471bda49371224ad6643bb97637a452a7c5f6e from nuget.org, GpuMode.Full; demos with SkiaSharp 4.159.0; 14:01:33 to 14:50:59
 ```
 
 Time ratios in sections A to C are SDM / other: below 1, SDM is faster. NOTES.md has the conditions.
 
-- **A. On the CPU:** 95 tests. SDM and SkiaSharp both draw on the processor.
-- **B. On the graphics card:** not measured with this version, see below.
+- **A. On the CPU:** 95 tests on SDM 4.2.1-beta.21. SDM and SkiaSharp both draw on the processor.
+- **B. On the graphics card:** 15 demos and 72 drawing tests on SDM 4.2.1-beta.22. SDM, SkiaSharp and ProGPU all draw whole pictures on the GPU.
 
 Section C compares SDM on the CPU with libraries on the GPU, for those who want it.
 
-## A. On the CPU
+## A. On the CPU (SDM 4.2.1-beta.21)
 
 | SDM on the CPU against | Tests | SDM faster | more than 5% faster | within 5% | more than 5% slower |
 |---|---:|---:|---:|---:|---:|
@@ -48,11 +50,188 @@ The 7 tests where SkiaSharp draws something different: DrawShapes FillPathGradie
 | UiFrame Case=DataGrid | 1.538 ms | 1.457 ms | 1.06 |
 | UiFrame Case=DirtyRegion | 0.098 ms | 0.094 ms | 1.05 |
 
-## B. On the graphics card
+## B. On the graphics card (SDM 4.2.1-beta.22)
 
-Not measured. SDM's whole-picture mode (`GpuMode.Full`) does not start on Metal in 4.2.1-beta.21: one of its shaders does not compile there, and SDM falls back to the CPU. So there are no results for "SDM Full" and the 15 demos.
+4.2.1-beta.21 could not draw whole pictures on a Mac's GPU: one of its shaders did not compile on Metal. 4.2.1-beta.22 is beta.21 with that fixed, so this part, and only this part, uses beta.22. SkiaSharp GPU and ProGPU were measured again next to it.
 
-## C. SDM on the CPU against libraries on the GPU
+### B1. 15 animated demos
+
+Milliseconds per frame, 1920 x 1080: the median of 5 rounds of each round's median (180 measured frames after 60 to warm up), every other round in reverse order. SDM 4.2.1-beta.22 and SkiaSharp 4.159.0. SDM GPU is `GpuMode.Full`, SDM CPU is `GpuMode.Off`. Both GPU engines leave the frame on the GPU, and the time ends when the GPU has finished it. For SDM that wait includes a second small GPU operation (see NOTES.md). Ratios below 1 mean SDM is faster.
+
+- **On the GPU:** SDM is more than 5% faster in 4 of the 15 demos, within 5% in 2 and more than 5% slower in 9.
+- **On the CPU:** SDM is more than 5% faster in 13, within 5% in 0 and more than 5% slower in 2.
+
+| Demo | SkiaSharp CPU | SDM CPU | SkiaSharp GPU | SDM GPU | SDM GPU / SkiaSharp GPU | SDM CPU / SkiaSharp CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| AuroraFireworks | 34.32 | 12.02 | 4.18 | 4.82 | 1.15 | 0.35 |
+| SkiaBreakout | 11.66 | 6.78 | 1.75 | 2.91 | 1.66 | 0.58 |
+| NeonWaveform | 59.65 | 37.06 | 69.17 | 9.23 | 0.13 | 0.62 |
+| FlowField | 7.33 | 4.69 | 6.11 | 2.27 | 0.37 | 0.64 |
+| SkiaFlap | 8.27 | 1.48 | 1.14 | 1.86 | 1.63 | 0.18 |
+| HyperWarp | 28.72 | 13.67 | 3.62 | 3.64 | 1.01 | 0.48 |
+| KaleidoPaint | 13.84 | 7.96 | 11.44 | 7.15 | 0.63 | 0.58 |
+| SkiaTris | 9.79 | 7.47 | 0.95 | 3.22 | 3.39 | 0.76 |
+| SpiroHarmonograph | 49.10 | 23.82 | 9.98 | 10.10 | 1.01 | 0.49 |
+| Skia2048 | 7.52 | 4.58 | 0.95 | 2.10 | 2.21 | 0.61 |
+| SkiaSnake | 9.96 | 5.77 | 0.81 | 2.53 | 3.12 | 0.58 |
+| LifeBloom | 29.85 | 19.00 | 5.91 | 7.75 | 1.31 | 0.64 |
+| SkiaPong | 3.32 | 3.65 | 1.22 | 2.15 | 1.76 | 1.10 |
+| GravityWells | 10.52 | 4.81 | 1.02 | 2.09 | 2.05 | 0.46 |
+| SkiaAsteroids | 3.86 | 4.20 | 3.67 | 2.36 | 0.64 | 1.09 |
+
+### B2. The drawing tests, whole pictures on the GPU
+
+"SDM Full" is `GpuMode.Full`. In "stays on the GPU" the time ends when the GPU has finished; "copied back" adds the copy of the pixels into memory. SDM has no call that only waits for the GPU, so its "stays on the GPU" time includes a second small GPU operation, which the other two don't have.
+
+In some tests SDM keeps the picture in memory and draws it on the CPU even in this mode. Those rows are marked, and the counts are given with and without them.
+
+| SDM Full against | Tests | SDM faster | more than 5% faster | within 5% | more than 5% slower |
+|---|---:|---:|---:|---:|---:|
+| SkiaSharp GPU, picture stays on the GPU | 69 | **11** | 9 | 2 | 58 |
+| SkiaSharp GPU, picture stays on the GPU, only tests SDM drew on the GPU | 67 | **10** | 8 | 2 | 57 |
+| SkiaSharp GPU, picture copied back | 69 | **21** | 18 | 3 | 48 |
+| SkiaSharp GPU, picture copied back, only tests SDM drew on the GPU | 59 | **15** | 12 | 3 | 44 |
+| ProGPU, picture stays on the GPU | 68 | **63** | 63 | 0 | 5 |
+| ProGPU, picture stays on the GPU, only tests SDM drew on the GPU | 63 | **58** | 58 | 0 | 5 |
+| ProGPU, picture copied back | 68 | **64** | 64 | 1 | 3 |
+| ProGPU, picture copied back, only tests SDM drew on the GPU | 57 | **53** | 53 | 1 | 3 |
+
+#### Where SDM Full is not faster than SkiaSharp GPU, picture stays on the GPU (58)
+
+| Test | SDM Full, ms | Other, ms | SDM / other | |
+|---|---:|---:|---:|---|
+| Processing Resize | 10.3 | 0.752 | 13.64 |  |
+| Processing Rotate | 7.722 | 0.777 | 9.93 |  |
+| Processing Skew | 7.203 | 0.886 | 8.13 |  |
+| LargeImages Rotate-4K | 17.8 | 2.284 | 7.80 |  |
+| LargeImages Enlarge-4K | 15.3 | 2.209 | 6.90 |  |
+| LargeImages Blur-4K | 15.3 | 2.406 | 6.34 |  |
+| LargeImages Shadow-4K | 18.2 | 3.204 | 5.67 |  |
+| DrawShapes FillPathGradientBrush | 2.948 | 0.606 | 4.87 |  |
+| Throughput 16, Effects | 135.2 | 31.8 | 4.26 |  |
+| Throughput 4, Effects | 35.8 | 9.726 | 3.68 |  |
+| Throughput 2, Effects | 18.3 | 4.999 | 3.67 |  |
+| Throughput 8, Effects | 69.2 | 19.7 | 3.52 |  |
+| LargeImages Rotate-1080p | 4.786 | 1.387 | 3.45 |  |
+| LargeImages Shadow-1080p | 4.958 | 1.515 | 3.27 |  |
+| DrawText Outlined | 16.1 | 5.036 | 3.19 |  |
+| LargeImages Enlarge-1080p | 4.158 | 1.393 | 2.98 |  |
+| Throughput 1, Effects | 9.414 | 3.175 | 2.97 |  |
+| Throughput 16, WindowFrameZoom2 | 82.8 | 29.9 | 2.77 |  |
+| LargeImages Blur-1080p | 4.125 | 1.497 | 2.76 |  |
+| UiFrame Effects | 8.917 | 3.258 | 2.74 |  |
+| Throughput 4, WindowFrameZoom2 | 25.6 | 9.774 | 2.62 |  |
+| Throughput 4, DrawScene | 10.3 | 4.009 | 2.57 |  |
+| FillPolygon all-states | 8.758 | 3.412 | 2.57 | SDM kept the picture in memory |
+| Throughput 2, WindowFrameZoom2 | 12.9 | 5.053 | 2.55 |  |
+| Throughput 8, WindowFrameZoom2 | 44.5 | 17.9 | 2.48 |  |
+| DrawShapes EllipseStressTest | 4.297 | 1.789 | 2.40 |  |
+| Throughput 4, OpacityLayers | 28.2 | 13.0 | 2.17 |  |
+| UiFrame WindowFrameZoom-2.0 | 6.419 | 2.980 | 2.15 |  |
+| Throughput 8, OpacityLayers | 52.7 | 25.4 | 2.07 |  |
+| Throughput 16, WindowFrame4K | 57.0 | 28.0 | 2.04 |  |
+| Throughput 16, OpacityLayers | 100.4 | 50.9 | 1.97 |  |
+| FillPolygon utah | 1.147 | 0.595 | 1.93 |  |
+| Throughput 1, WindowFrameZoom2 | 6.548 | 3.397 | 1.93 |  |
+| Throughput 8, WindowFrame | 20.2 | 10.6 | 1.91 |  |
+| Throughput 16, WindowFrame | 39.3 | 20.8 | 1.89 |  |
+| Throughput 2, WindowFrame | 5.270 | 2.811 | 1.88 |  |
+| Throughput 4, WindowFrame | 10.4 | 5.874 | 1.77 |  |
+| Throughput 4, WindowFrame4K | 15.1 | 8.651 | 1.75 |  |
+| Throughput 2, DrawScene | 5.158 | 2.972 | 1.74 |  |
+| UiFrame WindowFrameZoom-1.5 | 4.271 | 2.532 | 1.69 |  |
+| Throughput 2, WindowFrame4K | 7.503 | 4.466 | 1.68 |  |
+| Throughput 8, WindowFrame4K | 26.4 | 15.7 | 1.68 |  |
+| FillPolygon mississippi | 0.988 | 0.611 | 1.62 |  |
+| UiFrame WindowFrameZoom-1.25 | 3.406 | 2.386 | 1.43 |  |
+| Throughput 2, OpacityLayers | 14.5 | 10.2 | 1.42 |  |
+| DrawShapes FillWithPattern | 0.976 | 0.714 | 1.37 |  |
+| UiFrame AnimationTick | 2.704 | 2.085 | 1.30 |  |
+| MapRender | 11.2 | 8.796 | 1.27 |  |
+| UiFrame WindowFrame-4K | 3.640 | 3.075 | 1.18 |  |
+| Throughput 1, DataGrid | 2.555 | 2.168 | 1.18 |  |
+| Throughput 1, WindowFrame4K | 3.661 | 3.113 | 1.18 |  |
+| UiFrame WindowFrame-1080p | 2.601 | 2.238 | 1.16 |  |
+| Throughput 1, WindowFrame | 2.699 | 2.364 | 1.14 |  |
+| UiFrame DirtyRegion | 0.702 | 0.619 | 1.13 |  |
+| UiFrame OpacityLayers | 6.857 | 6.136 | 1.12 |  |
+| Throughput 1, DrawScene | 2.563 | 2.296 | 1.12 |  |
+| Throughput 1, OpacityLayers | 6.871 | 6.175 | 1.11 |  |
+| UiFrame DataGrid | 2.526 | 2.324 | 1.09 |  |
+
+#### Where SDM Full is not faster than SkiaSharp GPU, picture copied back (48)
+
+| Test | SDM Full, ms | Other, ms | SDM / other | |
+|---|---:|---:|---:|---|
+| Processing Resize | 10.8 | 0.949 | 11.40 |  |
+| Throughput 16, Effects | 119.9 | 36.1 | 3.33 |  |
+| Throughput 8, Effects | 62.1 | 19.5 | 3.19 |  |
+| LargeImages Blur-4K | 18.4 | 6.323 | 2.90 | SDM kept the picture in memory |
+| LargeImages Shadow-4K | 19.9 | 7.012 | 2.83 |  |
+| Throughput 2, Effects | 15.7 | 5.862 | 2.69 |  |
+| Throughput 4, DrawScene | 10.5 | 4.023 | 2.61 |  |
+| LargeImages Rotate-4K | 20.7 | 8.121 | 2.55 |  |
+| Throughput 1, Effects | 8.551 | 3.408 | 2.51 |  |
+| Processing Skew | 8.793 | 3.508 | 2.51 |  |
+| Throughput 4, Effects | 31.2 | 13.1 | 2.38 |  |
+| Processing Rotate | 9.689 | 4.152 | 2.33 |  |
+| Throughput 8, OpacityLayers | 60.4 | 25.9 | 2.33 |  |
+| LargeImages Enlarge-4K | 18.2 | 8.469 | 2.14 |  |
+| UiFrame Effects | 8.268 | 3.865 | 2.14 |  |
+| Throughput 16, OpacityLayers | 113.1 | 55.5 | 2.04 |  |
+| Throughput 4, OpacityLayers | 31.4 | 15.6 | 2.02 |  |
+| LargeImages Shadow-1080p | 5.484 | 2.856 | 1.92 |  |
+| Throughput 8, WindowFrameZoom2 | 70.4 | 38.8 | 1.82 |  |
+| Throughput 16, WindowFrameZoom2 | 141.1 | 79.1 | 1.78 |  |
+| DrawShapes EllipseStressTest | 4.282 | 2.409 | 1.78 |  |
+| Throughput 4, WindowFrameZoom2 | 35.6 | 20.5 | 1.74 |  |
+| Throughput 2, WindowFrameZoom2 | 18.0 | 10.8 | 1.67 |  |
+| LargeImages Rotate-1080p | 5.273 | 3.167 | 1.66 |  |
+| DrawShapes FillPathGradientBrush | 1.734 | 1.054 | 1.64 | SDM kept the picture in memory |
+| Throughput 2, DrawScene | 5.145 | 3.216 | 1.60 |  |
+| UiFrame WindowFrameZoom-1.5 | 5.807 | 3.794 | 1.53 |  |
+| Throughput 8, WindowFrame | 24.1 | 16.2 | 1.49 |  |
+| UiFrame WindowFrameZoom-2.0 | 8.921 | 6.009 | 1.48 |  |
+| Throughput 2, WindowFrame | 6.029 | 4.063 | 1.48 |  |
+| LargeImages Enlarge-1080p | 4.609 | 3.205 | 1.44 |  |
+| Throughput 4, WindowFrame | 12.4 | 8.654 | 1.43 |  |
+| Throughput 1, WindowFrameZoom2 | 9.057 | 6.358 | 1.42 |  |
+| Throughput 16, WindowFrame | 46.6 | 33.1 | 1.41 |  |
+| UiFrame WindowFrameZoom-1.25 | 4.392 | 3.204 | 1.37 |  |
+| Throughput 16, WindowFrame4K | 104.2 | 76.3 | 1.37 |  |
+| LargeImages Blur-1080p | 3.542 | 2.661 | 1.33 | SDM kept the picture in memory |
+| Throughput 8, WindowFrame4K | 51.9 | 39.4 | 1.32 |  |
+| Throughput 2, OpacityLayers | 15.5 | 11.9 | 1.30 |  |
+| Throughput 4, WindowFrame4K | 25.8 | 20.3 | 1.27 |  |
+| DrawText Outlined | 6.806 | 5.398 | 1.26 | SDM kept the picture in memory |
+| Throughput 2, WindowFrame4K | 12.7 | 10.3 | 1.23 |  |
+| UiFrame AnimationTick | 3.233 | 2.637 | 1.23 |  |
+| Throughput 1, WindowFrame | 3.273 | 2.700 | 1.21 |  |
+| UiFrame WindowFrame-1080p | 3.150 | 2.624 | 1.20 |  |
+| MapRender | 11.9 | 10.7 | 1.12 |  |
+| Throughput 1, OpacityLayers | 7.592 | 7.130 | 1.06 |  |
+| UiFrame OpacityLayers | 7.520 | 7.078 | 1.06 |  |
+
+#### Where SDM Full is not faster than ProGPU, picture stays on the GPU (5)
+
+| Test | SDM Full, ms | Other, ms | SDM / other | |
+|---|---:|---:|---:|---|
+| DrawShapes DrawBeziers | 4.724 | 1.716 | 2.75 |  |
+| Processing Resize | 10.3 | 3.894 | 2.64 |  |
+| DrawShapes FillPathGradientBrush | 2.948 | 1.459 | 2.02 |  |
+| Processing Skew | 7.203 | 6.576 | 1.10 |  |
+| MapRender | 11.2 | 10.5 | 1.07 |  |
+
+#### Where SDM Full is not faster than ProGPU, picture copied back (4)
+
+| Test | SDM Full, ms | Other, ms | SDM / other | |
+|---|---:|---:|---:|---|
+| Processing Resize | 10.8 | 2.266 | 4.78 |  |
+| DrawShapes DrawBeziers | 4.710 | 2.412 | 1.95 |  |
+| Throughput 4, DrawScene | 10.5 | 8.008 | 1.31 |  |
+| Throughput 16, WindowFrameZoom2 | 141.1 | 137.1 | 1.03 |  |
+
+## C. SDM on the CPU against libraries on the GPU (SDM 4.2.1-beta.21)
 
 The drawing tests of A, with the other library on the graphics card. "Copied back" adds the copy of the pixels into memory, where SDM has them.
 
@@ -127,7 +306,7 @@ The drawing tests of A, with the other library on the graphics card. "Copied bac
 |---|---:|---:|---:|
 | Processing Case=Resize | 2.470 ms | 2.260 ms | 1.09 |
 
-# All results
+# All results of parts A and C (SDM 4.2.1-beta.21)
 
 The ratios in these tables are the other way round: other library / SDM new, so above 1, SDM is faster. "SDM new" is SDM on the CPU, "SDM GPU" is SDM with `GpuMode.Auto`.
 
@@ -963,3 +1142,163 @@ The ratios in these tables are the other way round: other library / SDM new, so 
 | LoadResizeSave | ProGPU | 8.8 | 15.9 | 28.0 |  |  | 90% | 80% |  |  |
 | LoadResizeSave | ProGPU Readback | 8.8 | 16.1 | 27.9 |  |  | 92% | 79% |  |  |
 | LoadResizeSave | SkiaSharp | 38.5 | 70.9 | 131 |  |  | 92% | 85% |  |  |
+
+# All results of part B (SDM 4.2.1-beta.22)
+
+## The picture stays on the GPU
+
+Milliseconds.
+
+| Test | SDM Full | SkiaSharp GPU | ProGPU | SDM / SkiaSharp GPU | SDM / ProGPU | |
+|---|---:|---:|---:|---:|---:|---|
+| DrawShapes DrawBeziers | 4.724 | 6.558 | 1.716 | 0.72 | 2.75 |  |
+| DrawShapes DrawPolygon | 1.340 | 1.364 | 1.596 | 0.98 | 0.84 |  |
+| DrawShapes EllipseStressTest | 4.297 | 1.789 | 8.018 | 2.40 | 0.54 |  |
+| DrawShapes FillPathGradientBrush | 2.948 | 0.606 | 1.459 | 4.87 | 2.02 |  |
+| DrawShapes FillRectangle | 1.832 | 2.466 | 3.080 | 0.74 | 0.59 |  |
+| DrawShapes FillWithPattern | 0.976 | 0.714 | 1.445 | 1.37 | 0.68 |  |
+| DrawText Decorated | 0.933 | 1.019 | 2.175 | 0.92 | 0.43 |  |
+| DrawText Outlined | 16.1 | 5.036 | 18.4 | 3.19 | 0.87 |  |
+| DrawText Plain | 0.831 | 1.103 | 2.080 | 0.75 | 0.40 |  |
+| DrawText RepeatedGlyphs | 0.920 | 1.179 | 2.042 | 0.78 | 0.45 |  |
+| FillPolygon all-states | 8.758 | 3.412 | 11.6 | 2.57 | 0.75 | SDM kept the picture in memory |
+| FillPolygon mississippi | 0.988 | 0.611 | 1.458 | 1.62 | 0.68 |  |
+| FillPolygon utah | 1.147 | 0.595 | 1.447 | 1.93 | 0.79 |  |
+| LargeImages Blur-1080p | 4.125 | 1.497 | - | 2.76 | - |  |
+| LargeImages Blur-4K | 15.3 | 2.406 | - | 6.34 | - |  |
+| LargeImages Enlarge-1080p | 4.158 | 1.393 | 7.771 | 2.98 | 0.54 |  |
+| LargeImages Enlarge-4K | 15.3 | 2.209 | 25.7 | 6.90 | 0.59 |  |
+| LargeImages Rotate-1080p | 4.786 | 1.387 | 6.599 | 3.45 | 0.73 |  |
+| LargeImages Rotate-4K | 17.8 | 2.284 | 24.4 | 7.80 | 0.73 |  |
+| LargeImages Shadow-1080p | 4.958 | 1.515 | - | 3.27 | - |  |
+| LargeImages Shadow-4K | 18.2 | 3.204 | - | 5.67 | - |  |
+| MapRender | 11.2 | 8.796 | 10.5 | 1.27 | 1.07 |  |
+| Processing Crop | 0.075 | 0.496 | 7.956 | 0.15 | 0.01 | SDM kept the picture in memory |
+| Processing Resize | 10.3 | 0.752 | 3.894 | 13.64 | 2.64 |  |
+| Processing Rotate | 7.722 | 0.777 | 8.998 | 9.93 | 0.86 |  |
+| Processing Skew | 7.203 | 0.886 | 6.576 | 8.13 | 1.10 |  |
+| Throughput 1, DataGrid | 2.555 | 2.168 | 6.206 | 1.18 | 0.41 |  |
+| Throughput 1, DrawScene | 2.563 | 2.296 | 3.865 | 1.12 | 0.66 |  |
+| Throughput 1, Effects | 9.414 | 3.175 | 38.8 | 2.97 | 0.24 |  |
+| Throughput 1, LoadResizeSave | 24.1 | - | 113.3 | - | 0.21 | SDM kept the picture in memory |
+| Throughput 1, OpacityLayers | 6.871 | 6.175 | 38.0 | 1.11 | 0.18 |  |
+| Throughput 1, WindowFrame | 2.699 | 2.364 | 5.135 | 1.14 | 0.53 |  |
+| Throughput 1, WindowFrame4K | 3.661 | 3.113 | 7.726 | 1.18 | 0.47 |  |
+| Throughput 1, WindowFrameZoom2 | 6.548 | 3.397 | 10.7 | 1.93 | 0.61 |  |
+| Throughput 16, DataGrid | 36.7 | 75.1 | 61.9 | 0.49 | 0.59 |  |
+| Throughput 16, Effects | 135.2 | 31.8 | 152.0 | 4.26 | 0.89 |  |
+| Throughput 16, OpacityLayers | 100.4 | 50.9 | 542.2 | 1.97 | 0.19 |  |
+| Throughput 16, WindowFrame | 39.3 | 20.8 | 44.5 | 1.89 | 0.88 |  |
+| Throughput 16, WindowFrame4K | 57.0 | 28.0 | 83.5 | 2.04 | 0.68 |  |
+| Throughput 16, WindowFrameZoom2 | 82.8 | 29.9 | 87.2 | 2.77 | 0.95 |  |
+| Throughput 2, DataGrid | 5.221 | 5.245 | 9.931 | 1.00 | 0.53 |  |
+| Throughput 2, DrawScene | 5.158 | 2.972 | 6.538 | 1.74 | 0.79 |  |
+| Throughput 2, Effects | 18.3 | 4.999 | 44.7 | 3.67 | 0.41 |  |
+| Throughput 2, LoadResizeSave | 25.0 | - | 123.7 | - | 0.20 | SDM kept the picture in memory |
+| Throughput 2, OpacityLayers | 14.5 | 10.2 | 64.3 | 1.42 | 0.22 |  |
+| Throughput 2, WindowFrame | 5.270 | 2.811 | 6.896 | 1.88 | 0.76 |  |
+| Throughput 2, WindowFrame4K | 7.503 | 4.466 | 12.6 | 1.68 | 0.59 |  |
+| Throughput 2, WindowFrameZoom2 | 12.9 | 5.053 | 17.2 | 2.55 | 0.75 |  |
+| Throughput 4, DataGrid | 10.5 | 18.8 | 16.4 | 0.56 | 0.64 |  |
+| Throughput 4, DrawScene | 10.3 | 4.009 | 11.7 | 2.57 | 0.88 |  |
+| Throughput 4, Effects | 35.8 | 9.726 | 54.9 | 3.68 | 0.65 |  |
+| Throughput 4, LoadResizeSave | 26.6 | - | 142.2 | - | 0.19 | SDM kept the picture in memory |
+| Throughput 4, OpacityLayers | 28.2 | 13.0 | 130.9 | 2.17 | 0.22 |  |
+| Throughput 4, WindowFrame | 10.4 | 5.874 | 12.5 | 1.77 | 0.84 |  |
+| Throughput 4, WindowFrame4K | 15.1 | 8.651 | 22.6 | 1.75 | 0.67 |  |
+| Throughput 4, WindowFrameZoom2 | 25.6 | 9.774 | 30.1 | 2.62 | 0.85 |  |
+| Throughput 8, DataGrid | 17.4 | 37.6 | 29.3 | 0.46 | 0.60 |  |
+| Throughput 8, Effects | 69.2 | 19.7 | 88.4 | 3.52 | 0.78 |  |
+| Throughput 8, OpacityLayers | 52.7 | 25.4 | 268.0 | 2.07 | 0.20 |  |
+| Throughput 8, WindowFrame | 20.2 | 10.6 | 23.6 | 1.91 | 0.86 |  |
+| Throughput 8, WindowFrame4K | 26.4 | 15.7 | 40.9 | 1.68 | 0.64 |  |
+| Throughput 8, WindowFrameZoom2 | 44.5 | 17.9 | 47.7 | 2.48 | 0.93 |  |
+| UiFrame AnimationTick | 2.704 | 2.085 | 10.6 | 1.30 | 0.26 |  |
+| UiFrame DataGrid | 2.526 | 2.324 | 6.335 | 1.09 | 0.40 |  |
+| UiFrame DirtyRegion | 0.702 | 0.619 | 1.910 | 1.13 | 0.37 |  |
+| UiFrame Effects | 8.917 | 3.258 | 36.9 | 2.74 | 0.24 |  |
+| UiFrame OpacityLayers | 6.857 | 6.136 | 37.9 | 1.12 | 0.18 |  |
+| UiFrame WindowFrame-1080p | 2.601 | 2.238 | 4.107 | 1.16 | 0.63 |  |
+| UiFrame WindowFrame-4K | 3.640 | 3.075 | 7.709 | 1.18 | 0.47 |  |
+| UiFrame WindowFrameZoom-1.25 | 3.406 | 2.386 | 6.388 | 1.43 | 0.53 |  |
+| UiFrame WindowFrameZoom-1.5 | 4.271 | 2.532 | 7.677 | 1.69 | 0.56 |  |
+| UiFrame WindowFrameZoom-2.0 | 6.419 | 2.980 | 9.797 | 2.15 | 0.66 |  |
+
+## The picture is copied back into memory
+
+Milliseconds.
+
+| Test | SDM Full | SkiaSharp GPU | ProGPU | SDM / SkiaSharp GPU | SDM / ProGPU | |
+|---|---:|---:|---:|---:|---:|---|
+| DrawShapes DrawBeziers | 4.710 | 6.866 | 2.412 | 0.69 | 1.95 |  |
+| DrawShapes DrawPolygon | 1.315 | 2.040 | 2.394 | 0.64 | 0.55 |  |
+| DrawShapes EllipseStressTest | 4.282 | 2.409 | 7.150 | 1.78 | 0.60 |  |
+| DrawShapes FillPathGradientBrush | 1.734 | 1.054 | 2.715 | 1.64 | 0.64 | SDM kept the picture in memory |
+| DrawShapes FillRectangle | 1.807 | 2.599 | 3.558 | 0.70 | 0.51 |  |
+| DrawShapes FillWithPattern | 0.135 | 1.224 | 2.660 | 0.11 | 0.05 | SDM kept the picture in memory |
+| DrawText Decorated | 0.916 | 1.531 | 2.909 | 0.60 | 0.32 |  |
+| DrawText Outlined | 6.806 | 5.398 | 17.3 | 1.26 | 0.39 | SDM kept the picture in memory |
+| DrawText Plain | 0.860 | 1.362 | 2.415 | 0.63 | 0.36 |  |
+| DrawText RepeatedGlyphs | 0.904 | 1.394 | 2.461 | 0.65 | 0.37 |  |
+| FillPolygon all-states | 8.734 | 39.8 | 129.8 | 0.22 | 0.07 | SDM kept the picture in memory |
+| FillPolygon mississippi | 0.164 | 1.468 | 4.535 | 0.11 | 0.04 | SDM kept the picture in memory |
+| FillPolygon utah | 0.159 | 1.522 | 4.695 | 0.10 | 0.03 | SDM kept the picture in memory |
+| LargeImages Blur-1080p | 3.542 | 2.661 | - | 1.33 | - | SDM kept the picture in memory |
+| LargeImages Blur-4K | 18.4 | 6.323 | - | 2.90 | - | SDM kept the picture in memory |
+| LargeImages Enlarge-1080p | 4.609 | 3.205 | 16.8 | 1.44 | 0.27 |  |
+| LargeImages Enlarge-4K | 18.2 | 8.469 | 55.0 | 2.14 | 0.33 |  |
+| LargeImages Rotate-1080p | 5.273 | 3.167 | 15.9 | 1.66 | 0.33 |  |
+| LargeImages Rotate-4K | 20.7 | 8.121 | 53.5 | 2.55 | 0.39 |  |
+| LargeImages Shadow-1080p | 5.484 | 2.856 | - | 1.92 | - |  |
+| LargeImages Shadow-4K | 19.9 | 7.012 | - | 2.83 | - |  |
+| MapRender | 11.9 | 10.7 | 19.7 | 1.12 | 0.61 |  |
+| Processing Crop | 0.071 | 1.108 | 7.994 | 0.06 | 0.01 | SDM kept the picture in memory |
+| Processing Resize | 10.8 | 0.949 | 2.266 | 11.40 | 4.78 |  |
+| Processing Rotate | 9.689 | 4.152 | 30.1 | 2.33 | 0.32 |  |
+| Processing Skew | 8.793 | 3.508 | 23.0 | 2.51 | 0.38 |  |
+| Throughput 1, DataGrid | 3.089 | 3.408 | 13.5 | 0.91 | 0.23 |  |
+| Throughput 1, DrawScene | 2.574 | 2.670 | 3.812 | 0.96 | 0.68 |  |
+| Throughput 1, Effects | 8.551 | 3.408 | 47.5 | 2.51 | 0.18 |  |
+| Throughput 1, LoadResizeSave | 24.1 | - | 113.3 | - | 0.21 | SDM kept the picture in memory |
+| Throughput 1, OpacityLayers | 7.592 | 7.130 | 44.6 | 1.06 | 0.17 |  |
+| Throughput 1, WindowFrame | 3.273 | 2.700 | 11.0 | 1.21 | 0.30 |  |
+| Throughput 1, WindowFrame4K | 6.141 | 6.184 | 35.0 | 0.99 | 0.18 |  |
+| Throughput 1, WindowFrameZoom2 | 9.057 | 6.358 | 37.1 | 1.42 | 0.24 |  |
+| Throughput 16, DataGrid | 43.6 | 87.9 | 90.1 | 0.50 | 0.48 |  |
+| Throughput 16, Effects | 119.9 | 36.1 | 186.1 | 3.33 | 0.64 |  |
+| Throughput 16, OpacityLayers | 113.1 | 55.5 | 522.7 | 2.04 | 0.22 |  |
+| Throughput 16, WindowFrame | 46.6 | 33.1 | 51.1 | 1.41 | 0.91 |  |
+| Throughput 16, WindowFrame4K | 104.2 | 76.3 | 137.0 | 1.37 | 0.76 |  |
+| Throughput 16, WindowFrameZoom2 | 141.1 | 79.1 | 137.1 | 1.78 | 1.03 |  |
+| Throughput 2, DataGrid | 5.775 | 7.483 | 18.8 | 0.77 | 0.31 |  |
+| Throughput 2, DrawScene | 5.145 | 3.216 | 5.428 | 1.60 | 0.95 |  |
+| Throughput 2, Effects | 15.7 | 5.862 | 53.4 | 2.69 | 0.29 |  |
+| Throughput 2, LoadResizeSave | 25.0 | - | 123.2 | - | 0.20 | SDM kept the picture in memory |
+| Throughput 2, OpacityLayers | 15.5 | 11.9 | 74.3 | 1.30 | 0.21 |  |
+| Throughput 2, WindowFrame | 6.029 | 4.063 | 13.1 | 1.48 | 0.46 |  |
+| Throughput 2, WindowFrame4K | 12.7 | 10.3 | 41.0 | 1.23 | 0.31 |  |
+| Throughput 2, WindowFrameZoom2 | 18.0 | 10.8 | 41.7 | 1.67 | 0.43 |  |
+| Throughput 4, DataGrid | 11.3 | 21.4 | 27.1 | 0.53 | 0.42 |  |
+| Throughput 4, DrawScene | 10.5 | 4.023 | 8.008 | 2.61 | 1.31 |  |
+| Throughput 4, Effects | 31.2 | 13.1 | 63.2 | 2.38 | 0.49 |  |
+| Throughput 4, LoadResizeSave | 26.7 | - | 142.0 | - | 0.19 | SDM kept the picture in memory |
+| Throughput 4, OpacityLayers | 31.4 | 15.6 | 141.2 | 2.02 | 0.22 |  |
+| Throughput 4, WindowFrame | 12.4 | 8.654 | 18.3 | 1.43 | 0.68 |  |
+| Throughput 4, WindowFrame4K | 25.8 | 20.3 | 50.2 | 1.27 | 0.51 |  |
+| Throughput 4, WindowFrameZoom2 | 35.6 | 20.5 | 53.7 | 1.74 | 0.66 |  |
+| Throughput 8, DataGrid | 22.6 | 43.5 | 50.9 | 0.52 | 0.44 |  |
+| Throughput 8, Effects | 62.1 | 19.5 | 108.3 | 3.19 | 0.57 |  |
+| Throughput 8, OpacityLayers | 60.4 | 25.9 | 268.5 | 2.33 | 0.22 |  |
+| Throughput 8, WindowFrame | 24.1 | 16.2 | 27.7 | 1.49 | 0.87 |  |
+| Throughput 8, WindowFrame4K | 51.9 | 39.4 | 72.7 | 1.32 | 0.71 |  |
+| Throughput 8, WindowFrameZoom2 | 70.4 | 38.8 | 77.3 | 1.82 | 0.91 |  |
+| UiFrame AnimationTick | 3.233 | 2.637 | 17.0 | 1.23 | 0.19 |  |
+| UiFrame DataGrid | 3.046 | 3.420 | 13.3 | 0.89 | 0.23 |  |
+| UiFrame DirtyRegion | 0.099 | 1.270 | 8.513 | 0.08 | 0.01 | SDM kept the picture in memory |
+| UiFrame Effects | 8.268 | 3.865 | 47.5 | 2.14 | 0.17 |  |
+| UiFrame OpacityLayers | 7.520 | 7.078 | 44.5 | 1.06 | 0.17 |  |
+| UiFrame WindowFrame-1080p | 3.150 | 2.624 | 10.4 | 1.20 | 0.30 |  |
+| UiFrame WindowFrame-4K | 6.128 | 6.166 | 34.7 | 0.99 | 0.18 |  |
+| UiFrame WindowFrameZoom-1.25 | 4.392 | 3.204 | 15.1 | 1.37 | 0.29 |  |
+| UiFrame WindowFrameZoom-1.5 | 5.807 | 3.794 | 21.3 | 1.53 | 0.27 |  |
+| UiFrame WindowFrameZoom-2.0 | 8.921 | 6.009 | 36.0 | 1.48 | 0.25 |  |
