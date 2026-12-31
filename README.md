@@ -19,6 +19,7 @@ noted, and all the images are from earlier rounds:
 
 | Platform | Image | Report |
 |---|---|---|
+| **Latest: SDM 4.2.1-beta.20** (released, December 30 and 31, 2026) on a Windows PC, a Mac mini and Linux x64: the CPU against GDI+ and SkiaSharp, and whole frames on the GPU against SkiaSharp | - | [overview](results/reports/4.2.1-beta.20/README.md): [Windows](results/reports/4.2.1-beta.20/windows-gpu/report.md), [macOS](results/reports/4.2.1-beta.20/macos-m1/report.md), [Linux x64](results/reports/4.2.1-beta.20/linux-x64/report.md) |
 | Windows x64, speed (vs GDI+ and SkiaSharp) | [image](results/images/sdm-bench-windows.png) | [report](results/reports/windows/report.md) |
 | Windows x64, process memory | [image](results/images/sdm-memory-windows.png) | [report](results/reports/windows/memory-report.md) |
 | UI frames, Windows x64 (SDM, GDI+, Direct2D on WARP) | [image](results/images/sdm-bench-uiframe-windows.png) | [report](results/reports/uiframe/windows-direct2d/report.md) |
