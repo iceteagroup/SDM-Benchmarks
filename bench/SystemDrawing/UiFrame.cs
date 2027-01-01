@@ -476,6 +476,14 @@ internal sealed class SdUiPainter : IDisposable
 			this.offscreen[it] = off;
 		}
 
+#if BENCH_SDM_EFFECTS
+		// DrawImage copies on the graphics card when the canvas is there, as the comparators' snapshots do.
+		using (var copy = Graphics.FromImage(off.Bitmap))
+		{
+			copy.CompositingMode = CompositingMode.SourceCopy;
+			copy.DrawImage(this.canvas, new Rectangle(0, 0, r.Width, r.Height), r, GraphicsUnit.Pixel);
+		}
+#else
 		this.g.Flush(FlushIntention.Sync);
 		var src = this.canvas.LockBits(r, ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb);
 		var dst = off.Bitmap.LockBits(new Rectangle(0, 0, r.Width, r.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
@@ -486,15 +494,14 @@ internal sealed class SdUiPainter : IDisposable
 				Buffer.MemoryCopy((byte*)src.Scan0 + y * src.Stride, (byte*)dst.Scan0 + y * dst.Stride, dst.Stride, r.Width * 4);
 			}
 
-#if !BENCH_SDM_EFFECTS
 			BoxBlur.Gaussian(new Span<byte>((void*)dst.Scan0, dst.Stride * dst.Height), r.Width, r.Height, dst.Stride, it.Sigma);
-#endif
 		}
 		finally
 		{
 			off.Bitmap.UnlockBits(dst);
 			this.canvas.UnlockBits(src);
 		}
+#endif
 
 #if BENCH_SDM_EFFECTS
 		// The edges repeat the nearest pixel, as BoxBlur's clamped edges and the comparators' clamp tile mode.
