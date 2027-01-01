@@ -138,8 +138,10 @@ internal static class Sd
 	/// (draw-only), or, in the ProGPU_Readback benchmarks, with a LockBits of the whole canvas, which also
 	/// copies the pixels into memory (what SDM and GDI+ produce). Without a Graphics (Bitmap.Clone) it always reads back.
 	/// A WebGPU error or a lost GPU device fails the operation: ProGPU may go on without drawing anything.
+	/// SDM with GpuMode.Full (run --gpu full) is completed in the same two ways (<see cref="SdmGpuInfo.Complete"/>).
 	/// </summary>
 	[System.Diagnostics.Conditional("BENCH_PROGPU")]
+	[System.Diagnostics.Conditional("BENCH_SDM_GPU")]
 	public static void Finish(Bitmap canvas, Graphics? g)
 	{
 #if BENCH_PROGPU
@@ -155,10 +157,12 @@ internal static class Sd
 		}
 
 		ProGpuInfo.ThrowOnError(canvas.GpuTexture.Context);
+#elif BENCH_SDM_GPU
+		SdmGpuInfo.Complete(canvas, readback);
 #endif
 	}
 
-#if BENCH_PROGPU
+#if BENCH_PROGPU || BENCH_SDM_GPU
 	private static volatile bool readback;
 
 	/// <summary>Runs an operation whose <see cref="Finish"/> (on any thread) reads the pixels back.</summary>
@@ -176,7 +180,11 @@ internal static class Sd
 	}
 
 	/// <summary>Gets the name under which the running variant records its frame times.</summary>
+#if BENCH_PROGPU
 	public static string FrameKey => readback ? "ProGPU_Readback" : "SystemDrawing";
+#else
+	public static string FrameKey => readback ? "SDM_Full_Readback" : "SystemDrawing";
+#endif
 #else
 	/// <summary>Gets the name under which the frame times are recorded.</summary>
 	public static string FrameKey => "SystemDrawing";

@@ -392,6 +392,18 @@ The package takes over large blurs, drop shadows and images that are scaled, rot
 the GPU of the computer to be faster; everything else is drawn by the CPU as before. Every result ends in memory, so
 there is no readback variant. The runner waits for the package's own start (`WarmUp`) before it measures.
 
+**`SDM Full`** (`--gpu full`) is the same package with `GpuMode.Full`: SDM records the drawing and the GPU draws the whole
+picture. It is the column to compare with `SkiaSharp GPU` and `ProGPU`, and it has the same two variants:
+
+| Variant | One operation |
+|---|---|
+| `SDM Full` | The drawing, then a wait for the GPU: a 256 x 256 part of the picture is drawn into another bitmap and one pixel of it is read. SDM has no call that only waits, so this includes a second GPU operation, which the waits of SkiaSharp and ProGPU don't have |
+| `SDM Full Readback` | The drawing, then `LockBits` of the whole canvas: the pixels in memory |
+
+SDM keeps a picture in memory even in this mode when its size is below 65,536 or above 16 million pixels (FillPolygon
+`all-states` is 7200 x 4800) and when its pixels are read again and again after little drawing. The note of such a row is
+`CPU`. The mode needs a GPU: it stops on a software driver.
+
 - The same runner with `--gpu off` is the baseline `SDM new`, so both columns are the same released build. Before, the
   baseline of this comparison was the DLL in `lib/sdm/`.
 - The note of every row says how many GPU calls one operation made, or `CPU` when the package left the work there.

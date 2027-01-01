@@ -1,0 +1,4182 @@
+[
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 932633.4935897436,
+  "ErrorNs": 877.7431881942656,
+  "AllocatedBytes": 6888,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 916434.8963068182,
+  "ErrorNs": 1589.389707039221,
+  "AllocatedBytes": 8411,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 16077182.3125,
+  "ErrorNs": 17678.268964375642,
+  "AllocatedBytes": 2278908,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6806044.642857143,
+  "ErrorNs": 1691.6123082819959,
+  "AllocatedBytes": 2276829,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 830630.9020833333,
+  "ErrorNs": 1748.4139760663443,
+  "AllocatedBytes": 6806,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 860064.5104166667,
+  "ErrorNs": 379.37171833896446,
+  "AllocatedBytes": 8302,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 919748.4386363637,
+  "ErrorNs": 717.4531087264211,
+  "AllocatedBytes": 7825,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 904045.7352272728,
+  "ErrorNs": 2400.454297389139,
+  "AllocatedBytes": 9318,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4124544.1,
+  "ErrorNs": 1528.724173693908,
+  "AllocatedBytes": 2416,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3541638.195833334,
+  "ErrorNs": 9525.449578873979,
+  "AllocatedBytes": 8781,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 15250833.36,
+  "ErrorNs": 2060.3905138591813,
+  "AllocatedBytes": 2949,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 18355017.82142857,
+  "ErrorNs": 24360.864537090638,
+  "AllocatedBytes": 9546,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4157962.675,
+  "ErrorNs": 925.8328632377674,
+  "AllocatedBytes": 3127,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4609383.6,
+  "ErrorNs": 3976.1600093754087,
+  "AllocatedBytes": 5415,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 15251599.975,
+  "ErrorNs": 471.6252438377993,
+  "AllocatedBytes": 3549,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 18159289.125,
+  "ErrorNs": 2135.8290380289104,
+  "AllocatedBytes": 6008,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4786340.08125,
+  "ErrorNs": 1345.2321420759386,
+  "AllocatedBytes": 3172,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5273349.75625,
+  "ErrorNs": 1654.6388456432778,
+  "AllocatedBytes": 5439,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 17818134.4,
+  "ErrorNs": 1694.8645665841561,
+  "AllocatedBytes": 3682,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 20698007.14285714,
+  "ErrorNs": 2636.471973556476,
+  "AllocatedBytes": 6097,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4957605,
+  "ErrorNs": 1372.2902103175697,
+  "AllocatedBytes": 5422,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5484346.03125,
+  "ErrorNs": 1165.9732544297801,
+  "AllocatedBytes": 49750,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 18157772.125,
+  "ErrorNs": 3537.3050560979095,
+  "AllocatedBytes": 6450,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 19861042.75,
+  "ErrorNs": 6013.105989602003,
+  "AllocatedBytes": 92938,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7771092.644736843,
+  "ErrorNs": 35642.976091256976,
+  "AllocatedBytes": 984,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 16777409.2,
+  "ErrorNs": 251548.04939462157,
+  "AllocatedBytes": 16595072,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 25663505.533333335,
+  "ErrorNs": 14626.833853628548,
+  "AllocatedBytes": 1816,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 55004245.75,
+  "ErrorNs": 18016.200572679023,
+  "AllocatedBytes": 66361880,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6598831.67,
+  "ErrorNs": 3143.6652406308185,
+  "AllocatedBytes": 1234,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 15892386.583333334,
+  "ErrorNs": 72235.94758784823,
+  "AllocatedBytes": 16595072,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 24370189.250000004,
+  "ErrorNs": 7464.051215567307,
+  "AllocatedBytes": 984,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 53472568.7,
+  "ErrorNs": 114876.02857938313,
+  "AllocatedBytes": 66361880,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 496349.259868421,
+  "ErrorNs": 16776.270461728203,
+  "AllocatedBytes": 1640,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1108449.9308333334,
+  "ErrorNs": 11454.361397821835,
+  "AllocatedBytes": 1640,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 752145.7816666666,
+  "ErrorNs": 12330.932416182683,
+  "AllocatedBytes": 1651,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 949142.7963541666,
+  "ErrorNs": 12269.48268439115,
+  "AllocatedBytes": 1657,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 777381.3642857142,
+  "ErrorNs": 4964.221848115521,
+  "AllocatedBytes": 1687,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4152064.1454545455,
+  "ErrorNs": 16584.573417618856,
+  "AllocatedBytes": 1772,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 885824.0010416668,
+  "ErrorNs": 3112.480760100269,
+  "AllocatedBytes": 1672,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3507876.041666667,
+  "ErrorNs": 76222.0827097259,
+  "AllocatedBytes": 1741,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2174696.74375,
+  "ErrorNs": 46715.4645440341,
+  "AllocatedBytes": 220795,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2908973.5208333335,
+  "ErrorNs": 3814.7147839497134,
+  "AllocatedBytes": 4066400,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 18426870.85,
+  "ErrorNs": 98255.85987368005,
+  "AllocatedBytes": 2236620,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 17275857.4,
+  "ErrorNs": 54599.683357508635,
+  "AllocatedBytes": 6076072,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2079907.6640625002,
+  "ErrorNs": 2501.5481620356113,
+  "AllocatedBytes": 18473,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2414823.05625,
+  "ErrorNs": 2033.3489100148056,
+  "AllocatedBytes": 3858776,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2041850.69375,
+  "ErrorNs": 13605.850453892348,
+  "AllocatedBytes": 18473,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2461015.753125,
+  "ErrorNs": 1337.1494986256416,
+  "AllocatedBytes": 3858776,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7956341.211111111,
+  "ErrorNs": 24616.68701538437,
+  "AllocatedBytes": 11176472,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 7993671.6,
+  "ErrorNs": 22770.251188188435,
+  "AllocatedBytes": 11176868,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 3893796.35625,
+  "ErrorNs": 24526.785292512694,
+  "AllocatedBytes": 705599,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2265935.8400000003,
+  "ErrorNs": 3639.9236644927764,
+  "AllocatedBytes": 2103192,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 8998195.094117647,
+  "ErrorNs": 15702.704487078576,
+  "AllocatedBytes": 23317904,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30106425.05,
+  "ErrorNs": 79834.42411866417,
+  "AllocatedBytes": 69939528,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6576490.35,
+  "ErrorNs": 22301.35161609334,
+  "AllocatedBytes": 17589280,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 23017637.53333333,
+  "ErrorNs": 64454.55516070973,
+  "AllocatedBytes": 52753464,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3411868.146666667,
+  "ErrorNs": 86527.1010191224,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 39804739.625,
+  "ErrorNs": 58574.57809436011,
+  "AllocatedBytes": 996,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 611158.0357142857,
+  "ErrorNs": 7006.255893370988,
+  "AllocatedBytes": 12,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1468483.5387499998,
+  "ErrorNs": 44511.90061051139,
+  "AllocatedBytes": 25,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 595098.868382353,
+  "ErrorNs": 24493.286714349902,
+  "AllocatedBytes": 15,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1522318.38875,
+  "ErrorNs": 47866.53139992037,
+  "AllocatedBytes": 25,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 75303.15290178571,
+  "ErrorNs": 320.9229751980052,
+  "AllocatedBytes": 328,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 70751.73358208955,
+  "ErrorNs": 304.1686010659675,
+  "AllocatedBytes": 506,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 10262183.035714285,
+  "ErrorNs": 18450.390054697902,
+  "AllocatedBytes": 3453,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 10823081.557142857,
+  "ErrorNs": 19907.512134529068,
+  "AllocatedBytes": 4407,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7721519.294736843,
+  "ErrorNs": 8225.980997356113,
+  "AllocatedBytes": 3384,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 9689493.333333334,
+  "ErrorNs": 8851.28743966413,
+  "AllocatedBytes": 5642,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7203127.08125,
+  "ErrorNs": 3244.502138272358,
+  "AllocatedBytes": 3386,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8792844.129411764,
+  "ErrorNs": 10452.13777983457,
+  "AllocatedBytes": 5599,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 10563414.772727272,
+  "ErrorNs": 120537.47691162462,
+  "AllocatedBytes": 284678,
+  "Note": "worst frame 19.57 ms, p99 17.79 ms, over 250 frames; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 16997297.925,
+  "ErrorNs": 428208.83035336423,
+  "AllocatedBytes": 16878065,
+  "Note": "worst frame 24.21 ms, p99 24.21 ms, over 76 frames; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6335202.659090909,
+  "ErrorNs": 164630.92218326541,
+  "AllocatedBytes": 3629821,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 13283159.10909091,
+  "ErrorNs": 68770.7248924883,
+  "AllocatedBytes": 20239007,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1909607.573979592,
+  "ErrorNs": 8887.428801535929,
+  "AllocatedBytes": 58117,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 8512862.847222222,
+  "ErrorNs": 23278.388772204853,
+  "AllocatedBytes": 16655480,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 36874505.1875,
+  "ErrorNs": 161230.62388164454,
+  "AllocatedBytes": 15997480,
+  "Note": "different implementations: the System.Drawing API has no blur, so a managed 3-pass box blur on LockBits pixels; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 47549250,
+  "ErrorNs": 92726.63008964172,
+  "AllocatedBytes": 32593026,
+  "Note": "different implementations: the System.Drawing API has no blur, so a managed 3-pass box blur on LockBits pixels; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 37919190.125,
+  "ErrorNs": 106991.12215981112,
+  "AllocatedBytes": 2439222,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 44451843.75,
+  "ErrorNs": 89880.94381811652,
+  "AllocatedBytes": 19033016,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 4106934.0039999997,
+  "ErrorNs": 84777.30183508439,
+  "AllocatedBytes": 260030,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 10391121.784615384,
+  "ErrorNs": 16164.4105773535,
+  "AllocatedBytes": 16855635,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7709272.851612901,
+  "ErrorNs": 33289.69065260546,
+  "AllocatedBytes": 260104,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 34697752.1,
+  "ErrorNs": 25707.968321684813,
+  "AllocatedBytes": 66623368,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6387536.116666667,
+  "ErrorNs": 19135.175684730195,
+  "AllocatedBytes": 260109,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 15094242.577777779,
+  "ErrorNs": 5997.662511695607,
+  "AllocatedBytes": 26186981,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7677300.51875,
+  "ErrorNs": 67149.99338056934,
+  "AllocatedBytes": 260200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 21253929.742857147,
+  "ErrorNs": 27489.5114101394,
+  "AllocatedBytes": 37591230,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 9797156.23125,
+  "ErrorNs": 434622.96075485443,
+  "AllocatedBytes": 260471,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 36032656.25,
+  "ErrorNs": 136076.136839914,
+  "AllocatedBytes": 66624112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8795910.425,
+  "ErrorNs": 17105.287907766364,
+  "AllocatedBytes": 88,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10700519.986666668,
+  "ErrorNs": 19539.792411047943,
+  "AllocatedBytes": 376,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 10483885.375,
+  "ErrorNs": 101132.6805814963,
+  "AllocatedBytes": 3457112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 19690046.14285714,
+  "ErrorNs": 12691.172996638936,
+  "AllocatedBytes": 27458447,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1018619.6179372197,
+  "ErrorNs": 60558.14561084528,
+  "AllocatedBytes": 4160,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1530636.8852272728,
+  "ErrorNs": 47521.46453650369,
+  "AllocatedBytes": 4164,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5036250.735294118,
+  "ErrorNs": 11912.701882867988,
+  "AllocatedBytes": 2385,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5397933.59375,
+  "ErrorNs": 13413.294852616289,
+  "AllocatedBytes": 2392,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1102569.682236842,
+  "ErrorNs": 40893.17187815197,
+  "AllocatedBytes": 4172,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1362157.8111111112,
+  "ErrorNs": 18551.572171343716,
+  "AllocatedBytes": 4185,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1179440.7765625,
+  "ErrorNs": 16520.225234004603,
+  "AllocatedBytes": 4160,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1394432.2912500002,
+  "ErrorNs": 7821.098758357357,
+  "AllocatedBytes": 4164,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 11202794.4,
+  "ErrorNs": 63200.62231024062,
+  "AllocatedBytes": 10048,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 11942217.366666667,
+  "ErrorNs": 7672.3973508574845,
+  "AllocatedBytes": 12684,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4723701.588235294,
+  "ErrorNs": 6696.657466380366,
+  "AllocatedBytes": 1960,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4710276.028125,
+  "ErrorNs": 2071.655910116802,
+  "AllocatedBytes": 3596,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1340005.285714286,
+  "ErrorNs": 2002.430854677941,
+  "AllocatedBytes": 1703,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1315023.62890625,
+  "ErrorNs": 837.9625484100359,
+  "AllocatedBytes": 3191,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4297138.671875,
+  "ErrorNs": 1279.0512336616462,
+  "AllocatedBytes": 5339,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4281765.966666667,
+  "ErrorNs": 2544.3407092895063,
+  "AllocatedBytes": 6842,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2947559.795,
+  "ErrorNs": 1747.035599129252,
+  "AllocatedBytes": 8206,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1734087.4505208333,
+  "ErrorNs": 1134.461489283133,
+  "AllocatedBytes": 6773,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1832215.8350000002,
+  "ErrorNs": 519.8630915382804,
+  "AllocatedBytes": 5614,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1806680.464583333,
+  "ErrorNs": 993.0748406073685,
+  "AllocatedBytes": 7103,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 975635.2050000001,
+  "ErrorNs": 686.732573121407,
+  "AllocatedBytes": 2003,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 135330.65482142856,
+  "ErrorNs": 112.70562374545524,
+  "AllocatedBytes": 588,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2554927.58125,
+  "ErrorNs": 6114.002270160786,
+  "AllocatedBytes": 345424,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3089465.7083333335,
+  "ErrorNs": 1427.4732994281599,
+  "AllocatedBytes": 347942,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2563383.459375,
+  "ErrorNs": 817.8555519153906,
+  "AllocatedBytes": 4886,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 2573637.5,
+  "ErrorNs": 2483.3272790360693,
+  "AllocatedBytes": 6379,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 9414087.226666667,
+  "ErrorNs": 4818.289290083448,
+  "AllocatedBytes": 4139650,
+  "Note": "GPU calls per operation: 6"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8551089.366666665,
+  "ErrorNs": 7525.174380584855,
+  "AllocatedBytes": 4141736,
+  "Note": "GPU calls per operation: 5"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 24099454.133333333,
+  "ErrorNs": 6464.688591236882,
+  "AllocatedBytes": 446765,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 24061123.291666668,
+  "ErrorNs": 3317.5350485003873,
+  "AllocatedBytes": 446765,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 6871469.7473684205,
+  "ErrorNs": 8468.430117008173,
+  "AllocatedBytes": 139399,
+  "Note": "GPU calls per operation: 26"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 7591568.340000001,
+  "ErrorNs": 5882.150079146284,
+  "AllocatedBytes": 141589,
+  "Note": "GPU calls per operation: 25"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2699450.4,
+  "ErrorNs": 1686.6488943863123,
+  "AllocatedBytes": 88582,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3272737.6708333334,
+  "ErrorNs": 2727.87345244296,
+  "AllocatedBytes": 90846,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3661494.6208333327,
+  "ErrorNs": 1710.473529954635,
+  "AllocatedBytes": 88613,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6140786.98125,
+  "ErrorNs": 3678.634762129088,
+  "AllocatedBytes": 90946,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 6548417.6484375,
+  "ErrorNs": 1269.504297622552,
+  "AllocatedBytes": 73156,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 9056588.025,
+  "ErrorNs": 8648.853439401664,
+  "AllocatedBytes": 75647,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 5221483.7109375,
+  "ErrorNs": 7445.94045220847,
+  "AllocatedBytes": 690998,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5774775.78125,
+  "ErrorNs": 4546.778966092799,
+  "AllocatedBytes": 695488,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 5158373.96875,
+  "ErrorNs": 1157.054725369548,
+  "AllocatedBytes": 9804,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5144761.196875,
+  "ErrorNs": 1797.260225103277,
+  "AllocatedBytes": 13203,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 18343055.2,
+  "ErrorNs": 91979.48659953172,
+  "AllocatedBytes": 8279510,
+  "Note": "GPU calls per operation: 11.95"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 15741949.055555556,
+  "ErrorNs": 31039.303563130314,
+  "AllocatedBytes": 6953071,
+  "Note": "GPU calls per operation: 9.89"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 24998645.791666664,
+  "ErrorNs": 4675.690927540318,
+  "AllocatedBytes": 892493,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 25045175.033333335,
+  "ErrorNs": 15871.010583625955,
+  "AllocatedBytes": 892493,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 14478075.88888889,
+  "ErrorNs": 28416.736820332437,
+  "AllocatedBytes": 278939,
+  "Note": "GPU calls per operation: 52"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 15466504.2,
+  "ErrorNs": 33716.48666659968,
+  "AllocatedBytes": 298805,
+  "Note": "GPU calls per operation: 50"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 5270310.5390625,
+  "ErrorNs": 3561.9013076837946,
+  "AllocatedBytes": 177164,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6029421.09375,
+  "ErrorNs": 22378.497043173567,
+  "AllocatedBytes": 181678,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7502865.840000001,
+  "ErrorNs": 1694.312297836494,
+  "AllocatedBytes": 177276,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12669588.916666666,
+  "ErrorNs": 7516.843431633676,
+  "AllocatedBytes": 182121,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 12909168.033333333,
+  "ErrorNs": 2955.371950599358,
+  "AllocatedBytes": 146436,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 18028209.35,
+  "ErrorNs": 15820.34722089523,
+  "AllocatedBytes": 151339,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 10508534.016666666,
+  "ErrorNs": 6389.364759555525,
+  "AllocatedBytes": 1405277,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 11257516.07142857,
+  "ErrorNs": 15736.272502241261,
+  "AllocatedBytes": 4816634,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 10298095.559999999,
+  "ErrorNs": 3899.5650276863853,
+  "AllocatedBytes": 42192,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 10483991.07142857,
+  "ErrorNs": 14135.669149264004,
+  "AllocatedBytes": 1330407,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 35794004.15,
+  "ErrorNs": 350635.64131250087,
+  "AllocatedBytes": 15565446,
+  "Note": "GPU calls per operation: 23.8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 31201912.45,
+  "ErrorNs": 394057.31926123705,
+  "AllocatedBytes": 14688828,
+  "Note": "GPU calls per operation: 19.6"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 26562779.166666668,
+  "ErrorNs": 29380.433448129832,
+  "AllocatedBytes": 1783987,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 26679052.166666664,
+  "ErrorNs": 3535.586788613257,
+  "AllocatedBytes": 1787408,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 28243064.6,
+  "ErrorNs": 383230.3566892617,
+  "AllocatedBytes": 561928,
+  "Note": "GPU calls per operation: 104"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 31414783.35,
+  "ErrorNs": 170542.1792625581,
+  "AllocatedBytes": 611154,
+  "Note": "GPU calls per operation: 100"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 10411487.5,
+  "ErrorNs": 2872.947750489286,
+  "AllocatedBytes": 376941,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12402890.3,
+  "ErrorNs": 57734.01385158499,
+  "AllocatedBytes": 4734084,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 15132632.274999999,
+  "ErrorNs": 2364.351960677218,
+  "AllocatedBytes": 377112,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 25846544.433333334,
+  "ErrorNs": 9050.950749414607,
+  "AllocatedBytes": 4734911,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 25576912.5,
+  "ErrorNs": 8090.65315777657,
+  "AllocatedBytes": 315432,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 35591754.1,
+  "ErrorNs": 129532.24103648866,
+  "AllocatedBytes": 5599372,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 17430794.777777776,
+  "ErrorNs": 35316.031810547705,
+  "AllocatedBytes": 2829641,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 22551980.19047619,
+  "ErrorNs": 13435.965688221771,
+  "AllocatedBytes": 13055856,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 69206618.16666667,
+  "ErrorNs": 1142496.048518343,
+  "AllocatedBytes": 27144728,
+  "Note": "GPU calls per operation: 47"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 62118110.833333336,
+  "ErrorNs": 909576.5455486386,
+  "AllocatedBytes": 21005436,
+  "Note": "GPU calls per operation: 39.5"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 52683750.166666664,
+  "ErrorNs": 1358686.1212820131,
+  "AllocatedBytes": 1123856,
+  "Note": "GPU calls per operation: 208"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 60368118.166666664,
+  "ErrorNs": 643616.7202046788,
+  "AllocatedBytes": 1244016,
+  "Note": "GPU calls per operation: 200"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 20197384.95238095,
+  "ErrorNs": 79988.42932159343,
+  "AllocatedBytes": 776441,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 24117782.444444448,
+  "ErrorNs": 232061.45348531313,
+  "AllocatedBytes": 13838767,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 26390594.833333332,
+  "ErrorNs": 244570.97098895785,
+  "AllocatedBytes": 776584,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 51921913.166666664,
+  "ErrorNs": 153763.22775579974,
+  "AllocatedBytes": 13840006,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 44453854.166666664,
+  "ErrorNs": 1241932.794391823,
+  "AllocatedBytes": 652924,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 70442694.5,
+  "ErrorNs": 512584.67826569884,
+  "AllocatedBytes": 16495432,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 36650090.25,
+  "ErrorNs": 1047591.2617361296,
+  "AllocatedBytes": 5677068,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 43622986.083333336,
+  "ErrorNs": 207942.7386273449,
+  "AllocatedBytes": 29545274,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 135184624.66666666,
+  "ErrorNs": 2949422.9442651104,
+  "AllocatedBytes": 51769240,
+  "Note": "GPU calls per operation: 93.33"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 119943847.66666667,
+  "ErrorNs": 1031299.1281526639,
+  "AllocatedBytes": 66601552,
+  "Note": "GPU calls per operation: 78"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 100430277.66666667,
+  "ErrorNs": 640855.5299881905,
+  "AllocatedBytes": 2325392,
+  "Note": "GPU calls per operation: 416"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 113111194,
+  "ErrorNs": 672852.3811513192,
+  "AllocatedBytes": 2488576,
+  "Note": "GPU calls per operation: 400"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 39298743.083333336,
+  "ErrorNs": 65854.19940803785,
+  "AllocatedBytes": 1563948,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 46644955,
+  "ErrorNs": 161273.69136121005,
+  "AllocatedBytes": 32046980,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 56989062.583333336,
+  "ErrorNs": 450079.45345961634,
+  "AllocatedBytes": 1575228,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 104153958.33333333,
+  "ErrorNs": 41569.11753266414,
+  "AllocatedBytes": 32054216,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 82824486,
+  "ErrorNs": 607150.980380704,
+  "AllocatedBytes": 1322768,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 141119028.33333334,
+  "ErrorNs": 2040383.7550749558,
+  "AllocatedBytes": 38287904,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2084682.4236363638,
+  "ErrorNs": 78277.28071729219,
+  "AllocatedBytes": 17520,
+  "Note": "worst frame 4.04 ms, p99 2.89 ms, over 1316 frames; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2637325.6756756757,
+  "ErrorNs": 21367.76767024718,
+  "AllocatedBytes": 17574,
+  "Note": "worst frame 3.49 ms, p99 3.30 ms, over 663 frames; device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2324293.44375,
+  "ErrorNs": 113848.18826059291,
+  "AllocatedBytes": 83204,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3419500,
+  "ErrorNs": 9905.258527097038,
+  "AllocatedBytes": 83276,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 619027.7846153846,
+  "ErrorNs": 8336.481797349528,
+  "AllocatedBytes": 2890,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1269929.7309322034,
+  "ErrorNs": 3149.916008773663,
+  "AllocatedBytes": 2914,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3258086.4119047616,
+  "ErrorNs": 11485.916357518872,
+  "AllocatedBytes": 17489,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop); device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3864796.652173913,
+  "ErrorNs": 14612.75422552796,
+  "AllocatedBytes": 17529,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop); device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6136024.242424243,
+  "ErrorNs": 44606.77842474547,
+  "AllocatedBytes": 5871,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7077500.372727272,
+  "ErrorNs": 12626.709505498215,
+  "AllocatedBytes": 5926,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2237974.0210843375,
+  "ErrorNs": 1147.3010829930167,
+  "AllocatedBytes": 17548,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2623747.704347826,
+  "ErrorNs": 20341.146842203183,
+  "AllocatedBytes": 17520,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3075228.0285714287,
+  "ErrorNs": 22506.974569342045,
+  "AllocatedBytes": 17520,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6165607.011363637,
+  "ErrorNs": 7514.785187416056,
+  "AllocatedBytes": 17686,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2385903.1208333336,
+  "ErrorNs": 24443.247914477535,
+  "AllocatedBytes": 17562,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3204123.9148148145,
+  "ErrorNs": 40802.68741849345,
+  "AllocatedBytes": 17594,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2531843.458227848,
+  "ErrorNs": 15412.487335860807,
+  "AllocatedBytes": 17536,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3794469.905555555,
+  "ErrorNs": 5845.123153059247,
+  "AllocatedBytes": 17631,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2979613.6517857146,
+  "ErrorNs": 26328.364474692058,
+  "AllocatedBytes": 17520,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6008508.675000001,
+  "ErrorNs": 19653.567266425285,
+  "AllocatedBytes": 17686,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6557989.121739131,
+  "ErrorNs": 21576.195339718513,
+  "AllocatedBytes": 16800,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6866045.739130435,
+  "ErrorNs": 2759.6422647558034,
+  "AllocatedBytes": 16973,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1363801.37890625,
+  "ErrorNs": 11430.324578733514,
+  "AllocatedBytes": 7200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2040399.1662499998,
+  "ErrorNs": 27902.208016147528,
+  "AllocatedBytes": 7223,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1788608.0776785717,
+  "ErrorNs": 15899.464197524218,
+  "AllocatedBytes": 21,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2408945.6572916666,
+  "ErrorNs": 15750.5612918092,
+  "AllocatedBytes": 34,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 605528.25546875,
+  "ErrorNs": 12130.67811324617,
+  "AllocatedBytes": 846,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1054415.2920454547,
+  "ErrorNs": 5569.479227427722,
+  "AllocatedBytes": 855,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2466125.0770833334,
+  "ErrorNs": 33201.35099703222,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2599058.6937500006,
+  "ErrorNs": 24032.73407894432,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 714329.753515625,
+  "ErrorNs": 3205.656616880785,
+  "AllocatedBytes": 192,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1223842.2444444443,
+  "ErrorNs": 17170.146045742873,
+  "AllocatedBytes": 199,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1716337.5,
+  "ErrorNs": 55129.2207432681,
+  "AllocatedBytes": 137560,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2412274.25,
+  "ErrorNs": 8180.852709146942,
+  "AllocatedBytes": 3982806,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1596383.3297872343,
+  "ErrorNs": 42532.5159017009,
+  "AllocatedBytes": 49788,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2394310.6161290323,
+  "ErrorNs": 2745.9859831159392,
+  "AllocatedBytes": 3894712,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 8017894.275,
+  "ErrorNs": 43837.10670034194,
+  "AllocatedBytes": 312908,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 7149954.361904761,
+  "ErrorNs": 7876.122498563617,
+  "AllocatedBytes": 4157418,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1458777.6885964912,
+  "ErrorNs": 1967.3681299277332,
+  "AllocatedBytes": 5379,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2714846.85546875,
+  "ErrorNs": 445.1383633106056,
+  "AllocatedBytes": 3852176,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 3080287.625,
+  "ErrorNs": 27636.245298337293,
+  "AllocatedBytes": 621635,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 3558024.3083333327,
+  "ErrorNs": 11545.738086138414,
+  "AllocatedBytes": 4467239,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1445180.0109375,
+  "ErrorNs": 1220.357150903168,
+  "AllocatedBytes": 3101,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2659531.13125,
+  "ErrorNs": 3802.2235229047074,
+  "AllocatedBytes": 3849944,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6206434.659090909,
+  "ErrorNs": 200051.15719319208,
+  "AllocatedBytes": 3629821,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 13481254.16,
+  "ErrorNs": 31104.988645096753,
+  "AllocatedBytes": 20223226,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 3865024.4897959186,
+  "ErrorNs": 63653.636028684654,
+  "AllocatedBytes": 241945,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 3811848.4333333336,
+  "ErrorNs": 1907.1871510868782,
+  "AllocatedBytes": 4085148,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 38772241.7,
+  "ErrorNs": 240344.8291845801,
+  "AllocatedBytes": 15999232,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 47487361.9375,
+  "ErrorNs": 18141.08482244533,
+  "AllocatedBytes": 32592840,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 113323616.6,
+  "ErrorNs": 167409.24183736093,
+  "AllocatedBytes": 60207768,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 113299489.5,
+  "ErrorNs": 154849.57205865957,
+  "AllocatedBytes": 60207768,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 37950949.95,
+  "ErrorNs": 157099.7823153409,
+  "AllocatedBytes": 2439044,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 44580408.25,
+  "ErrorNs": 77994.75995131019,
+  "AllocatedBytes": 19032972,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 5135334.106976745,
+  "ErrorNs": 74616.42390326814,
+  "AllocatedBytes": 260058,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 11045874.42857143,
+  "ErrorNs": 21997.79922334084,
+  "AllocatedBytes": 16857640,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7725599.65,
+  "ErrorNs": 18871.966932102932,
+  "AllocatedBytes": 260134,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 34961333.4375,
+  "ErrorNs": 13470.909420231172,
+  "AllocatedBytes": 66624040,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 10685263.80625,
+  "ErrorNs": 19536.898145153977,
+  "AllocatedBytes": 260200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 37113933.35,
+  "ErrorNs": 87277.94402699202,
+  "AllocatedBytes": 66624112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 9931100.525,
+  "ErrorNs": 509713.850088248,
+  "AllocatedBytes": 7302347,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 18785809.4,
+  "ErrorNs": 87254.17722358447,
+  "AllocatedBytes": 40442404,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6537933.59375,
+  "ErrorNs": 31493.017460862684,
+  "AllocatedBytes": 483987,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 5428497.1375,
+  "ErrorNs": 5231.691491232409,
+  "AllocatedBytes": 8168296,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 44714995.75,
+  "ErrorNs": 156665.5889651585,
+  "AllocatedBytes": 31991120,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 53418283.75,
+  "ErrorNs": 112806.77083734823,
+  "AllocatedBytes": 65173656,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 123708225.2,
+  "ErrorNs": 684997.2232971021,
+  "AllocatedBytes": 120399200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 123210250,
+  "ErrorNs": 413053.628637493,
+  "AllocatedBytes": 120399200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 64348250.1,
+  "ErrorNs": 2056388.9712416057,
+  "AllocatedBytes": 4856060,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 74309058.2,
+  "ErrorNs": 2559928.426156787,
+  "AllocatedBytes": 38057716,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6896393.32,
+  "ErrorNs": 58663.245399521475,
+  "AllocatedBytes": 520060,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 13147268.954545455,
+  "ErrorNs": 9935.938710624898,
+  "AllocatedBytes": 33704223,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 12625183.353846153,
+  "ErrorNs": 46048.71521271544,
+  "AllocatedBytes": 525815,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 40956262.5,
+  "ErrorNs": 104311.12819484434,
+  "AllocatedBytes": 133239392,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 17170681.557142857,
+  "ErrorNs": 367042.32362229354,
+  "AllocatedBytes": 525523,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 41653989.55,
+  "ErrorNs": 396976.4670339209,
+  "AllocatedBytes": 133239536,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 16439076.66,
+  "ErrorNs": 981629.6364111995,
+  "AllocatedBytes": 14511960,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 27117439.6,
+  "ErrorNs": 384476.335791169,
+  "AllocatedBytes": 80875120,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 11667645.242857143,
+  "ErrorNs": 151594.72925689822,
+  "AllocatedBytes": 968075,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 8007787.27631579,
+  "ErrorNs": 41840.457125768145,
+  "AllocatedBytes": 16335904,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 54935474,
+  "ErrorNs": 147237.632802845,
+  "AllocatedBytes": 63982240,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 63188432.25,
+  "ErrorNs": 690499.6580202378,
+  "AllocatedBytes": 130347312,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 142208216.8,
+  "ErrorNs": 508881.1719782331,
+  "AllocatedBytes": 240789544,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 141973691.6,
+  "ErrorNs": 415644.945512465,
+  "AllocatedBytes": 240789488,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 130915116.8,
+  "ErrorNs": 3447309.719509439,
+  "AllocatedBytes": 9766928,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 141158265.625,
+  "ErrorNs": 1335613.4632298402,
+  "AllocatedBytes": 76119956,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 12462483.338461539,
+  "ErrorNs": 22077.4230149048,
+  "AllocatedBytes": 1040118,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 18302444.775,
+  "ErrorNs": 66357.2322263816,
+  "AllocatedBytes": 67419351,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 22624614.285714287,
+  "ErrorNs": 854924.9156481378,
+  "AllocatedBytes": 1040713,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 50222097.85,
+  "ErrorNs": 117515.98337751762,
+  "AllocatedBytes": 266472688,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 30112929.771428574,
+  "ErrorNs": 1569341.061519506,
+  "AllocatedBytes": 1051783,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 53673679.6875,
+  "ErrorNs": 54495.47957632731,
+  "AllocatedBytes": 266472976,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 29260636.555555552,
+  "ErrorNs": 1846878.7500890584,
+  "AllocatedBytes": 29021600,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 50918413.25,
+  "ErrorNs": 829007.3580307255,
+  "AllocatedBytes": 161746400,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 88395923.5,
+  "ErrorNs": 4085770.899970898,
+  "AllocatedBytes": 127982736,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 108303194.66666667,
+  "ErrorNs": 2458059.290794626,
+  "AllocatedBytes": 260764816,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 268049986,
+  "ErrorNs": 2947092.0649691937,
+  "AllocatedBytes": 19496208,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 268500180.6666667,
+  "ErrorNs": 5387935.4043798745,
+  "AllocatedBytes": 152283104,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 23586313.476190478,
+  "ErrorNs": 88010.67372251289,
+  "AllocatedBytes": 2080137,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 27662635.416666668,
+  "ErrorNs": 191962.24032439588,
+  "AllocatedBytes": 134807408,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 40939805.5,
+  "ErrorNs": 1941383.5580021436,
+  "AllocatedBytes": 2081104,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 72743861,
+  "ErrorNs": 705169.4468921991,
+  "AllocatedBytes": 532973052,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 47657770.75,
+  "ErrorNs": 696620.6839296734,
+  "AllocatedBytes": 2081680,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 77291597.33333333,
+  "ErrorNs": 893184.1413616947,
+  "AllocatedBytes": 532974664,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 61939986.166666664,
+  "ErrorNs": 6646621.4768132465,
+  "AllocatedBytes": 58045436,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 90130368.16666667,
+  "ErrorNs": 4084129.858922893,
+  "AllocatedBytes": 323479584,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 152003305.66666666,
+  "ErrorNs": 2182897.3051201417,
+  "AllocatedBytes": 255907160,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 186070124.66666666,
+  "ErrorNs": 5631890.5174786365,
+  "AllocatedBytes": 521339136,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 542174138.6666666,
+  "ErrorNs": 7214250.592583993,
+  "AllocatedBytes": 38963096,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 522734430.3333333,
+  "ErrorNs": 19534838.430293884,
+  "AllocatedBytes": 304480616,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 44505517.333333336,
+  "ErrorNs": 69840.42624117219,
+  "AllocatedBytes": 4159952,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 51085635.416666664,
+  "ErrorNs": 939759.8716474324,
+  "AllocatedBytes": 269599024,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 83522319.33333333,
+  "ErrorNs": 822540.6271405044,
+  "AllocatedBytes": 4162208,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 137041180.33333334,
+  "ErrorNs": 1760861.6505549566,
+  "AllocatedBytes": 1065872704,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 87248472,
+  "ErrorNs": 2561833.1598106334,
+  "AllocatedBytes": 4167872,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 137104402.66666666,
+  "ErrorNs": 3061073.6719640456,
+  "AllocatedBytes": 1065873856,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2168247.7678571427,
+  "ErrorNs": 48277.59002462773,
+  "AllocatedBytes": 83200,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3407749.348958333,
+  "ErrorNs": 9398.38959227185,
+  "AllocatedBytes": 83290,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2295538.5446428573,
+  "ErrorNs": 30373.00834935067,
+  "AllocatedBytes": 8513,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2670182.2493506493,
+  "ErrorNs": 18157.546145297558,
+  "AllocatedBytes": 8532,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3175064.3518518517,
+  "ErrorNs": 24885.186249362643,
+  "AllocatedBytes": 17478,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3407647.7538461536,
+  "ErrorNs": 70687.27335630027,
+  "AllocatedBytes": 17519,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6174727.971428571,
+  "ErrorNs": 58552.423654145496,
+  "AllocatedBytes": 5760,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7129807.945454547,
+  "ErrorNs": 15784.559902132505,
+  "AllocatedBytes": 5956,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2364016.8952702703,
+  "ErrorNs": 3583.9830184816656,
+  "AllocatedBytes": 17565,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2699650.2813559324,
+  "ErrorNs": 26032.92763981776,
+  "AllocatedBytes": 17588,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3113408.895522388,
+  "ErrorNs": 22349.35766770194,
+  "AllocatedBytes": 17584,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6183982.181818182,
+  "ErrorNs": 26329.067603279425,
+  "AllocatedBytes": 17716,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3396769.0266666664,
+  "ErrorNs": 21587.40786789871,
+  "AllocatedBytes": 17581,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6357698.547826087,
+  "ErrorNs": 27537.61351971469,
+  "AllocatedBytes": 17693,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5245384.64375,
+  "ErrorNs": 18242.44649647406,
+  "AllocatedBytes": 166535,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7482560.084210527,
+  "ErrorNs": 26970.859046701964,
+  "AllocatedBytes": 166627,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2972284.5026041665,
+  "ErrorNs": 4575.879705145438,
+  "AllocatedBytes": 17002,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3215816.665217391,
+  "ErrorNs": 19527.450712265836,
+  "AllocatedBytes": 17047,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4998940.286666666,
+  "ErrorNs": 151633.34471751,
+  "AllocatedBytes": 35020,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5861743.201923076,
+  "ErrorNs": 8799.27326197737,
+  "AllocatedBytes": 35041,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10161851.366666665,
+  "ErrorNs": 14100.599651801027,
+  "AllocatedBytes": 11786,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 11887529.440000001,
+  "ErrorNs": 55931.222762602236,
+  "AllocatedBytes": 11786,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2810681.8046875,
+  "ErrorNs": 20179.719748627787,
+  "AllocatedBytes": 35102,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4063154.3944444447,
+  "ErrorNs": 18591.128181450826,
+  "AllocatedBytes": 35151,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4465701.735849057,
+  "ErrorNs": 41619.63602223147,
+  "AllocatedBytes": 35115,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10334977.4,
+  "ErrorNs": 25782.222064396738,
+  "AllocatedBytes": 35325,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5052761.363636362,
+  "ErrorNs": 15060.546169873629,
+  "AllocatedBytes": 35151,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10812348.25,
+  "ErrorNs": 24967.275579840123,
+  "AllocatedBytes": 35325,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 18786179.6875,
+  "ErrorNs": 18393.87438204774,
+  "AllocatedBytes": 333298,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 21390701.228571426,
+  "ErrorNs": 206126.44806725753,
+  "AllocatedBytes": 333369,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4008648.446875,
+  "ErrorNs": 52434.93993339963,
+  "AllocatedBytes": 33982,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4023477.843902439,
+  "ErrorNs": 21165.175874221084,
+  "AllocatedBytes": 33954,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9726145.533333335,
+  "ErrorNs": 11771.30905404237,
+  "AllocatedBytes": 70053,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 13092760.600000001,
+  "ErrorNs": 119659.36448614001,
+  "AllocatedBytes": 70160,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 13004516.683333334,
+  "ErrorNs": 50033.83723431436,
+  "AllocatedBytes": 23372,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 15552834.266666666,
+  "ErrorNs": 107067.59261075445,
+  "AllocatedBytes": 23483,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5873520.830769231,
+  "ErrorNs": 43563.352146882746,
+  "AllocatedBytes": 70233,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8653874.02352941,
+  "ErrorNs": 38825.669529510305,
+  "AllocatedBytes": 70314,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8651029.397058824,
+  "ErrorNs": 37476.60694004188,
+  "AllocatedBytes": 70314,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 20311607.171428572,
+  "ErrorNs": 63505.74894789819,
+  "AllocatedBytes": 70649,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9773615.283333333,
+  "ErrorNs": 22709.65537006116,
+  "AllocatedBytes": 70346,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 20501183.035714287,
+  "ErrorNs": 26099.059822275107,
+  "AllocatedBytes": 70649,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 37611909.666666664,
+  "ErrorNs": 224024.7142149506,
+  "AllocatedBytes": 666596,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 43536076.416666664,
+  "ErrorNs": 108972.19100764628,
+  "AllocatedBytes": 666596,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 19674034.708333332,
+  "ErrorNs": 86925.13096317588,
+  "AllocatedBytes": 140122,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 19466593.75,
+  "ErrorNs": 610315.3261879052,
+  "AllocatedBytes": 140122,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 25408106.388888884,
+  "ErrorNs": 187063.41513731735,
+  "AllocatedBytes": 46744,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 25915962.944444444,
+  "ErrorNs": 260308.8945937033,
+  "AllocatedBytes": 46744,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10556300.61904762,
+  "ErrorNs": 36354.97235071599,
+  "AllocatedBytes": 140445,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 16239018.518518517,
+  "ErrorNs": 88415.95672942711,
+  "AllocatedBytes": 140603,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 15715886.1,
+  "ErrorNs": 140234.90230356398,
+  "AllocatedBytes": 140558,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 39350142.416666664,
+  "ErrorNs": 288148.94187570823,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 17890429,
+  "ErrorNs": 96594.056531262,
+  "AllocatedBytes": 140603,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 38774350.666666664,
+  "ErrorNs": 327951.104104342,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 75112173.66666667,
+  "ErrorNs": 150452.79348141435,
+  "AllocatedBytes": 1333192,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 87927465.16666667,
+  "ErrorNs": 255128.09622657098,
+  "AllocatedBytes": 1333192,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 31756159.75,
+  "ErrorNs": 243275.91355166226,
+  "AllocatedBytes": 280452,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 36055739.5,
+  "ErrorNs": 91587.77340491925,
+  "AllocatedBytes": 280452,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 50887711.833333336,
+  "ErrorNs": 729572.1177362188,
+  "AllocatedBytes": 93156,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 55508177.083333336,
+  "ErrorNs": 215429.95220422643,
+  "AllocatedBytes": 93156,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 20764194.380952377,
+  "ErrorNs": 58095.88389680097,
+  "AllocatedBytes": 280889,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 33123284.666666668,
+  "ErrorNs": 77083.65427360998,
+  "AllocatedBytes": 281316,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 27962197.916666668,
+  "ErrorNs": 283259.1846378777,
+  "AllocatedBytes": 281316,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 76292097.33333333,
+  "ErrorNs": 1014259.7007715502,
+  "AllocatedBytes": 282312,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 29916024.25,
+  "ErrorNs": 665727.8627634912,
+  "AllocatedBytes": 281316,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 79106291.66666667,
+  "ErrorNs": 500876.0612227618,
+  "AllocatedBytes": 282312,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 11649291.75,
+  "ErrorNs": 4586.3376524739215,
+  "AllocatedBytes": 44384,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 129807333.25,
+  "ErrorNs": 466361.5186934473,
+  "AllocatedBytes": 276538896,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1457511.3315789476,
+  "ErrorNs": 3406.968113582116,
+  "AllocatedBytes": 3266,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 4535151.5625,
+  "ErrorNs": 15169.821026861579,
+  "AllocatedBytes": 8007860,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1447411.830357143,
+  "ErrorNs": 1834.0756786491365,
+  "AllocatedBytes": 3225,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 4695441.135483871,
+  "ErrorNs": 5930.553107125904,
+  "AllocatedBytes": 8007861,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 8758172.363636361,
+  "ErrorNs": 9793.11687827015,
+  "AllocatedBytes": 0,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8734234.69117647,
+  "ErrorNs": 3048.675638631133,
+  "AllocatedBytes": 430,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 988242.1468253969,
+  "ErrorNs": 364.93756365202955,
+  "AllocatedBytes": 1602,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 163961.88038793104,
+  "ErrorNs": 90.08389374105194,
+  "AllocatedBytes": 181,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1147478.4118055557,
+  "ErrorNs": 434.6542255538986,
+  "AllocatedBytes": 1598,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 158729.7485416667,
+  "ErrorNs": 56.691914536244816,
+  "AllocatedBytes": 180,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1496989.585227273,
+  "ErrorNs": 14465.148894035474,
+  "AllocatedBytes": 296,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2660869.9625,
+  "ErrorNs": 18222.727822790755,
+  "AllocatedBytes": 341,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2405711.840625,
+  "ErrorNs": 18629.499413053007,
+  "AllocatedBytes": 369,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6323014.504347825,
+  "ErrorNs": 13654.717296030632,
+  "AllocatedBytes": 498,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1393324.8705357143,
+  "ErrorNs": 552.0027848280527,
+  "AllocatedBytes": 148,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3205119.3699999996,
+  "ErrorNs": 28066.41512289245,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2209063.7264705887,
+  "ErrorNs": 6894.86638252275,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8469194.305263158,
+  "ErrorNs": 29276.53935520296,
+  "AllocatedBytes": 322,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1386649.0870535716,
+  "ErrorNs": 790.8773151169556,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3167267.0900000003,
+  "ErrorNs": 51963.644100857506,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2283778.912121212,
+  "ErrorNs": 2382.4423741794094,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8121417.978947368,
+  "ErrorNs": 50336.59874345343,
+  "AllocatedBytes": 322,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1514524.8464285713,
+  "ErrorNs": 6668.260457194176,
+  "AllocatedBytes": 112,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2855566.4625,
+  "ErrorNs": 47318.47333381555,
+  "AllocatedBytes": 170,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3203931.46,
+  "ErrorNs": 3761.9241504066085,
+  "AllocatedBytes": 158,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7012333.718181817,
+  "ErrorNs": 17124.925875350124,
+  "AllocatedBytes": 324,
+  "Note": "device: GPU (Apple M1), Metal"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2703963.53125,
+  "ErrorNs": 2485.7425331439154,
+  "AllocatedBytes": 90064,
+  "Note": "worst frame 3.32 ms, p99 3.20 ms, over 289 frames; GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3233018.2333333334,
+  "ErrorNs": 4418.48986339115,
+  "AllocatedBytes": 92399,
+  "Note": "worst frame 3.65 ms, p99 3.57 ms, over 425 frames; GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2525982.553125,
+  "ErrorNs": 3326.296545566533,
+  "AllocatedBytes": 345576,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3045856.634375,
+  "ErrorNs": 2540.8729943857156,
+  "AllocatedBytes": 347657,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 702391.7776785714,
+  "ErrorNs": 511.00646828331276,
+  "AllocatedBytes": 24317,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 98560.78567708333,
+  "ErrorNs": 55.60243115343175,
+  "AllocatedBytes": 22619,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 8917467.453125,
+  "ErrorNs": 4869.597808844751,
+  "AllocatedBytes": 4139734,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels; GPU calls per operation: 6"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8268418.98888889,
+  "ErrorNs": 7136.4217355604305,
+  "AllocatedBytes": 4141820,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels; GPU calls per operation: 5"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 6856700.4421052635,
+  "ErrorNs": 9600.14457156265,
+  "AllocatedBytes": 139363,
+  "Note": "GPU calls per operation: 26"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 7519833.760000001,
+  "ErrorNs": 14786.195395092354,
+  "AllocatedBytes": 141582,
+  "Note": "GPU calls per operation: 25"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2600977.2125,
+  "ErrorNs": 1941.6320963617363,
+  "AllocatedBytes": 88576,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3150029.296875,
+  "ErrorNs": 3685.177614710853,
+  "AllocatedBytes": 90874,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3640003.3299999996,
+  "ErrorNs": 2202.1585412584504,
+  "AllocatedBytes": 88596,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6127972.8875,
+  "ErrorNs": 1306.5897667643355,
+  "AllocatedBytes": 90923,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3406465.6291666664,
+  "ErrorNs": 3236.337071663481,
+  "AllocatedBytes": 93022,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4392207.682291666,
+  "ErrorNs": 2164.252089207799,
+  "AllocatedBytes": 95426,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4271148.4375,
+  "ErrorNs": 2169.7441817496338,
+  "AllocatedBytes": 93054,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5807399.96875,
+  "ErrorNs": 7722.024846330381,
+  "AllocatedBytes": 95415,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 6418738.04375,
+  "ErrorNs": 1551.9164039231057,
+  "AllocatedBytes": 73145,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8920662.729411764,
+  "ErrorNs": 5865.674203369104,
+  "AllocatedBytes": 75605,
+  "Note": "GPU calls per operation: 1"
+ }
+]
