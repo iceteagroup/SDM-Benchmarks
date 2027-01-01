@@ -1,0 +1,3488 @@
+[
+{
+"Suite": "ComplexVector",
+"Case": "",
+"Impl": "SDM new",
+"MedianMs": 97.07533025,
+"Runs": [
+97.07533
+],
+"RelativeError": 0.01358113982561623
+},
+{
+"Suite": "DetectEdges",
+"Case": "",
+"Impl": "Magick",
+"MedianMs": 126.67539775,
+"Runs": [
+126.675398
+],
+"RelativeError": 0.0010182008551172397
+},
+{
+"Suite": "DetectEdges",
+"Case": "",
+"Impl": "NetVips",
+"MedianMs": 14.133798080000002,
+"Runs": [
+14.133798
+],
+"RelativeError": 0.006201128850701512
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawBeziers",
+"Impl": "SDM new",
+"MedianMs": 2.9545376796875,
+"Runs": [
+2.841862,
+2.954538,
+3.076562
+],
+"RelativeError": 0.020651200573621693
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawBeziers",
+"Impl": "SkiaSharp",
+"MedianMs": 20.55202574285714,
+"Runs": [
+20.082171,
+20.552026,
+20.929834
+],
+"RelativeError": 0.010621937035136123
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawBeziers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 4.691909625,
+"Runs": [
+4.547109,
+4.69191,
+4.709577
+],
+"RelativeError": 0.008474574984041331
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawPolygon",
+"Impl": "SDM new",
+"MedianMs": 0.5668711786764705,
+"Runs": [
+0.566997,
+0.555772,
+0.566871
+],
+"RelativeError": 0.016426390051860043
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawPolygon",
+"Impl": "SkiaSharp",
+"MedianMs": 4.208794047916667,
+"Runs": [
+4.270932,
+4.208794,
+3.997921
+],
+"RelativeError": 0.01735459144154114
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=DrawPolygon",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 1.0693029444444444,
+"Runs": [
+1.069303,
+1.09381,
+1.052132
+],
+"RelativeError": 0.00859324681030331
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=EllipseStressTest",
+"Impl": "SDM new",
+"MedianMs": 5.894273365625,
+"Runs": [
+5.905964,
+5.876388,
+5.894273
+],
+"RelativeError": 0.011518413649320242
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=EllipseStressTest",
+"Impl": "SkiaSharp",
+"MedianMs": 47.8088938,
+"Runs": [
+47.97119,
+47.534609,
+47.808894
+],
+"RelativeError": 0.012561105181065799
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=EllipseStressTest",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 8.96832108125,
+"Runs": [
+9.010212,
+8.77776,
+8.968321
+],
+"RelativeError": 0.013986363723051962
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillPathGradientBrush",
+"Impl": "SDM new",
+"MedianMs": 2.7714390350877194,
+"Runs": [
+2.771439,
+2.800432,
+2.679981
+],
+"RelativeError": 0.023842787478730355
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillPathGradientBrush",
+"Impl": "SkiaSharp",
+"MedianMs": 3.9997574947916665,
+"Runs": [
+3.977304,
+3.999757,
+4.111663
+],
+"RelativeError": 0.02049170041579248
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillPathGradientBrush",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 1.0989439819444444,
+"Runs": [
+1.079242,
+1.098944,
+1.117742
+],
+"RelativeError": 0.03410240561581687
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillRectangle",
+"Impl": "SDM new",
+"MedianMs": 0.5564611215909091,
+"Runs": [
+0.57521,
+0.556461,
+0.547959
+],
+"RelativeError": 0.020468982371952125
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillRectangle",
+"Impl": "SkiaSharp",
+"MedianMs": 1.3473748296874999,
+"Runs": [
+1.323868,
+1.349872,
+1.347375
+],
+"RelativeError": 0.019865848554729837
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillRectangle",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.751778198076923,
+"Runs": [
+0.743026,
+0.775566,
+0.751778
+],
+"RelativeError": 0.018467428459850995
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillWithPattern",
+"Impl": "SDM new",
+"MedianMs": 0.17734121992924526,
+"Runs": [
+0.177341,
+0.185941,
+0.175929
+],
+"RelativeError": 0.01885751685692789
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillWithPattern",
+"Impl": "SkiaSharp",
+"MedianMs": 3.4689791510416663,
+"Runs": [
+3.422772,
+3.476771,
+3.468979
+],
+"RelativeError": 0.014887738878977526
+},
+{
+"Suite": "DrawShapes",
+"Case": "Case=FillWithPattern",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.8469276114583334,
+"Runs": [
+0.870789,
+0.846928,
+0.83758
+],
+"RelativeError": 0.017167139168255272
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Decorated",
+"Impl": "SDM new",
+"MedianMs": 0.311469822265625,
+"Runs": [
+0.31147,
+0.319482,
+0.299052
+],
+"RelativeError": 0.004679816242382204
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Decorated",
+"Impl": "SkiaSharp",
+"MedianMs": 1.80980745,
+"Runs": [
+1.834388,
+1.809807,
+1.793627
+],
+"RelativeError": 0.00669428940818566
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Decorated",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.3638319775,
+"Runs": [
+0.381883,
+0.363832,
+0.360818
+],
+"RelativeError": 0.01770916207907193
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Outlined",
+"Impl": "SDM new",
+"MedianMs": 11.624765109090909,
+"Runs": [
+11.766044,
+11.624765,
+11.434457
+],
+"RelativeError": 0.010295560022539256
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Outlined",
+"Impl": "SkiaSharp",
+"MedianMs": 36.8493864375,
+"Runs": [
+35.124021,
+37.6382,
+36.849386
+],
+"RelativeError": 0.01352913135552146
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Outlined",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 7.815302926470588,
+"Runs": [
+7.82801,
+7.777988,
+7.815303
+],
+"RelativeError": 0.007537074973290493
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Plain",
+"Impl": "SDM new",
+"MedianMs": 0.27787399715909095,
+"Runs": [
+0.317952,
+0.275761,
+0.277874
+],
+"RelativeError": 0.010895096874963832
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Plain",
+"Impl": "SkiaSharp",
+"MedianMs": 1.4922886000000002,
+"Runs": [
+1.477034,
+1.492289,
+1.51406
+],
+"RelativeError": 0.01286228750995056
+},
+{
+"Suite": "DrawText",
+"Case": "Case=Plain",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.2922677279411765,
+"Runs": [
+0.304838,
+0.292268,
+0.280646
+],
+"RelativeError": 0.024022944715552958
+},
+{
+"Suite": "DrawText",
+"Case": "Case=RepeatedGlyphs",
+"Impl": "SDM new",
+"MedianMs": 0.2688401098345588,
+"Runs": [
+0.276349,
+0.26884,
+0.261392
+],
+"RelativeError": 0.002456363659830134
+},
+{
+"Suite": "DrawText",
+"Case": "Case=RepeatedGlyphs",
+"Impl": "SkiaSharp",
+"MedianMs": 1.552969234375,
+"Runs": [
+1.602971,
+1.552969,
+1.544775
+],
+"RelativeError": 0.019289778135190224
+},
+{
+"Suite": "DrawText",
+"Case": "Case=RepeatedGlyphs",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.2731163308035714,
+"Runs": [
+0.283447,
+0.271133,
+0.273116
+],
+"RelativeError": 0.006456556753462169
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=all-states",
+"Impl": "SDM new",
+"MedianMs": 26.929046875,
+"Runs": [
+26.063005,
+27.572186,
+26.929047
+],
+"RelativeError": 0.03140217707075592
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=all-states",
+"Impl": "SkiaSharp",
+"MedianMs": 53.4773500625,
+"Runs": [
+53.414465,
+53.47735,
+55.088544
+],
+"RelativeError": 0.009199478926177958
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=all-states",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 29.955513850000003,
+"Runs": [
+29.955514,
+30.202694,
+29.052306
+],
+"RelativeError": 0.028518563280366283
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=mississippi",
+"Impl": "SDM new",
+"MedianMs": 0.29092043529411765,
+"Runs": [
+0.29092,
+0.356601,
+0.284626
+],
+"RelativeError": 0.029584907062726727
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=mississippi",
+"Impl": "SkiaSharp",
+"MedianMs": 0.7870823364583333,
+"Runs": [
+0.808782,
+0.77915,
+0.787082
+],
+"RelativeError": 0.009464662506306216
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=mississippi",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.3260922352678572,
+"Runs": [
+0.322018,
+0.351026,
+0.326092
+],
+"RelativeError": 0.015372518435582735
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=utah",
+"Impl": "SDM new",
+"MedianMs": 0.3193195479525862,
+"Runs": [
+0.325138,
+0.31932,
+0.315114
+],
+"RelativeError": 0.003698605751458907
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=utah",
+"Impl": "SkiaSharp",
+"MedianMs": 0.5991733861607142,
+"Runs": [
+0.599173,
+0.69368,
+0.579071
+],
+"RelativeError": 0.012837991228642081
+},
+{
+"Suite": "FillPolygon",
+"Case": "Case=utah",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.31086592586206896,
+"Runs": [
+0.310866,
+0.329779,
+0.305066
+],
+"RelativeError": 0.020416560688818412
+},
+{
+"Suite": "GaussianBlur",
+"Case": "",
+"Impl": "Magick",
+"MedianMs": 845.42855925,
+"Runs": [
+845.428559
+],
+"RelativeError": 0.0037255164308734223
+},
+{
+"Suite": "GaussianBlur",
+"Case": "",
+"Impl": "NetVips",
+"MedianMs": 14.580326444444443,
+"Runs": [
+14.580326
+],
+"RelativeError": 0.011525644984536424
+},
+{
+"Suite": "GaussianBlur",
+"Case": "",
+"Impl": "SkiaSharp",
+"MedianMs": 38.808263350000004,
+"Runs": [
+38.808263
+],
+"RelativeError": 0.009038018264413732
+},
+{
+"Suite": "JpegDecode",
+"Case": "",
+"Impl": "SDM new",
+"MedianMs": 155.3280025,
+"Runs": [
+155.328002
+],
+"RelativeError": 0.007124470801471102
+},
+{
+"Suite": "JpegDecode",
+"Case": "",
+"Impl": "SkiaSharp",
+"MedianMs": 270.08903039999996,
+"Runs": [
+270.08903
+],
+"RelativeError": 0.012763823366015802
+},
+{
+"Suite": "JpegDecode",
+"Case": "",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 263.70337725,
+"Runs": [
+263.703377
+],
+"RelativeError": 0.0014597452894077791
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 11.110438757142859,
+"Runs": [
+11.110439
+],
+"RelativeError": 0.02830150146779345
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 26.581325208333336,
+"Runs": [
+26.581325
+],
+"RelativeError": 0.0011394333252310322
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 27.68406055,
+"Runs": [
+27.684061
+],
+"RelativeError": 0.005822169283853418
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 7.699861605263158,
+"Runs": [
+7.699862
+],
+"RelativeError": 0.0072683311803874535
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 19.653999785714284,
+"Runs": [
+19.654
+],
+"RelativeError": 0.0054062363600039885
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 20.247862075,
+"Runs": [
+20.247862
+],
+"RelativeError": 0.0018735961772302395
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 8.927549453125,
+"Runs": [
+8.927549
+],
+"RelativeError": 0.00358107921744975
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 21.832007828571427,
+"Runs": [
+21.832008
+],
+"RelativeError": 0.007956401592413984
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=adobergb-icc.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 22.7479698,
+"Runs": [
+22.74797
+],
+"RelativeError": 0.0031445303859911735
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 14.250205036363637,
+"Runs": [
+14.250205
+],
+"RelativeError": 0.0032569153529762133
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 39.441387,
+"Runs": [
+39.441387
+],
+"RelativeError": 0.002675339452019899
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 44.94102645,
+"Runs": [
+44.941026
+],
+"RelativeError": 0.0074415673089912645
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 8.411417265625,
+"Runs": [
+8.411417
+],
+"RelativeError": 0.008321953633155837
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 20.53880475,
+"Runs": [
+20.538805
+],
+"RelativeError": 0.0021276425413183234
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 26.374954166666665,
+"Runs": [
+26.374954
+],
+"RelativeError": 0.033111224149497874
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 10.082286466666668,
+"Runs": [
+10.082286
+],
+"RelativeError": 0.011833464706377465
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 23.194634791666665,
+"Runs": [
+23.194635
+],
+"RelativeError": 0.000669396790069624
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=cmyk.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 28.4650914375,
+"Runs": [
+28.465091
+],
+"RelativeError": 0.015733061353703802
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 74.7245372,
+"Runs": [
+74.724537
+],
+"RelativeError": 0.011187715648705647
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 189.6413755,
+"Runs": [
+189.641376
+],
+"RelativeError": 0.0021651274857035887
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 211.9408344,
+"Runs": [
+211.940834
+],
+"RelativeError": 0.0011262637940862373
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 48.827637100000004,
+"Runs": [
+48.827637
+],
+"RelativeError": 0.015039296729658383
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 120.25748525,
+"Runs": [
+120.257485
+],
+"RelativeError": 0.003736086045610824
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 140.1921168,
+"Runs": [
+140.192117
+],
+"RelativeError": 0.018167807982637927
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 55.39636025,
+"Runs": [
+55.39636
+],
+"RelativeError": 0.003279703068949829
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 144.972516,
+"Runs": [
+144.972516
+],
+"RelativeError": 0.0042000378916122235
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large-badrst-progressive.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 168.79196480000002,
+"Runs": [
+168.791965
+],
+"RelativeError": 0.009557030622174263
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 152.9149298,
+"Runs": [
+152.91493
+],
+"RelativeError": 0.013112598537235282
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 377.95269325,
+"Runs": [
+377.952693
+],
+"RelativeError": 0.0017942595594071355
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 405.141736,
+"Runs": [
+405.141736
+],
+"RelativeError": 0.001670922225201148
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 91.7932608,
+"Runs": [
+91.793261
+],
+"RelativeError": 0.010431624008843973
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 240.2363234,
+"Runs": [
+240.236323
+],
+"RelativeError": 0.01428010409123083
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 260.6237366,
+"Runs": [
+260.623737
+],
+"RelativeError": 0.002781380371742121
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 116.61244225,
+"Runs": [
+116.612442
+],
+"RelativeError": 0.009646524435598847
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 301.7396818,
+"Runs": [
+301.739682
+],
+"RelativeError": 0.0045480666496355935
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=large.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 317.49257939999995,
+"Runs": [
+317.492579
+],
+"RelativeError": 0.0014852518981065973
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 18.106236577777782,
+"Runs": [
+18.106237
+],
+"RelativeError": 0.008882851354696764
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 44.3164628125,
+"Runs": [
+44.316463
+],
+"RelativeError": 0.001912055151062918
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 46.92244575,
+"Runs": [
+46.922446
+],
+"RelativeError": 0.006825621628527383
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 12.5077535,
+"Runs": [
+12.507753
+],
+"RelativeError": 0.005398874363426649
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 32.38112275,
+"Runs": [
+32.381123
+],
+"RelativeError": 0.009993978741198555
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 31.49754155,
+"Runs": [
+31.497542
+],
+"RelativeError": 0.005224008556120128
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 14.87911331111111,
+"Runs": [
+14.879113
+],
+"RelativeError": 0.015608731836804609
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 35.270480125,
+"Runs": [
+35.27048
+],
+"RelativeError": 0.0029783120093551515
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=mid-420-exif.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 36.05476925,
+"Runs": [
+36.054769
+],
+"RelativeError": 0.0017128307207740767
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 2.88872155859375,
+"Runs": [
+2.888722
+],
+"RelativeError": 0.00034603833905646304
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 6.924388115625,
+"Runs": [
+6.924388
+],
+"RelativeError": 0.016321463989052716
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 7.6916669,
+"Runs": [
+7.691667
+],
+"RelativeError": 0.005850929726416091
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 1.5695795135416668,
+"Runs": [
+1.56958
+],
+"RelativeError": 0.013873210351649705
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 3.755156629166667,
+"Runs": [
+3.755157
+],
+"RelativeError": 0.0054380115848439384
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 4.482512795833332,
+"Runs": [
+4.482513
+],
+"RelativeError": 0.0007595214725918195
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 2.05694601625,
+"Runs": [
+2.056946
+],
+"RelativeError": 0.014064104227006281
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 4.613106168750001,
+"Runs": [
+4.613106
+],
+"RelativeError": 0.014066323069851639
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=small-444.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 5.35897663125,
+"Runs": [
+5.358977
+],
+"RelativeError": 0.0015340278546693853
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=100",
+"Impl": "SDM new",
+"MedianMs": 13.058193125,
+"Runs": [
+13.058193
+],
+"RelativeError": 0.00158954079644082
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=100",
+"Impl": "SkiaSharp",
+"MedianMs": 31.4065552,
+"Runs": [
+31.406555
+],
+"RelativeError": 0.019719084452282102
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=100",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 33.3722286875,
+"Runs": [
+33.372229
+],
+"RelativeError": 0.0011152024249684713
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=75",
+"Impl": "SDM new",
+"MedianMs": 7.71103460625,
+"Runs": [
+7.711035
+],
+"RelativeError": 0.004828708545720226
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=75",
+"Impl": "SkiaSharp",
+"MedianMs": 19.947863125,
+"Runs": [
+19.947863
+],
+"RelativeError": 0.0003241669324903467
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=75",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 21.0553444,
+"Runs": [
+21.055344
+],
+"RelativeError": 0.0024629592784620267
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=90",
+"Impl": "SDM new",
+"MedianMs": 8.882085224999999,
+"Runs": [
+8.882085
+],
+"RelativeError": 0.003992819924041836
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=90",
+"Impl": "SkiaSharp",
+"MedianMs": 22.68525237142857,
+"Runs": [
+22.685252
+],
+"RelativeError": 0.01371388143713242
+},
+{
+"Suite": "JpegEncode",
+"Case": "Image=ycck.jpg, Quality=90",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 23.751796366666667,
+"Runs": [
+23.751796
+],
+"RelativeError": 0.00196328902458337
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-1080p",
+"Impl": "SDM new",
+"MedianMs": 5.1141942370370375,
+"Runs": [
+5.223687,
+5.114194,
+4.239923
+],
+"RelativeError": 0.04947598323326334
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-1080p",
+"Impl": "SkiaSharp",
+"MedianMs": 50.11872525,
+"Runs": [
+50.118725,
+51.999503,
+42.733227
+],
+"RelativeError": 0.01979928992979748
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-1080p",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 26.637802333333333,
+"Runs": [
+29.483981,
+26.637802,
+24.82415
+],
+"RelativeError": 0.022264524168708593
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-4K",
+"Impl": "SDM new",
+"MedianMs": 21.265052133333334,
+"Runs": [
+21.265052,
+22.153055,
+17.987638
+],
+"RelativeError": 0.02488459196881578
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-4K",
+"Impl": "SkiaSharp",
+"MedianMs": 214.3130476,
+"Runs": [
+221.128486,
+213.207644,
+214.313048
+],
+"RelativeError": 0.02287089705771353
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Blur-4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 167.50888825,
+"Runs": [
+167.508888,
+165.243508,
+196.593226
+],
+"RelativeError": 0.03306959887203613
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-1080p",
+"Impl": "SDM new",
+"MedianMs": 10.55188698181818,
+"Runs": [
+10.551887,
+10.64406,
+9.167695
+],
+"RelativeError": 0.029670447134471378
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-1080p",
+"Impl": "SkiaSharp",
+"MedianMs": 26.392741766666667,
+"Runs": [
+26.229181,
+26.910808,
+26.392742
+],
+"RelativeError": 0.02181262707680674
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-1080p",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 19.969421875,
+"Runs": [
+20.080049,
+19.969422,
+19.757871
+],
+"RelativeError": 0.005989713634143044
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-4K",
+"Impl": "SDM new",
+"MedianMs": 30.6236275625,
+"Runs": [
+30.623628,
+38.305991,
+28.463107
+],
+"RelativeError": 0.04054642778378634
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-4K",
+"Impl": "SkiaSharp",
+"MedianMs": 106.23393525,
+"Runs": [
+106.233935,
+107.469231,
+105.600683
+],
+"RelativeError": 0.011613472312511256
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Enlarge-4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 79.61857025,
+"Runs": [
+84.219008,
+79.61857,
+79.298772
+],
+"RelativeError": 0.014553568458953933
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-1080p",
+"Impl": "SDM new",
+"MedianMs": 12.890185599999999,
+"Runs": [
+12.608165,
+17.29642,
+12.890186
+],
+"RelativeError": 0.031169198618640814
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-1080p",
+"Impl": "SkiaSharp",
+"MedianMs": 28.46369265,
+"Runs": [
+30.024614,
+28.259245,
+28.463693
+],
+"RelativeError": 0.021749239154322902
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-1080p",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 21.082292857142857,
+"Runs": [
+22.774213,
+21.082293,
+20.685515
+],
+"RelativeError": 0.02205882802254489
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-4K",
+"Impl": "SDM new",
+"MedianMs": 61.8478553,
+"Runs": [
+57.766002,
+66.754031,
+61.847855
+],
+"RelativeError": 0.058438271555203376
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-4K",
+"Impl": "SkiaSharp",
+"MedianMs": 115.3531768,
+"Runs": [
+120.648169,
+115.353177,
+112.288269
+],
+"RelativeError": 0.02859975375385768
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Rotate-4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 85.1695253,
+"Runs": [
+85.169525,
+88.631226,
+84.301115
+],
+"RelativeError": 0.006971108135183034
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-1080p",
+"Impl": "SDM new",
+"MedianMs": 8.2529791,
+"Runs": [
+8.870822,
+8.252979,
+7.545273
+],
+"RelativeError": 0.01207349604534084
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-1080p",
+"Impl": "SkiaSharp",
+"MedianMs": 35.647597,
+"Runs": [
+40.911206,
+35.647597,
+32.862151
+],
+"RelativeError": 0.007575025505610772
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-1080p",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 25.498731366666668,
+"Runs": [
+26.777433,
+24.912235,
+25.498731
+],
+"RelativeError": 0.012078097617710351
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-4K",
+"Impl": "SDM new",
+"MedianMs": 41.465458375,
+"Runs": [
+45.959756,
+41.379379,
+41.465458
+],
+"RelativeError": 0.019737120490056118
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-4K",
+"Impl": "SkiaSharp",
+"MedianMs": 183.76841140000002,
+"Runs": [
+197.294639,
+175.898411,
+183.768411
+],
+"RelativeError": 0.015450419028863504
+},
+{
+"Suite": "LargeImages",
+"Case": "Case=Shadow-4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 148.10408025,
+"Runs": [
+150.21944,
+148.10408,
+144.25652
+],
+"RelativeError": 0.013005134048806322
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "MagicScaler",
+"MedianMs": 342.99022160000004,
+"Runs": [
+342.990222
+],
+"RelativeError": 0.02302236558662067
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "Magick",
+"MedianMs": 1361.6607232000001,
+"Runs": [
+1361.660723
+],
+"RelativeError": 0.01153405016204685
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "Magick SizeHint",
+"MedianMs": 345.2054425,
+"Runs": [
+345.205443
+],
+"RelativeError": 0.001284080617128139
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "NetVips",
+"MedianMs": 356.7831428,
+"Runs": [
+356.783143
+],
+"RelativeError": 0.0017685103697114935
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "NetVips FullDecode",
+"MedianMs": 488.655835,
+"Runs": [
+488.655835
+],
+"RelativeError": 0.0025926768606466424
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "SDM new",
+"MedianMs": 278.77694660000003,
+"Runs": [
+278.776947
+],
+"RelativeError": 0.022264841062957813
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "SkiaSharp",
+"MedianMs": 681.42384925,
+"Runs": [
+681.423849
+],
+"RelativeError": 0.010054802057434566
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 623.8508488,
+"Runs": [
+623.850849
+],
+"RelativeError": 0.008244365958278908
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "SkiaSharp TargetSize",
+"MedianMs": 409.92935,
+"Runs": [
+409.92935
+],
+"RelativeError": 0.01145490406750595
+},
+{
+"Suite": "LoadResizeSave",
+"Case": "",
+"Impl": "SkiaSharp TargetSize 3.119.1",
+"MedianMs": 328.18909560000003,
+"Runs": [
+328.189096
+],
+"RelativeError": 0.005632208118406752
+},
+{
+"Suite": "MapRender",
+"Case": "",
+"Impl": "SDM new",
+"MedianMs": 12.9650341875,
+"Runs": [
+12.965034
+],
+"RelativeError": 0.02049166156025513
+},
+{
+"Suite": "MapRender",
+"Case": "",
+"Impl": "SkiaSharp",
+"MedianMs": 73.2933255,
+"Runs": [
+73.293325
+],
+"RelativeError": 0.008891443585425103
+},
+{
+"Suite": "MapRender",
+"Case": "",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 27.1168246875,
+"Runs": [
+27.116825
+],
+"RelativeError": 0.012219842212195945
+},
+{
+"Suite": "Processing",
+"Case": "Case=Crop",
+"Impl": "Magick",
+"MedianMs": 2.55107246484375,
+"Runs": [
+2.551072
+],
+"RelativeError": 0.0018796889133108105
+},
+{
+"Suite": "Processing",
+"Case": "Case=Crop",
+"Impl": "NetVips",
+"MedianMs": 0.6841194379464286,
+"Runs": [
+0.684119
+],
+"RelativeError": 0.03158570044489164
+},
+{
+"Suite": "Processing",
+"Case": "Case=Crop",
+"Impl": "SDM new",
+"MedianMs": 0.22332385386904763,
+"Runs": [
+0.225267,
+0.223324,
+0.200833
+],
+"RelativeError": 0.03728855351314872
+},
+{
+"Suite": "Processing",
+"Case": "Case=Crop",
+"Impl": "SkiaSharp",
+"MedianMs": 0.3665868583333333,
+"Runs": [
+0.366587,
+0.416464,
+0.349901
+],
+"RelativeError": 0.028078569441944107
+},
+{
+"Suite": "Processing",
+"Case": "Case=Crop",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.35947229008620685,
+"Runs": [
+0.359472,
+0.359507,
+0.341599
+],
+"RelativeError": 0.021028602484823154
+},
+{
+"Suite": "Processing",
+"Case": "Case=Resize",
+"Impl": "Magick",
+"MedianMs": 48.014348649999995,
+"Runs": [
+48.014349
+],
+"RelativeError": 0.009843259443183055
+},
+{
+"Suite": "Processing",
+"Case": "Case=Resize",
+"Impl": "NetVips",
+"MedianMs": 7.65195576,
+"Runs": [
+7.651956
+],
+"RelativeError": 0.02076443428780931
+},
+{
+"Suite": "Processing",
+"Case": "Case=Resize",
+"Impl": "SDM new",
+"MedianMs": 4.205281393548387,
+"Runs": [
+3.654393,
+4.205281,
+4.296717
+],
+"RelativeError": 0.019526689183623557
+},
+{
+"Suite": "Processing",
+"Case": "Case=Resize",
+"Impl": "SkiaSharp",
+"MedianMs": 2.286390553125,
+"Runs": [
+2.286391,
+2.357487,
+2.229764
+],
+"RelativeError": 0.016934069027358396
+},
+{
+"Suite": "Processing",
+"Case": "Case=Resize",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 1.7778248625,
+"Runs": [
+1.797836,
+1.777825,
+1.723718
+],
+"RelativeError": 0.01827700789902845
+},
+{
+"Suite": "Processing",
+"Case": "Case=Rotate",
+"Impl": "Magick",
+"MedianMs": 706.10210875,
+"Runs": [
+706.102109
+],
+"RelativeError": 0.0006422384486991284
+},
+{
+"Suite": "Processing",
+"Case": "Case=Rotate",
+"Impl": "NetVips",
+"MedianMs": 49.384206649999996,
+"Runs": [
+49.384207
+],
+"RelativeError": 0.0055745732592389335
+},
+{
+"Suite": "Processing",
+"Case": "Case=Rotate",
+"Impl": "SDM new",
+"MedianMs": 16.879333133333333,
+"Runs": [
+14.713221,
+16.879333,
+17.240754
+],
+"RelativeError": 0.022108307299926525
+},
+{
+"Suite": "Processing",
+"Case": "Case=Rotate",
+"Impl": "SkiaSharp",
+"MedianMs": 34.2601793,
+"Runs": [
+36.765797,
+34.260179,
+32.901369
+],
+"RelativeError": 0.013672706845565877
+},
+{
+"Suite": "Processing",
+"Case": "Case=Rotate",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 16.224319511111112,
+"Runs": [
+17.591185,
+14.745122,
+16.22432
+],
+"RelativeError": 0.03567346477239357
+},
+{
+"Suite": "Processing",
+"Case": "Case=Skew",
+"Impl": "Magick",
+"MedianMs": 630.9447306000001,
+"Runs": [
+630.944731
+],
+"RelativeError": 0.014085949843449123
+},
+{
+"Suite": "Processing",
+"Case": "Case=Skew",
+"Impl": "NetVips",
+"MedianMs": 41.01912085,
+"Runs": [
+41.019121
+],
+"RelativeError": 0.014461434966514579
+},
+{
+"Suite": "Processing",
+"Case": "Case=Skew",
+"Impl": "SDM new",
+"MedianMs": 13.295393416666668,
+"Runs": [
+13.295393,
+12.833206,
+14.297299
+],
+"RelativeError": 0.02680649410631046
+},
+{
+"Suite": "Processing",
+"Case": "Case=Skew",
+"Impl": "SkiaSharp",
+"MedianMs": 35.9054244375,
+"Runs": [
+36.893578,
+35.279112,
+35.905424
+],
+"RelativeError": 0.0057593864867434485
+},
+{
+"Suite": "Processing",
+"Case": "Case=Skew",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 19.60693845714286,
+"Runs": [
+19.606938,
+19.735536,
+18.373081
+],
+"RelativeError": 0.02595159084995929
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 3.1576897285714285,
+"Runs": [
+3.15769,
+3.042041,
+3.197459
+],
+"RelativeError": 0.023686865789840736
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 8.645330762499999,
+"Runs": [
+8.651805,
+8.331819,
+8.645331
+],
+"RelativeError": 0.005156781205766096
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.015203840909091,
+"Runs": [
+3.015204,
+2.873922,
+3.208273
+],
+"RelativeError": 0.01803897633991503
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DrawScene",
+"Impl": "SDM new",
+"MedianMs": 2.775597672340426,
+"Runs": [
+2.775598,
+2.880849,
+2.736202
+],
+"RelativeError": 0.015343270715930309
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DrawScene",
+"Impl": "SkiaSharp",
+"MedianMs": 18.246013285714284,
+"Runs": [
+18.289373,
+18.141391,
+18.246013
+],
+"RelativeError": 0.0063545512047179795
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=DrawScene",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.918772333333333,
+"Runs": [
+4.037861,
+3.684719,
+3.918772
+],
+"RelativeError": 0.013641831765054702
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=Effects",
+"Impl": "SDM new",
+"MedianMs": 4.915253203125,
+"Runs": [
+4.915253,
+5.273525,
+4.855135
+],
+"RelativeError": 0.016872430924812245
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 15.18025977777778,
+"Runs": [
+15.18026,
+14.669342,
+15.851386
+],
+"RelativeError": 0.010931951773882417
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 8.97190675,
+"Runs": [
+9.051321,
+7.937688,
+8.971907
+],
+"RelativeError": 0.016175429995990743
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=LoadResizeSave",
+"Impl": "SDM new",
+"MedianMs": 30.22140895,
+"Runs": [
+29.327628,
+30.915913,
+30.221409
+],
+"RelativeError": 0.008272059018510346
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=LoadResizeSave",
+"Impl": "SkiaSharp",
+"MedianMs": 54.32680635,
+"Runs": [
+54.09429,
+54.326806,
+54.386958
+],
+"RelativeError": 0.0054516363797452345
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=LoadResizeSave",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 53.30715475,
+"Runs": [
+53.307155,
+53.291915,
+55.762124
+],
+"RelativeError": 0.01803528960971939
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 9.386318359999999,
+"Runs": [
+9.457596,
+9.386318,
+8.411546
+],
+"RelativeError": 0.017369801669128115
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 33.8402418125,
+"Runs": [
+34.511876,
+33.713223,
+33.840242
+],
+"RelativeError": 0.004993749259151474
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 8.555306631578949,
+"Runs": [
+8.294493,
+8.555307,
+9.259659
+],
+"RelativeError": 0.024616922271469683
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame",
+"Impl": "SDM new",
+"MedianMs": 3.109776175,
+"Runs": [
+3.399949,
+3.109776,
+3.10505
+],
+"RelativeError": 0.022264627637081615
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame",
+"Impl": "SkiaSharp",
+"MedianMs": 11.659315433333333,
+"Runs": [
+11.659315,
+11.13042,
+12.007655
+],
+"RelativeError": 0.006358720769437456
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.7463180791666666,
+"Runs": [
+3.746318,
+3.760619,
+3.588421
+],
+"RelativeError": 0.04867827645211896
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame4K",
+"Impl": "SDM new",
+"MedianMs": 11.101985,
+"Runs": [
+9.709946,
+11.101985,
+12.786222
+],
+"RelativeError": 0.05913786050838019
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame4K",
+"Impl": "SkiaSharp",
+"MedianMs": 41.167581799999994,
+"Runs": [
+41.167582,
+40.657117,
+44.416797
+],
+"RelativeError": 0.015766445729719934
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrame4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 11.437499123076922,
+"Runs": [
+11.437499,
+10.504437,
+17.4259
+],
+"RelativeError": 0.033294080887785724
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrameZoom2",
+"Impl": "SDM new",
+"MedianMs": 12.561844461538461,
+"Runs": [
+12.561844,
+9.442802,
+13.255405
+],
+"RelativeError": 0.0650591175753156
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp",
+"MedianMs": 47.39088955,
+"Runs": [
+47.39089,
+43.667932,
+49.459639
+],
+"RelativeError": 0.0051048924449662
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=1, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 19.840603199999997,
+"Runs": [
+17.510752,
+19.840603,
+24.417399
+],
+"RelativeError": 0.1299112828344326
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 27.81996841666667,
+"Runs": [
+27.819968,
+28.164047,
+27.792598
+],
+"RelativeError": 0.04679470032926857
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 64.2880925,
+"Runs": [
+64.387479,
+59.173103,
+64.288093
+],
+"RelativeError": 0.01764826130266407
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 39.28446241666666,
+"Runs": [
+41.328055,
+39.284462,
+38.919447
+],
+"RelativeError": 0.037652685262430305
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=Effects",
+"Impl": "SDM new",
+"MedianMs": 44.84679675,
+"Runs": [
+49.480101,
+44.846797,
+43.723654
+],
+"RelativeError": 0.05926228129610924
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 88.07275833333333,
+"Runs": [
+88.072758,
+84.732144,
+91.590246
+],
+"RelativeError": 0.06387954699264821
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 75.34013583333333,
+"Runs": [
+73.737636,
+75.340136,
+79.640262
+],
+"RelativeError": 0.06511240008131605
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 63.64914733333334,
+"Runs": [
+68.479161,
+55.855714,
+63.649147
+],
+"RelativeError": 0.034856771395671934
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 167.01940366666665,
+"Runs": [
+168.725429,
+167.019404,
+164.138247
+],
+"RelativeError": 0.036055908608113196
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 67.8134535,
+"Runs": [
+64.314128,
+67.813453,
+69.830825
+],
+"RelativeError": 0.0603690841113105
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame",
+"Impl": "SDM new",
+"MedianMs": 32.572567666666664,
+"Runs": [
+36.278409,
+28.527912,
+32.572568
+],
+"RelativeError": 0.10871322297696279
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame",
+"Impl": "SkiaSharp",
+"MedianMs": 66.1058045,
+"Runs": [
+67.274215,
+66.105805,
+64.104985
+],
+"RelativeError": 0.028309780016135565
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 37.10604491666666,
+"Runs": [
+37.106045,
+35.20738,
+37.136578
+],
+"RelativeError": 0.024031146178811344
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame4K",
+"Impl": "SDM new",
+"MedianMs": 105.63894283333333,
+"Runs": [
+104.961954,
+105.638943,
+111.047092
+],
+"RelativeError": 0.03680413893294021
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame4K",
+"Impl": "SkiaSharp",
+"MedianMs": 195.08305733333333,
+"Runs": [
+195.083057,
+205.085352,
+194.541786
+],
+"RelativeError": 0.03860267558239428
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrame4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 127.15146533333333,
+"Runs": [
+120.090625,
+127.151465,
+142.348751
+],
+"RelativeError": 0.028054105689492164
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrameZoom2",
+"Impl": "SDM new",
+"MedianMs": 117.865387,
+"Runs": [
+121.583823,
+117.865387,
+109.393758
+],
+"RelativeError": 0.05847024069797048
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp",
+"MedianMs": 224.287152,
+"Runs": [
+224.287152,
+217.799321,
+226.304579
+],
+"RelativeError": 0.03125403133237581
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=16, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 138.78374766666667,
+"Runs": [
+136.749657,
+144.033383,
+138.783748
+],
+"RelativeError": 0.022335574547831725
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 3.50090453125,
+"Runs": [
+3.500905,
+3.573583,
+3.460322
+],
+"RelativeError": 0.02510512844039986
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 10.937614985714285,
+"Runs": [
+10.937615,
+10.183056,
+12.295051
+],
+"RelativeError": 0.029321247853070057
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 5.524561599999999,
+"Runs": [
+5.790407,
+4.990208,
+5.524562
+],
+"RelativeError": 0.03979981937582986
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DrawScene",
+"Impl": "SDM new",
+"MedianMs": 3.0925921546875,
+"Runs": [
+3.092592,
+3.025847,
+3.280241
+],
+"RelativeError": 0.04334821143320323
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DrawScene",
+"Impl": "SkiaSharp",
+"MedianMs": 18.73726359375,
+"Runs": [
+18.911073,
+18.205865,
+18.737264
+],
+"RelativeError": 0.00783046595635578
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=DrawScene",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 4.352556606250001,
+"Runs": [
+4.54426,
+3.944043,
+4.352557
+],
+"RelativeError": 0.033070645727515516
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=Effects",
+"Impl": "SDM new",
+"MedianMs": 6.676438327272726,
+"Runs": [
+6.766761,
+6.676438,
+6.540475
+],
+"RelativeError": 0.013158190451082795
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 16.59951790625,
+"Runs": [
+16.599518,
+15.536971,
+17.023449
+],
+"RelativeError": 0.03081006890219503
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 10.394614476923076,
+"Runs": [
+11.682935,
+9.996258,
+10.394614
+],
+"RelativeError": 0.036965200436370464
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=LoadResizeSave",
+"Impl": "SDM new",
+"MedianMs": 32.0757929375,
+"Runs": [
+29.079928,
+33.293361,
+32.075793
+],
+"RelativeError": 0.04140714205765507
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=LoadResizeSave",
+"Impl": "SkiaSharp",
+"MedianMs": 62.283219100000004,
+"Runs": [
+62.51232,
+60.32762,
+62.283219
+],
+"RelativeError": 0.05953384331421535
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=LoadResizeSave",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 53.947211,
+"Runs": [
+53.947211,
+54.000362,
+53.736112
+],
+"RelativeError": 0.00272364835902024
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 10.716354767857142,
+"Runs": [
+10.610298,
+10.716355,
+11.203583
+],
+"RelativeError": 0.055392243133549714
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 37.071405850000005,
+"Runs": [
+37.071406,
+34.944543,
+38.621303
+],
+"RelativeError": 0.04950733727647598
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 9.46107059375,
+"Runs": [
+9.461071,
+8.729121,
+10.555143
+],
+"RelativeError": 0.04777036444970193
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame",
+"Impl": "SDM new",
+"MedianMs": 3.7456950833333336,
+"Runs": [
+3.745695,
+3.746433,
+3.567367
+],
+"RelativeError": 0.04690916752632275
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame",
+"Impl": "SkiaSharp",
+"MedianMs": 12.65691545,
+"Runs": [
+13.808081,
+12.537867,
+12.656915
+],
+"RelativeError": 0.061440765942852665
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 4.530989888235294,
+"Runs": [
+4.627238,
+4.477289,
+4.53099
+],
+"RelativeError": 0.025665757739612067
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame4K",
+"Impl": "SDM new",
+"MedianMs": 15.7432597,
+"Runs": [
+15.74326,
+14.645614,
+16.065233
+],
+"RelativeError": 0.04158159504669212
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame4K",
+"Impl": "SkiaSharp",
+"MedianMs": 44.4216741875,
+"Runs": [
+44.73451,
+42.506085,
+44.421674
+],
+"RelativeError": 0.027864800160415357
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrame4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 23.829907766666665,
+"Runs": [
+23.829908,
+21.52884,
+28.471648
+],
+"RelativeError": 0.053820156223489644
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrameZoom2",
+"Impl": "SDM new",
+"MedianMs": 19.278029800000002,
+"Runs": [
+17.613713,
+22.590185,
+19.27803
+],
+"RelativeError": 0.03362861779480971
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp",
+"MedianMs": 49.0938146,
+"Runs": [
+49.039805,
+50.292506,
+49.093815
+],
+"RelativeError": 0.010760379147439306
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=2, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 29.602302642857143,
+"Runs": [
+22.689698,
+29.602303,
+32.195
+],
+"RelativeError": 0.007696984003485567
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 5.1714566375,
+"Runs": [
+5.600046,
+5.010785,
+5.171457
+],
+"RelativeError": 0.027198952462150556
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 13.399245444444444,
+"Runs": [
+13.399245,
+13.074089,
+14.759536
+],
+"RelativeError": 0.01758165803106445
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 8.535818957142856,
+"Runs": [
+8.535819,
+8.532149,
+9.974241
+],
+"RelativeError": 0.01873799106937954
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DrawScene",
+"Impl": "SDM new",
+"MedianMs": 5.100887193749999,
+"Runs": [
+5.100887,
+4.851206,
+5.157276
+],
+"RelativeError": 0.02900206599924809
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DrawScene",
+"Impl": "SkiaSharp",
+"MedianMs": 22.346082199999998,
+"Runs": [
+22.346082,
+22.25401,
+23.906101
+],
+"RelativeError": 0.022595094588419243
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=DrawScene",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 6.54455498888889,
+"Runs": [
+6.854677,
+6.301914,
+6.544555
+],
+"RelativeError": 0.08466435516960281
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=Effects",
+"Impl": "SDM new",
+"MedianMs": 11.440341,
+"Runs": [
+11.692784,
+10.551538,
+11.440341
+],
+"RelativeError": 0.02009086645339776
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 21.053690028571427,
+"Runs": [
+21.05369,
+20.31189,
+21.56774
+],
+"RelativeError": 0.01473980479644028
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 16.316262583333334,
+"Runs": [
+15.429075,
+16.316263,
+18.229938
+],
+"RelativeError": 0.01123930579679298
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=LoadResizeSave",
+"Impl": "SDM new",
+"MedianMs": 41.88255485,
+"Runs": [
+41.882555,
+43.41671,
+41.582257
+],
+"RelativeError": 0.021141415444550705
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=LoadResizeSave",
+"Impl": "SkiaSharp",
+"MedianMs": 83.2775648,
+"Runs": [
+83.933512,
+83.277565,
+81.477422
+],
+"RelativeError": 0.034283909266941276
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=LoadResizeSave",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 87.44649740000001,
+"Runs": [
+84.782945,
+87.446497,
+87.539242
+],
+"RelativeError": 0.008835738877188961
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 16.06633048,
+"Runs": [
+16.356934,
+15.915183,
+16.06633
+],
+"RelativeError": 0.019686799379044537
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 40.359812625,
+"Runs": [
+42.604233,
+39.271015,
+40.359813
+],
+"RelativeError": 0.040434388853354236
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 15.046450199999999,
+"Runs": [
+13.850182,
+15.04645,
+16.832349
+],
+"RelativeError": 0.04793312589945415
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame",
+"Impl": "SDM new",
+"MedianMs": 5.292987753125,
+"Runs": [
+5.798573,
+5.292988,
+4.948725
+],
+"RelativeError": 0.056184785925961836
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame",
+"Impl": "SkiaSharp",
+"MedianMs": 15.066939375,
+"Runs": [
+15.066939,
+14.200274,
+15.869879
+],
+"RelativeError": 0.020749321586614317
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 5.770172592592592,
+"Runs": [
+5.600647,
+5.770173,
+5.817906
+],
+"RelativeError": 0.01149550613800733
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame4K",
+"Impl": "SDM new",
+"MedianMs": 27.182293100000003,
+"Runs": [
+26.676937,
+27.182293,
+28.366032
+],
+"RelativeError": 0.011053823996927607
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame4K",
+"Impl": "SkiaSharp",
+"MedianMs": 51.471009,
+"Runs": [
+51.471009,
+48.548117,
+53.691544
+],
+"RelativeError": 0.02441057471217463
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrame4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 32.61773925,
+"Runs": [
+32.552873,
+32.617739,
+35.743837
+],
+"RelativeError": 0.03130014607444929
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrameZoom2",
+"Impl": "SDM new",
+"MedianMs": 28.5934194,
+"Runs": [
+28.103287,
+28.593419,
+30.4136
+],
+"RelativeError": 0.05501544449451041
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp",
+"MedianMs": 57.2972121875,
+"Runs": [
+57.297212,
+52.519047,
+58.191403
+],
+"RelativeError": 0.025857939005327527
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=4, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 37.5424130625,
+"Runs": [
+32.050013,
+37.542413,
+40.64571
+],
+"RelativeError": 0.017983797291431253
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 10.411873102564103,
+"Runs": [
+12.683279,
+9.918965,
+10.411873
+],
+"RelativeError": 0.09008159200552701
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 33.13525983333333,
+"Runs": [
+33.189929,
+28.440528,
+33.13526
+],
+"RelativeError": 0.03648983443613305
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 17.998286333333333,
+"Runs": [
+16.642703,
+17.998286,
+19.659443
+],
+"RelativeError": 0.03098753295753608
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=Effects",
+"Impl": "SDM new",
+"MedianMs": 23.45932242857143,
+"Runs": [
+22.951064,
+23.459322,
+24.485377
+],
+"RelativeError": 0.03865532292948905
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 45.92587558333334,
+"Runs": [
+45.925876,
+45.62268,
+47.451992
+],
+"RelativeError": 0.02984398409487323
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 35.79636775,
+"Runs": [
+34.118563,
+35.796368,
+38.019255
+],
+"RelativeError": 0.04328599958494209
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 34.61922325,
+"Runs": [
+33.297977,
+37.230248,
+34.619223
+],
+"RelativeError": 0.031244977161428104
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 82.58183166666667,
+"Runs": [
+76.672029,
+82.581832,
+91.279534
+],
+"RelativeError": 0.05546547373383316
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 32.10899466666667,
+"Runs": [
+32.108995,
+33.325208,
+25.787019
+],
+"RelativeError": 0.046340203105753104
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame",
+"Impl": "SDM new",
+"MedianMs": 12.891880636363634,
+"Runs": [
+12.438335,
+13.765549,
+12.891881
+],
+"RelativeError": 0.04955258781894648
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame",
+"Impl": "SkiaSharp",
+"MedianMs": 34.0451265,
+"Runs": [
+34.353184,
+30.835213,
+34.045127
+],
+"RelativeError": 0.04745924310502853
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 15.861899939393938,
+"Runs": [
+15.8619,
+15.473611,
+16.160487
+],
+"RelativeError": 0.043655890202422665
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame4K",
+"Impl": "SDM new",
+"MedianMs": 51.14540733333334,
+"Runs": [
+49.554082,
+51.145407,
+53.69421
+],
+"RelativeError": 0.07653555350196493
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame4K",
+"Impl": "SkiaSharp",
+"MedianMs": 103.718087,
+"Runs": [
+109.031652,
+98.799548,
+103.718087
+],
+"RelativeError": 0.036116745505587786
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrame4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 65.305292,
+"Runs": [
+63.415191,
+67.524353,
+65.305292
+],
+"RelativeError": 0.032418288659771394
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrameZoom2",
+"Impl": "SDM new",
+"MedianMs": 63.560253,
+"Runs": [
+63.564282,
+63.130954,
+63.560253
+],
+"RelativeError": 0.0384072190566344
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp",
+"MedianMs": 115.29866233333333,
+"Runs": [
+116.135816,
+115.298662,
+114.188164
+],
+"RelativeError": 0.020561046201564907
+},
+{
+"Suite": "Throughput",
+"Case": "Workers=8, Workload=WindowFrameZoom2",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 79.24258433333333,
+"Runs": [
+71.673318,
+79.816169,
+79.242584
+],
+"RelativeError": 0.030695153264698394
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=AnimationTick",
+"Impl": "SDM new",
+"MedianMs": 2.7570266906249996,
+"Runs": [
+2.994284,
+2.757027,
+2.646856
+],
+"RelativeError": 0.004711409045406578
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=AnimationTick",
+"Impl": "SkiaSharp",
+"MedianMs": 11.704551854166668,
+"Runs": [
+11.704552,
+12.162412,
+11.519572
+],
+"RelativeError": 0.007499093548898453
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=AnimationTick",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.0272476235294117,
+"Runs": [
+3.708957,
+2.85892,
+3.027248
+],
+"RelativeError": 0.010109206555283039
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DataGrid",
+"Impl": "SDM new",
+"MedianMs": 2.48390183125,
+"Runs": [
+2.956635,
+2.481263,
+2.483902
+],
+"RelativeError": 0.007768438426713876
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DataGrid",
+"Impl": "SkiaSharp",
+"MedianMs": 8.024731655555556,
+"Runs": [
+8.519894,
+8.024732,
+7.907004
+],
+"RelativeError": 0.005825516337762003
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DataGrid",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.026080578125,
+"Runs": [
+3.130839,
+2.928034,
+3.026081
+],
+"RelativeError": 0.019138187999340688
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DirtyRegion",
+"Impl": "SDM new",
+"MedianMs": 0.13938045922851564,
+"Runs": [
+0.139327,
+0.141097,
+0.13938
+],
+"RelativeError": 0.008609143157606858
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DirtyRegion",
+"Impl": "SkiaSharp",
+"MedianMs": 0.37820384925,
+"Runs": [
+0.39009,
+0.378204,
+0.376767
+],
+"RelativeError": 0.010335258881683112
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=DirtyRegion",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 0.09872458294270833,
+"Runs": [
+0.103535,
+0.098099,
+0.098725
+],
+"RelativeError": 0.022609036234652317
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=Effects",
+"Impl": "SDM new",
+"MedianMs": 4.738916366071429,
+"Runs": [
+4.805626,
+4.738916,
+4.641586
+],
+"RelativeError": 0.018184861911833557
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=Effects",
+"Impl": "SkiaSharp",
+"MedianMs": 14.280146,
+"Runs": [
+13.993316,
+14.280146,
+14.446765
+],
+"RelativeError": 0.005584502449014727
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=Effects",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 8.139845450000001,
+"Runs": [
+9.459758,
+8.139845,
+7.847731
+],
+"RelativeError": 0.010344317912382571
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=OpacityLayers",
+"Impl": "SDM new",
+"MedianMs": 7.835147181818182,
+"Runs": [
+7.835147,
+8.451362,
+7.360468
+],
+"RelativeError": 0.01173199019044808
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=OpacityLayers",
+"Impl": "SkiaSharp",
+"MedianMs": 33.38813725,
+"Runs": [
+32.79246,
+33.388137,
+33.447715
+],
+"RelativeError": 0.0031562109605772774
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=OpacityLayers",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 7.926695934210525,
+"Runs": [
+8.182166,
+7.820484,
+7.926696
+],
+"RelativeError": 0.02421964198780773
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-1080p",
+"Impl": "SDM new",
+"MedianMs": 3.0184713937499996,
+"Runs": [
+3.018471,
+3.213408,
+2.660099
+],
+"RelativeError": 0.0074229252307569
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-1080p",
+"Impl": "SkiaSharp",
+"MedianMs": 10.682365914285716,
+"Runs": [
+11.539424,
+10.682366,
+10.643241
+],
+"RelativeError": 0.014769805700809007
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-1080p",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 3.0177324140625,
+"Runs": [
+3.856265,
+3.017732,
+2.986122
+],
+"RelativeError": 0.004646460692138198
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-4K",
+"Impl": "SDM new",
+"MedianMs": 8.18632992631579,
+"Runs": [
+8.18633,
+8.977756,
+7.199012
+],
+"RelativeError": 0.06107820651799133
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-4K",
+"Impl": "SkiaSharp",
+"MedianMs": 39.829313549999995,
+"Runs": [
+40.346278,
+39.790542,
+39.829314
+],
+"RelativeError": 0.005891904314605251
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrame-4K",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 9.578863680000001,
+"Runs": [
+9.578864,
+8.99029,
+20.099693
+],
+"RelativeError": 0.05379178868582386
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.25",
+"Impl": "SDM new",
+"MedianMs": 3.8703601111111117,
+"Runs": [
+4.658108,
+3.87036,
+3.815267
+],
+"RelativeError": 0.0034423307436378405
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.25",
+"Impl": "SkiaSharp",
+"MedianMs": 18.69253275,
+"Runs": [
+19.617812,
+18.692533,
+18.343023
+],
+"RelativeError": 0.006653951672703064
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.25",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 5.112939035714286,
+"Runs": [
+5.990656,
+4.906284,
+5.112939
+],
+"RelativeError": 0.01455868741231436
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.5",
+"Impl": "SDM new",
+"MedianMs": 5.176068327586207,
+"Runs": [
+6.193017,
+5.176068,
+5.047175
+],
+"RelativeError": 0.010873293672688545
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.5",
+"Impl": "SkiaSharp",
+"MedianMs": 26.5117896875,
+"Runs": [
+27.456664,
+25.758556,
+26.51179
+],
+"RelativeError": 0.014826875665747533
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-1.5",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 7.62654762105263,
+"Runs": [
+7.626548,
+8.1926,
+6.962285
+],
+"RelativeError": 0.02791667075356757
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-2.0",
+"Impl": "SDM new",
+"MedianMs": 10.533301821428571,
+"Runs": [
+10.533302,
+11.253363,
+8.076915
+],
+"RelativeError": 0.04071731162270971
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-2.0",
+"Impl": "SkiaSharp",
+"MedianMs": 45.470248299999994,
+"Runs": [
+46.01579,
+45.470248,
+45.387009
+],
+"RelativeError": 0.005048045348222262
+},
+{
+"Suite": "UiFrame",
+"Case": "Case=WindowFrameZoom-2.0",
+"Impl": "SkiaSharp 3.119.1",
+"MedianMs": 13.239261342857143,
+"Runs": [
+12.201835,
+13.239261,
+19.473924
+],
+"RelativeError": 0.07153446916903874
+}
+]

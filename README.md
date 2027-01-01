@@ -19,7 +19,8 @@ noted, and all the images are from earlier rounds:
 
 | Platform | Image | Report |
 |---|---|---|
-| **Latest: SDM 4.2.1-beta.21 and beta.22** (released, December 31, 2026) on a Windows PC, a Mac mini and Linux x64: the CPU against GDI+ and SkiaSharp, and the graphics card against SkiaSharp and ProGPU | - | [overview](results/reports/4.2.1-beta.21/README.md): [Windows](results/reports/4.2.1-beta.21/windows-gpu/report.md), [macOS](results/reports/4.2.1-beta.21/macos-m1/report.md), [Linux x64](results/reports/4.2.1-beta.21/linux-x64/report.md) |
+| **Latest: SDM 4.2.1-beta.23** (January 1, 2027) on a Windows PC, a Mac mini and Linux x64: the CPU against GDI+ and SkiaSharp, and the graphics card against SkiaSharp and ProGPU | - | [overview](results/reports/4.2.1-beta.23/README.md): [Windows](results/reports/4.2.1-beta.23/windows-gpu/report.md), [macOS](results/reports/4.2.1-beta.23/macos-m1/report.md), [Linux x64](results/reports/4.2.1-beta.23/linux-x64/report.md) |
+| SDM 4.2.1-beta.21 and beta.22 (December 31, 2026) on a Windows PC, a Mac mini and Linux x64: the CPU against GDI+ and SkiaSharp, and the graphics card against SkiaSharp and ProGPU | - | [overview](results/reports/4.2.1-beta.21/README.md): [Windows](results/reports/4.2.1-beta.21/windows-gpu/report.md), [macOS](results/reports/4.2.1-beta.21/macos-m1/report.md), [Linux x64](results/reports/4.2.1-beta.21/linux-x64/report.md) |
 | Windows x64, speed (vs GDI+ and SkiaSharp) | [image](results/images/sdm-bench-windows.png) | [report](results/reports/windows/report.md) |
 | Windows x64, process memory | [image](results/images/sdm-memory-windows.png) | [report](results/reports/windows/memory-report.md) |
 | UI frames, Windows x64 (SDM, GDI+, Direct2D on WARP) | [image](results/images/sdm-bench-uiframe-windows.png) | [report](results/reports/uiframe/windows-direct2d/report.md) |

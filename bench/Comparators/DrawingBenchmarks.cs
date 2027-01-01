@@ -21,10 +21,17 @@ public abstract class CmpCanvasBenchmark : ISaveOutput
 	/// <summary>Creates the canvas.</summary>
 	protected void CreateCanvas(int width, int height) => this.target = new SkTarget(width, height);
 
-	/// <summary>Clears the Skia canvas and returns it.</summary>
+	/// <summary>Clears the Skia canvas, moves the scene with <see cref="Scenes.Moving"/>, and returns it.</summary>
 	protected SKCanvas BeginSkia()
 	{
 		this.Sk.Clear(SKColors.White);
+		if (Scenes.Moving)
+		{
+			(float x, float y) = Scenes.Move();
+			this.Sk.ResetMatrix();
+			this.Sk.Translate(x, y);
+		}
+
 		return this.Sk;
 	}
 

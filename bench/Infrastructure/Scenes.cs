@@ -16,6 +16,21 @@ public static class Scenes
 	/// <summary>Canvas height of the shape and text benchmarks.</summary>
 	public const int Height = 600;
 
+	private static long moves;
+
+	/// <summary>
+	/// Gets whether every operation of FillPolygon, DrawText, DrawShapes and MapRender draws its scene at another place
+	/// ($BENCH_MOVING = 1), so that no library can take a shape from an earlier operation.
+	/// </summary>
+	public static bool Moving { get; } = Environment.GetEnvironmentVariable("BENCH_MOVING") == "1";
+
+	/// <summary>Returns the next place of the scene: less than a pixel away, and not used before.</summary>
+	public static (float X, float Y) Move()
+	{
+		moves++;
+		return ((float)(moves * 0.6180339887498949 % 1), (float)(moves * 0.7548776662466927 % 1));
+	}
+
 	/// <summary>The shape benchmark cases (DrawShapes suite).</summary>
 	public static readonly string[] ShapeCases =
 	{
