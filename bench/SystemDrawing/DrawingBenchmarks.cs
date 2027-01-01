@@ -29,6 +29,18 @@ public abstract class SdCanvasBenchmark : ISaveOutput
 		this.G = Sd.Antialiased(this.Canvas);
 	}
 
+	/// <summary>Clears the canvas, and moves the scene with <see cref="Scenes.Moving"/>.</summary>
+	protected void Begin()
+	{
+		this.G.Clear(Color.White);
+		if (Scenes.Moving)
+		{
+			(float x, float y) = Scenes.Move();
+			this.G.ResetTransform();
+			this.G.TranslateTransform(x, y);
+		}
+	}
+
 	/// <summary>Releases the canvas.</summary>
 	[GlobalCleanup]
 	public virtual void GlobalCleanup()
@@ -68,7 +80,7 @@ public class FillPolygon : SdCanvasBenchmark
 	[Benchmark]
 	public void SystemDrawing()
 	{
-		this.G.Clear(Color.White);
+		this.Begin();
 		for (int i = 0; i < this.paths.Length; i++)
 		{
 			this.G.FillPath(this.brushes[i], this.paths[i]);
@@ -118,7 +130,7 @@ public class DrawText : SdCanvasBenchmark
 	[Benchmark]
 	public void SystemDrawing()
 	{
-		this.G.Clear(Color.White);
+		this.Begin();
 		var lines = this.Case == "RepeatedGlyphs" ? Scenes.RepeatedLines : Scenes.TextLines;
 		if (this.Case == "Outlined")
 		{
@@ -185,7 +197,7 @@ public class DrawShapes : SdCanvasBenchmark
 	public void SystemDrawing()
 	{
 		var g = this.G;
-		g.Clear(Color.White);
+		this.Begin();
 		switch (this.Case)
 		{
 			case "DrawPolygon":
@@ -285,7 +297,7 @@ public class MapRender : SdCanvasBenchmark
 	public void SystemDrawing()
 	{
 		var g = this.G;
-		g.Clear(Color.White);
+		this.Begin();
 		using var urbanBrush = new SolidBrush(Color.FromArgb(255, 240, 220, 200));
 		foreach (var p in this.urban)
 		{

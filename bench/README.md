@@ -163,6 +163,8 @@ dotnet bench/bin/<flavour>/Release/net8.0/DrawingBenchmarks.dll check --save out
 Run it on a quiet machine and do not build anything meanwhile.
 
 Environment: `BENCH_INPUTS`, `BENCH_ITERATIONS` (5), `BENCH_WARMUP` (10), `BENCH_ITERATION_MS` (150).
+`BENCH_MOVING=1` draws the scenes of FillPolygon, DrawText, DrawShapes and MapRender at another place in every operation,
+less than a pixel away. Without it, a library can reuse what it kept of the same shape from the operation before.
 
 The job (`Infrastructure/BenchConfig.cs`) runs in-process (the runner flavours are MSBuild properties that
 BenchmarkDotNet's generated projects would not see) with 1 launch, 10 warm-up and 5 measured iterations of at least
