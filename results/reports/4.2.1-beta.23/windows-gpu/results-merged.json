@@ -1,0 +1,7952 @@
+[
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8250795.588235294,
+  "ErrorNs": 23597.071516812306,
+  "AllocatedBytes": 16800,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1728655,
+  "ErrorNs": 10107.455700728435,
+  "AllocatedBytes": 7238,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 16064673.333333334,
+  "ErrorNs": 117982.71727379676,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 969329,
+  "ErrorNs": 6904.819715016099,
+  "AllocatedBytes": 832,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 949107.96875,
+  "ErrorNs": 997.646950818055,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1441581.919642857,
+  "ErrorNs": 3334.161728251857,
+  "AllocatedBytes": 225,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 688496.8663594469,
+  "ErrorNs": 5341.444021910804,
+  "AllocatedBytes": 4160,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 17894922.5,
+  "ErrorNs": 93596.7782398251,
+  "AllocatedBytes": 2744,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 556329.2647058824,
+  "ErrorNs": 2643.871328414289,
+  "AllocatedBytes": 4173,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 574004.6323529411,
+  "ErrorNs": 3490.4885291989826,
+  "AllocatedBytes": 4173,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 22514974.285714287,
+  "ErrorNs": 135612.70314045495,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 357083.7740384615,
+  "ErrorNs": 148.82559822223317,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 263168.5763888889,
+  "ErrorNs": 1006.8512169486513,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 281247620,
+  "ErrorNs": 1058861.957669648,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 18487359.375,
+  "ErrorNs": 108598.89482716797,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 20566634.285714287,
+  "ErrorNs": 128034.37202723445,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 25804473.333333332,
+  "ErrorNs": 91562.65456566434,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 20273080,
+  "ErrorNs": 95291.53801008037,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 23821166.666666668,
+  "ErrorNs": 62856.088496748656,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 39358650,
+  "ErrorNs": 509543.5397858558,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 118494720,
+  "ErrorNs": 640181.6729647921,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 143904040,
+  "ErrorNs": 901806.7279633702,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 188514220,
+  "ErrorNs": 842426.5258169402,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 226150880,
+  "ErrorNs": 551711.8554100501,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 278201700,
+  "ErrorNs": 1099291.5523190377,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 356515840,
+  "ErrorNs": 918853.5686386597,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 29705810,
+  "ErrorNs": 193586.48722857697,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 33597200,
+  "ErrorNs": 223156.40409251046,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 42685560,
+  "ErrorNs": 134861.993256069,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3771452.083333333,
+  "ErrorNs": 20998.81222872762,
+  "AllocatedBytes": 433,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 4453826.666666666,
+  "ErrorNs": 22948.823323366207,
+  "AllocatedBytes": 433,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6529650,
+  "ErrorNs": 30135.409411365643,
+  "AllocatedBytes": 482,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 18301605,
+  "ErrorNs": 134515.05152770077,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 21556565.714285713,
+  "ErrorNs": 209284.343905801,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 29471040,
+  "ErrorNs": 399784.7266498559,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 26036590.000000004,
+  "ErrorNs": 193644.74887449632,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 140453520,
+  "ErrorNs": 774984.5523621745,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 38167330,
+  "ErrorNs": 163467.39667285339,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 153656500,
+  "ErrorNs": 1016214.740593739,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 38631285,
+  "ErrorNs": 261597.56767313412,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 154366400,
+  "ErrorNs": 1050493.475943568,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 23694011.428571425,
+  "ErrorNs": 162489.4432614888,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 120578120,
+  "ErrorNs": 760601.6943183863,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1023027280,
+  "ErrorNs": 3419308.808282792,
+  "AllocatedBytes": 20424,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SkiaSharp TargetSize",
+  "Run": "Comparators",
+  "MeanNs": 528432625,
+  "ErrorNs": 886180.778561383,
+  "AllocatedBytes": 24408,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 2508743620,
+  "ErrorNs": 1512347.1210009956,
+  "AllocatedBytes": 114736,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "Magick SizeHint",
+  "Run": "Comparators",
+  "MeanNs": 574828420,
+  "ErrorNs": 357254.74580472684,
+  "AllocatedBytes": 125360,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 550312980,
+  "ErrorNs": 1609454.6838603439,
+  "AllocatedBytes": 67952,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "NetVips FullDecode",
+  "Run": "Comparators",
+  "MeanNs": 691103680,
+  "ErrorNs": 1085646.633302015,
+  "AllocatedBytes": 87648,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "MagicScaler",
+  "Run": "Comparators",
+  "MeanNs": 969362550,
+  "ErrorNs": 2025803.6172919953,
+  "AllocatedBytes": 29544,
+  "Note": null
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 37436095,
+  "ErrorNs": 264637.2150463725,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 723004.8076923077,
+  "ErrorNs": 2576.648068527374,
+  "AllocatedBytes": 184,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 4461185,
+  "ErrorNs": 56532.8460994812,
+  "AllocatedBytes": 2241,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 699956.4732142857,
+  "ErrorNs": 1512.720700089965,
+  "AllocatedBytes": 2155,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3516538.3333333335,
+  "ErrorNs": 16980.025727245396,
+  "AllocatedBytes": 289,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 55814930,
+  "ErrorNs": 182679.72954736932,
+  "AllocatedBytes": 3044,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 8099156.666666667,
+  "ErrorNs": 25389.12651238176,
+  "AllocatedBytes": 2524,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 23587590,
+  "ErrorNs": 103524.36020355535,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 1638962800,
+  "ErrorNs": 802166.9134288698,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 59109925,
+  "ErrorNs": 208550.15134254878,
+  "AllocatedBytes": 4884,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 21571788.571428575,
+  "ErrorNs": 637929.8685848254,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 739377220,
+  "ErrorNs": 1663449.8830442713,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 52616730,
+  "ErrorNs": 293566.835916457,
+  "AllocatedBytes": 3386,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3493584.3243243247,
+  "ErrorNs": 32722.125820130725,
+  "AllocatedBytes": 83200,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6278984.090909092,
+  "ErrorNs": 36617.8880636181,
+  "AllocatedBytes": 8676,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8359968.421052631,
+  "ErrorNs": 11858.291666836634,
+  "AllocatedBytes": 17673,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 64458490,
+  "ErrorNs": 211622.62130972496,
+  "AllocatedBytes": 4916,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 9729188.333333332,
+  "ErrorNs": 35428.104094379996,
+  "AllocatedBytes": 6148,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3517720.512820513,
+  "ErrorNs": 17066.384982882486,
+  "AllocatedBytes": 17639,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 11981530,
+  "ErrorNs": 20112.43579507744,
+  "AllocatedBytes": 17908,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13674600,
+  "ErrorNs": 69771.7110276239,
+  "AllocatedBytes": 17908,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6356265.217391304,
+  "ErrorNs": 49858.49658573301,
+  "AllocatedBytes": 166602,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6415355.434782609,
+  "ErrorNs": 19988.09399674116,
+  "AllocatedBytes": 17162,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10009053.333333334,
+  "ErrorNs": 63458.57482262348,
+  "AllocatedBytes": 35204,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 67353330,
+  "ErrorNs": 203364.5965993115,
+  "AllocatedBytes": 7452,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 11029596.363636363,
+  "ErrorNs": 151462.1814510717,
+  "AllocatedBytes": 11520,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 4473307.5,
+  "ErrorNs": 26229.193513770344,
+  "AllocatedBytes": 35186,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13253570,
+  "ErrorNs": 98526.49537053473,
+  "AllocatedBytes": 35438,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 15319491.11111111,
+  "ErrorNs": 211046.1979558146,
+  "AllocatedBytes": 35483,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 50921635,
+  "ErrorNs": 260205.77693433323,
+  "AllocatedBytes": 333964,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6814537,
+  "ErrorNs": 47482.14887197082,
+  "AllocatedBytes": 34153,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 19968808.888888888,
+  "ErrorNs": 155039.7530623343,
+  "AllocatedBytes": 70324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 69198737.5,
+  "ErrorNs": 26171.831032301376,
+  "AllocatedBytes": 12524,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13435357.5,
+  "ErrorNs": 58331.25296885595,
+  "AllocatedBytes": 23438,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13860229.09090909,
+  "ErrorNs": 228791.88179841416,
+  "AllocatedBytes": 70503,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 25744166.666666668,
+  "ErrorNs": 89943.85362855844,
+  "AllocatedBytes": 70744,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 25929050,
+  "ErrorNs": 272849.8858075351,
+  "AllocatedBytes": 70856,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 98010133.33333333,
+  "ErrorNs": 1242495.634242274,
+  "AllocatedBytes": 670256,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 37758716.666666664,
+  "ErrorNs": 773464.4182633383,
+  "AllocatedBytes": 140892,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 23954794.444444448,
+  "ErrorNs": 119493.82222266888,
+  "AllocatedBytes": 46856,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 27255350,
+  "ErrorNs": 728678.5556745855,
+  "AllocatedBytes": 141324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 48255933.333333336,
+  "ErrorNs": 1459226.1148417373,
+  "AllocatedBytes": 141324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 52770183.333333336,
+  "ErrorNs": 856206.04684432,
+  "AllocatedBytes": 141324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 205354633.33333334,
+  "ErrorNs": 712910.8086648084,
+  "AllocatedBytes": 1335856,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 77577283.33333333,
+  "ErrorNs": 937741.4268395692,
+  "AllocatedBytes": 282200,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 47148916.666666664,
+  "ErrorNs": 299693.6162334979,
+  "AllocatedBytes": 93324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 62284950,
+  "ErrorNs": 93459.44307559295,
+  "AllocatedBytes": 282648,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 108010666.66666667,
+  "ErrorNs": 1482888.5913798262,
+  "AllocatedBytes": 284304,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 117534733.33333333,
+  "ErrorNs": 615739.1502179401,
+  "AllocatedBytes": 284976,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3957349.1891891896,
+  "ErrorNs": 66779.1340293454,
+  "AllocatedBytes": 17520,
+  "Note": "worst frame 5.80 ms, p99 5.37 ms, over 335 frames"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3338572.083333333,
+  "ErrorNs": 19107.330919792807,
+  "AllocatedBytes": 83290,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 168692.13636363635,
+  "ErrorNs": 835.6734525627713,
+  "AllocatedBytes": 2880,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8127614.444444443,
+  "ErrorNs": 48325.95830067942,
+  "AllocatedBytes": 17686,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop)"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 9970551.666666668,
+  "ErrorNs": 55159.52385782749,
+  "AllocatedBytes": 6120,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3371489.743589744,
+  "ErrorNs": 30380.904908861874,
+  "AllocatedBytes": 17631,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10961791.42857143,
+  "ErrorNs": 293022.23826765746,
+  "AllocatedBytes": 17829,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6030894.782608695,
+  "ErrorNs": 28985.170362535093,
+  "AllocatedBytes": 17708,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8101231.11111111,
+  "ErrorNs": 38346.712866350405,
+  "AllocatedBytes": 17760,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 12104145.454545453,
+  "ErrorNs": 79968.77119470612,
+  "AllocatedBytes": 17913,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 8309871.764705883,
+  "ErrorNs": 58570.53631790886,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 1442177.9017857143,
+  "ErrorNs": 1264.9453261805538,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 16813108.333333332,
+  "ErrorNs": 80705.77849580016,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 2618240.3125,
+  "ErrorNs": 13678.876103863347,
+  "AllocatedBytes": 376,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 7198385,
+  "ErrorNs": 33327.33029701843,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 806830.078125,
+  "ErrorNs": 1825.1788341550348,
+  "AllocatedBytes": 43,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 1969939,
+  "ErrorNs": 19759.725949358457,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 37564300,
+  "ErrorNs": 93460.72760345206,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 1725823.3333333333,
+  "ErrorNs": 14148.67059942037,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 1251351.71875,
+  "ErrorNs": 15097.195463941798,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 25015516.666666668,
+  "ErrorNs": 407515.088268725,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 588622.265625,
+  "ErrorNs": 3761.7464546617384,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 656322.455357143,
+  "ErrorNs": 4594.018398986153,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 180988620,
+  "ErrorNs": 705400.813296951,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 8443680,
+  "ErrorNs": 38070.22824849782,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 8927756.25,
+  "ErrorNs": 46093.68817792464,
+  "AllocatedBytes": 604,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 9881898.666666668,
+  "ErrorNs": 88296.6796003365,
+  "AllocatedBytes": 700,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 22751728.57142857,
+  "ErrorNs": 250454.83437383347,
+  "AllocatedBytes": 1182,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 22599960.714285716,
+  "ErrorNs": 64433.27545255004,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 24948645.833333332,
+  "ErrorNs": 35517.42228652874,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 134356900,
+  "ErrorNs": 418239.69323822105,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 137541280,
+  "ErrorNs": 840489.8461016647,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 145028640,
+  "ErrorNs": 485032.3356231005,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 134400840,
+  "ErrorNs": 1069782.5781905372,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 141057760,
+  "ErrorNs": 1119927.142540978,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 153721340,
+  "ErrorNs": 651017.6738000282,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 13861436.363636363,
+  "ErrorNs": 120192.02858566452,
+  "AllocatedBytes": 868,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 14591454,
+  "ErrorNs": 82416.63173170813,
+  "AllocatedBytes": 890,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 16539908.88888889,
+  "ErrorNs": 131545.29991932123,
+  "AllocatedBytes": 953,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 2560057.421875,
+  "ErrorNs": 10230.784881900474,
+  "AllocatedBytes": 434,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 2749434.765625,
+  "ErrorNs": 45655.470527472164,
+  "AllocatedBytes": 434,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 3015409.583333333,
+  "ErrorNs": 12952.26709563493,
+  "AllocatedBytes": 472,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 18413317.5,
+  "ErrorNs": 88177.21277702646,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 19124343.75,
+  "ErrorNs": 89174.9837193939,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 20368485.714285713,
+  "ErrorNs": 96763.81428562016,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 17672653.125,
+  "ErrorNs": 59426.85309807869,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 70285610,
+  "ErrorNs": 591649.4091520754,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 96552880,
+  "ErrorNs": 364526.6857858283,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 380018540,
+  "ErrorNs": 664206.2831681133,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 1618345140,
+  "ErrorNs": 2016048.2470913238,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 28731165,
+  "ErrorNs": 205904.93143074546,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 9038721.875,
+  "ErrorNs": 51193.99032291087,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 16581668.88888889,
+  "ErrorNs": 89882.31368617689,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 43843805,
+  "ErrorNs": 227303.3899604227,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 42315010,
+  "ErrorNs": 916385.7197095009,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 11449995.833333334,
+  "ErrorNs": 45619.10457852385,
+  "AllocatedBytes": 53120,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 8201491.25,
+  "ErrorNs": 63951.258992750096,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 59861200,
+  "ErrorNs": 831983.855913082,
+  "AllocatedBytes": 11808,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 72687030,
+  "ErrorNs": 214046.15541980657,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 39864306.25,
+  "ErrorNs": 15631.996350301306,
+  "AllocatedBytes": 11628,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 10019414.666666668,
+  "ErrorNs": 81199.32280505814,
+  "AllocatedBytes": 9190,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 29584025,
+  "ErrorNs": 131993.40277074458,
+  "AllocatedBytes": 10044,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 34302165,
+  "ErrorNs": 119406.04324111907,
+  "AllocatedBytes": 10124,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 28537790,
+  "ErrorNs": 174734.09451935816,
+  "AllocatedBytes": 107404,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 18422470,
+  "ErrorNs": 60053.02066195338,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 66442587.5,
+  "ErrorNs": 84389.11702889693,
+  "AllocatedBytes": 21288,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 113186280,
+  "ErrorNs": 668041.3822511297,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 74418590,
+  "ErrorNs": 495536.93944044167,
+  "AllocatedBytes": 20928,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 22868510.714285716,
+  "ErrorNs": 32259.510212488673,
+  "AllocatedBytes": 18425,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 61873500,
+  "ErrorNs": 185940.49899542236,
+  "AllocatedBytes": 20088,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 72743610,
+  "ErrorNs": 218308.20838896552,
+  "AllocatedBytes": 19912,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 59350670,
+  "ErrorNs": 276441.62023834256,
+  "AllocatedBytes": 214808,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 38083425,
+  "ErrorNs": 39665.57333927411,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 86556180,
+  "ErrorNs": 512786.94908314507,
+  "AllocatedBytes": 40248,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 196642720,
+  "ErrorNs": 306665.525287731,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 140693780,
+  "ErrorNs": 694097.655521181,
+  "AllocatedBytes": 45840,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 46640010,
+  "ErrorNs": 135130.35155915195,
+  "AllocatedBytes": 36684,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 124953800,
+  "ErrorNs": 152293.77859913028,
+  "AllocatedBytes": 39504,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 145648325,
+  "ErrorNs": 358679.4190150865,
+  "AllocatedBytes": 40496,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 115187133.33333333,
+  "ErrorNs": 647941.294494425,
+  "AllocatedBytes": 429616,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 141872533.33333334,
+  "ErrorNs": 892817.5669070238,
+  "AllocatedBytes": 80496,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 281045800,
+  "ErrorNs": 732520.459327474,
+  "AllocatedBytes": 88368,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 94649733.33333333,
+  "ErrorNs": 570107.8643067857,
+  "AllocatedBytes": 73368,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 257443900,
+  "ErrorNs": 1473206.456452509,
+  "AllocatedBytes": 75696,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 296340233.3333333,
+  "ErrorNs": 1439609.283027092,
+  "AllocatedBytes": 76336,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 238373266.66666666,
+  "ErrorNs": 1074379.2724690435,
+  "AllocatedBytes": 854576,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 260991533.33333334,
+  "ErrorNs": 8388964.536090124,
+  "AllocatedBytes": 156336,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 563255100,
+  "ErrorNs": 560379.7640886045,
+  "AllocatedBytes": 172080,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 188283166.66666666,
+  "ErrorNs": 621190.819671737,
+  "AllocatedBytes": 146736,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 507735766.6666667,
+  "ErrorNs": 1857342.4584006874,
+  "AllocatedBytes": 146736,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 591769600,
+  "ErrorNs": 1751138.876084171,
+  "AllocatedBytes": 148016,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 9866117.142857142,
+  "ErrorNs": 100489.58811433017,
+  "AllocatedBytes": 8960,
+  "Note": "worst frame 12.38 ms, p99 11.56 ms, over 122 frames"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 11280652.307692308,
+  "ErrorNs": 50017.18955406818,
+  "AllocatedBytes": 53452,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 459877.25,
+  "ErrorNs": 1508.391214718723,
+  "AllocatedBytes": 1566,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 59512490,
+  "ErrorNs": 1033185.337608892,
+  "AllocatedBytes": 11808,
+  "Note": "different implementations: the System.Drawing API has no blur, so a managed 3-pass box blur on LockBits pixels"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 39421380,
+  "ErrorNs": 178911.92043852192,
+  "AllocatedBytes": 11628,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 9893797.333333334,
+  "ErrorNs": 154260.38262337845,
+  "AllocatedBytes": 9190,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 29325165,
+  "ErrorNs": 91107.68648967001,
+  "AllocatedBytes": 10044,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 14652935,
+  "ErrorNs": 81071.38793474963,
+  "AllocatedBytes": 9426,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 20604054.285714287,
+  "ErrorNs": 176812.24813286014,
+  "AllocatedBytes": 9625,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "GDI+",
+  "Run": "GDI+",
+  "MeanNs": 34112845,
+  "ErrorNs": 291428.26640959136,
+  "AllocatedBytes": 10124,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1299948.125,
+  "ErrorNs": 53343.622291635846,
+  "AllocatedBytes": 137595,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6025211,
+  "ErrorNs": 15691.903506798231,
+  "AllocatedBytes": 3982971,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1281103.193277311,
+  "ErrorNs": 9818.041250770766,
+  "AllocatedBytes": 49827,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6007760,
+  "ErrorNs": 25179.42630583361,
+  "AllocatedBytes": 3895142,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 4568931.617647059,
+  "ErrorNs": 3504.474684294373,
+  "AllocatedBytes": 312845,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 10010105.333333334,
+  "ErrorNs": 288745.29736160964,
+  "AllocatedBytes": 4157602,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1173049.84375,
+  "ErrorNs": 10164.409620081467,
+  "AllocatedBytes": 5388,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6314346.590909092,
+  "ErrorNs": 32726.657263520523,
+  "AllocatedBytes": 3852297,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2310054.5454545454,
+  "ErrorNs": 182448.90719466892,
+  "AllocatedBytes": 621453,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 8955451.5625,
+  "ErrorNs": 73624.97110103953,
+  "AllocatedBytes": 4466678,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 754559.4791666666,
+  "ErrorNs": 41477.13155527604,
+  "AllocatedBytes": 3131,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6567639.375,
+  "ErrorNs": 73767.66383144064,
+  "AllocatedBytes": 3850165,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 840951.0382513662,
+  "ErrorNs": 12028.96296947227,
+  "AllocatedBytes": 220788,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6929929,
+  "ErrorNs": 42927.89085780945,
+  "AllocatedBytes": 4066421,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 5225582.068965517,
+  "ErrorNs": 26300.73294394722,
+  "AllocatedBytes": 3866043,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1237948.75,
+  "ErrorNs": 12804.240712278837,
+  "AllocatedBytes": 18463,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 6630218.125,
+  "ErrorNs": 24969.9140725206,
+  "AllocatedBytes": 3866016,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 12690810.909090908,
+  "ErrorNs": 21665.974466586613,
+  "AllocatedBytes": 8006076,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1957818.125,
+  "ErrorNs": 462.56319951079837,
+  "AllocatedBytes": 3309,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 10628940,
+  "ErrorNs": 33614.30270128699,
+  "AllocatedBytes": 8006693,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 955476750,
+  "ErrorNs": 328930.7893260627,
+  "AllocatedBytes": 495807216,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 28643085,
+  "ErrorNs": 273470.0864125727,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 31667968.75,
+  "ErrorNs": 126922.57785055101,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 59265235,
+  "ErrorNs": 192542.20131571154,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 32700330,
+  "ErrorNs": 101869.48494274403,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 37848975,
+  "ErrorNs": 166072.96626784262,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 82061910,
+  "ErrorNs": 456605.97028510255,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 202782980,
+  "ErrorNs": 1720921.969584908,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 229345600,
+  "ErrorNs": 911714.4108765639,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 453078000,
+  "ErrorNs": 146323.7608866038,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 367328325,
+  "ErrorNs": 1109072.9179326608,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 435271100,
+  "ErrorNs": 564347.0784898243,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 767337840,
+  "ErrorNs": 1771369.9155173658,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 46462262.5,
+  "ErrorNs": 68654.16388501137,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 52973740,
+  "ErrorNs": 227338.55488565945,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 98679760,
+  "ErrorNs": 489809.027683239,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6140310.625,
+  "ErrorNs": 34672.21391226879,
+  "AllocatedBytes": 1687,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7298326.25,
+  "ErrorNs": 26369.80900116291,
+  "AllocatedBytes": 1687,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 14890614,
+  "ErrorNs": 55846.576761695964,
+  "AllocatedBytes": 1984,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 29429405,
+  "ErrorNs": 153703.658341303,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 33547025,
+  "ErrorNs": 125223.86952973463,
+  "AllocatedBytes": 2632,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 67231162.5,
+  "ErrorNs": 269707.4413253183,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 5877024.8,
+  "ErrorNs": 16886.52785625275,
+  "AllocatedBytes": 984,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 28192980,
+  "ErrorNs": 1176461.2222784904,
+  "AllocatedBytes": 16595528,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 21017685.714285716,
+  "ErrorNs": 17326.63338591207,
+  "AllocatedBytes": 1601,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 94333400,
+  "ErrorNs": 164975.81034806283,
+  "AllocatedBytes": 66365120,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 5786933.653846154,
+  "ErrorNs": 3287.839337973819,
+  "AllocatedBytes": 1150,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30585700,
+  "ErrorNs": 1076038.2582940534,
+  "AllocatedBytes": 16595480,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 20591560,
+  "ErrorNs": 7050.735974192753,
+  "AllocatedBytes": 1704,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 92754675,
+  "ErrorNs": 165183.39492313788,
+  "AllocatedBytes": 66365120,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2428480675,
+  "ErrorNs": 3930190.696258686,
+  "AllocatedBytes": 792007536,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 19688881.25,
+  "ErrorNs": 35559.70826036822,
+  "AllocatedBytes": 3457112,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 38519375,
+  "ErrorNs": 223456.52191757574,
+  "AllocatedBytes": 27459244,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 15365697.222222224,
+  "ErrorNs": 46108.94179970828,
+  "AllocatedBytes": 11176288,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 16682994.444444444,
+  "ErrorNs": 84201.2751851082,
+  "AllocatedBytes": 11176843,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2538758.75,
+  "ErrorNs": 79536.43540561304,
+  "AllocatedBytes": 705614,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 4927595.714285715,
+  "ErrorNs": 78792.36415887575,
+  "AllocatedBytes": 2103221,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 18416675,
+  "ErrorNs": 162855.949576612,
+  "AllocatedBytes": 23317904,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 56448468.75,
+  "ErrorNs": 76979.0064556294,
+  "AllocatedBytes": 69939528,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 15541690,
+  "ErrorNs": 372205.78136042564,
+  "AllocatedBytes": 17589280,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 44721606.25,
+  "ErrorNs": 60404.7204065695,
+  "AllocatedBytes": 52753464,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 20731200,
+  "ErrorNs": 237763.53449032787,
+  "AllocatedBytes": 3639864,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30623487.5,
+  "ErrorNs": 221464.60836986272,
+  "AllocatedBytes": 20230238,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 2459961.6216216213,
+  "ErrorNs": 48191.41670284871,
+  "AllocatedBytes": 241938,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 7560577,
+  "ErrorNs": 119489.01687602923,
+  "AllocatedBytes": 4084963,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 92744320,
+  "ErrorNs": 3858174.082308884,
+  "AllocatedBytes": 15999216,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 120396280,
+  "ErrorNs": 340201.87595014815,
+  "AllocatedBytes": 32597000,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 159631240,
+  "ErrorNs": 909567.2897592569,
+  "AllocatedBytes": 60207720,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 156707725,
+  "ErrorNs": 1082787.8242258115,
+  "AllocatedBytes": 60207720,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 128742580,
+  "ErrorNs": 6612195.316867159,
+  "AllocatedBytes": 2446912,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 141897900,
+  "ErrorNs": 3197673.10086569,
+  "AllocatedBytes": 19037216,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 3997818.8571428573,
+  "ErrorNs": 76698.88281973812,
+  "AllocatedBytes": 260133,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 27400615,
+  "ErrorNs": 82035.16646841158,
+  "AllocatedBytes": 16858648,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6082023.9130434785,
+  "ErrorNs": 7761.4385980649595,
+  "AllocatedBytes": 260278,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 59729860,
+  "ErrorNs": 204502.75633839265,
+  "AllocatedBytes": 66625048,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7669583.823529412,
+  "ErrorNs": 8624.435650092084,
+  "AllocatedBytes": 260439,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 61870850,
+  "ErrorNs": 341420.40946610185,
+  "AllocatedBytes": 66625120,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 13167209.090909092,
+  "ErrorNs": 587120.1704819693,
+  "AllocatedBytes": 7257936,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 42002612.5,
+  "ErrorNs": 477961.9149424111,
+  "AllocatedBytes": 40444858,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 4338132.7272727275,
+  "ErrorNs": 98512.46484782969,
+  "AllocatedBytes": 483976,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 10012801.5625,
+  "ErrorNs": 290353.28525151504,
+  "AllocatedBytes": 8167482,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 118771375,
+  "ErrorNs": 425968.4757017433,
+  "AllocatedBytes": 31999776,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 137468800,
+  "ErrorNs": 304098.0954670165,
+  "AllocatedBytes": 65199376,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 174963440,
+  "ErrorNs": 1419321.5050156887,
+  "AllocatedBytes": 120399104,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 175619500,
+  "ErrorNs": 875353.1024677984,
+  "AllocatedBytes": 120399104,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 226683140,
+  "ErrorNs": 14330982.788999503,
+  "AllocatedBytes": 4838024,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 221626140,
+  "ErrorNs": 14428295.022856995,
+  "AllocatedBytes": 37988208,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6409309.090909092,
+  "ErrorNs": 67254.94362097162,
+  "AllocatedBytes": 520168,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30529970,
+  "ErrorNs": 411067.6075325074,
+  "AllocatedBytes": 33702920,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 11057198.333333332,
+  "ErrorNs": 17212.839079206755,
+  "AllocatedBytes": 520464,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 80099450,
+  "ErrorNs": 399622.41021994746,
+  "AllocatedBytes": 133248752,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 14128421.875,
+  "ErrorNs": 156264.84499272046,
+  "AllocatedBytes": 521110,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 78911900,
+  "ErrorNs": 519262.30125053367,
+  "AllocatedBytes": 133250912,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 25788265,
+  "ErrorNs": 3287042.8224279336,
+  "AllocatedBytes": 14512830,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 53855360,
+  "ErrorNs": 1055232.3313078973,
+  "AllocatedBytes": 80875456,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 8977093.75,
+  "ErrorNs": 213791.48224123954,
+  "AllocatedBytes": 967828,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 13846046,
+  "ErrorNs": 295638.92840084503,
+  "AllocatedBytes": 16338641,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 166823540,
+  "ErrorNs": 6262906.280442012,
+  "AllocatedBytes": 63991872,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 187700820,
+  "ErrorNs": 5740980.329212076,
+  "AllocatedBytes": 130357280,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 215661150,
+  "ErrorNs": 2277348.481055692,
+  "AllocatedBytes": 240790304,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 230502700,
+  "ErrorNs": 5060978.722836127,
+  "AllocatedBytes": 240790304,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 462164760,
+  "ErrorNs": 10732246.549749032,
+  "AllocatedBytes": 9775136,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 479891720,
+  "ErrorNs": 15753207.733741082,
+  "AllocatedBytes": 76118736,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 11270278.333333332,
+  "ErrorNs": 151750.65569600245,
+  "AllocatedBytes": 1040176,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 40979900,
+  "ErrorNs": 1054060.9252137658,
+  "AllocatedBytes": 67407088,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 21078108.571428575,
+  "ErrorNs": 50894.98804561493,
+  "AllocatedBytes": 1050806,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 107480925,
+  "ErrorNs": 304295.83296248625,
+  "AllocatedBytes": 266488480,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 26725837.5,
+  "ErrorNs": 78689.33278246805,
+  "AllocatedBytes": 1041968,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 112731700,
+  "ErrorNs": 727784.3327524989,
+  "AllocatedBytes": 266488768,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 46153683.333333336,
+  "ErrorNs": 3967726.0575783346,
+  "AllocatedBytes": 29023018,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 67500933.33333333,
+  "ErrorNs": 5339047.036482988,
+  "AllocatedBytes": 161741888,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 273961466.6666667,
+  "ErrorNs": 3737723.4213414514,
+  "AllocatedBytes": 127974720,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 279139233.3333333,
+  "ErrorNs": 2911056.599319987,
+  "AllocatedBytes": 260696512,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 936803266.6666666,
+  "ErrorNs": 6163556.901750086,
+  "AllocatedBytes": 19479064,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 997283166.6666666,
+  "ErrorNs": 18362194.874826718,
+  "AllocatedBytes": 152304480,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 22788966.666666668,
+  "ErrorNs": 1670914.5131567258,
+  "AllocatedBytes": 2081104,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 59217916.666666664,
+  "ErrorNs": 1744892.5846436638,
+  "AllocatedBytes": 134841652,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 42653883.333333336,
+  "ErrorNs": 1160707.8104843805,
+  "AllocatedBytes": 2081104,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 174925966.66666666,
+  "ErrorNs": 12010204.299446553,
+  "AllocatedBytes": 532949888,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 56056450,
+  "ErrorNs": 2387126.7720490536,
+  "AllocatedBytes": 2083936,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 182968533.33333334,
+  "ErrorNs": 6460997.221877682,
+  "AllocatedBytes": 532950464,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 72849933.33333333,
+  "ErrorNs": 6751709.847224709,
+  "AllocatedBytes": 58049216,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 119807866.66666667,
+  "ErrorNs": 6435675.419962629,
+  "AllocatedBytes": 323474752,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 448961600,
+  "ErrorNs": 18279510.73716143,
+  "AllocatedBytes": 255899328,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 424665633.3333333,
+  "ErrorNs": 13169990.19657106,
+  "AllocatedBytes": 521375024,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1848277800,
+  "ErrorNs": 32332878.321815606,
+  "AllocatedBytes": 38983064,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 2026572566.6666667,
+  "ErrorNs": 27129840.90543926,
+  "AllocatedBytes": 304572952,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 40210350,
+  "ErrorNs": 445076.03587289824,
+  "AllocatedBytes": 4159952,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 98683000,
+  "ErrorNs": 2208416.951687339,
+  "AllocatedBytes": 269645820,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 81722283.33333333,
+  "ErrorNs": 819748.9790241347,
+  "AllocatedBytes": 4162712,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 288131900,
+  "ErrorNs": 9861749.389602909,
+  "AllocatedBytes": 1065875728,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 110500700,
+  "ErrorNs": 4676673.082794364,
+  "AllocatedBytes": 4167872,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 303799766.6666667,
+  "ErrorNs": 5339295.910615099,
+  "AllocatedBytes": 1065873856,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 22609975,
+  "ErrorNs": 2271572.77723864,
+  "AllocatedBytes": 260208,
+  "Note": "worst frame 35.22 ms, p99 35.22 ms, over 9 frames; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30287375,
+  "ErrorNs": 2436740.848410536,
+  "AllocatedBytes": 16872204,
+  "Note": "worst frame 44.96 ms, p99 44.96 ms, over 35 frames; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 10823718.46153846,
+  "ErrorNs": 643264.5218942285,
+  "AllocatedBytes": 3631809,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 30738062.5,
+  "ErrorNs": 177287.0041004604,
+  "AllocatedBytes": 20224022,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 1433962.5,
+  "ErrorNs": 12965.923658300253,
+  "AllocatedBytes": 58116,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 22270660.714285716,
+  "ErrorNs": 31582.1665508809,
+  "AllocatedBytes": 16655816,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 101697440,
+  "ErrorNs": 4494396.3022412695,
+  "AllocatedBytes": 15999888,
+  "Note": "different implementations: the System.Drawing API has no blur, so a managed 3-pass box blur on LockBits pixels; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 122478620,
+  "ErrorNs": 631774.0224162433,
+  "AllocatedBytes": 32597672,
+  "Note": "different implementations: the System.Drawing API has no blur, so a managed 3-pass box blur on LockBits pixels; device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 130307350,
+  "ErrorNs": 3100538.5321209393,
+  "AllocatedBytes": 2446240,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 132992000,
+  "ErrorNs": 846853.098240774,
+  "AllocatedBytes": 19035672,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 3735228.2051282055,
+  "ErrorNs": 104408.91719646398,
+  "AllocatedBytes": 260087,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 27556610,
+  "ErrorNs": 149535.7826324522,
+  "AllocatedBytes": 16857976,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 6073233.636363637,
+  "ErrorNs": 44828.84781344483,
+  "AllocatedBytes": 260266,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 59322150,
+  "ErrorNs": 197292.29837984045,
+  "AllocatedBytes": 66624376,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 4578288.387096774,
+  "ErrorNs": 55889.44105868511,
+  "AllocatedBytes": 260219,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 35065045,
+  "ErrorNs": 76234.10916381197,
+  "AllocatedBytes": 26186992,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 5575412.8,
+  "ErrorNs": 112321.15761796625,
+  "AllocatedBytes": 260289,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 44533493.75,
+  "ErrorNs": 78987.92456168537,
+  "AllocatedBytes": 37591792,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "ProGPU",
+  "Run": "ProGPU",
+  "MeanNs": 7575720.833333334,
+  "ErrorNs": 79339.68281647412,
+  "AllocatedBytes": 260429,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "ProGPU Readback",
+  "Run": "ProGPU",
+  "MeanNs": 60898987.5,
+  "ErrorNs": 128933.84184502014,
+  "AllocatedBytes": 66624448,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), D3D12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 844608.6419753085,
+  "ErrorNs": 1947.4740915074794,
+  "AllocatedBytes": 4904,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1285810.2678571427,
+  "ErrorNs": 12970.969640904865,
+  "AllocatedBytes": 13085,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 446996.1904761905,
+  "ErrorNs": 3921.016917335209,
+  "AllocatedBytes": 4238,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 816842.1875,
+  "ErrorNs": 3536.24579396301,
+  "AllocatedBytes": 12283,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1607941.25,
+  "ErrorNs": 2611.385294110556,
+  "AllocatedBytes": 6193,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 2009664.125,
+  "ErrorNs": 6051.421700208142,
+  "AllocatedBytes": 14243,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 705084.9056603772,
+  "ErrorNs": 2181.326458662141,
+  "AllocatedBytes": 6742,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 2796304.0625,
+  "ErrorNs": 21356.613794869332,
+  "AllocatedBytes": 2825,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1315078.75,
+  "ErrorNs": 2626.7296137101107,
+  "AllocatedBytes": 8178,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1827890,
+  "ErrorNs": 25147.558731539928,
+  "AllocatedBytes": 16315,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 519549.75,
+  "ErrorNs": 5883.591871385019,
+  "AllocatedBytes": 4555,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 202186.01063829788,
+  "ErrorNs": 999.2177043125806,
+  "AllocatedBytes": 590,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 894216.75,
+  "ErrorNs": 16545.35689967128,
+  "AllocatedBytes": 9640,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1229285.535714286,
+  "ErrorNs": 1881.963650319111,
+  "AllocatedBytes": 35513,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2139016.551724138,
+  "ErrorNs": 30880.041258990543,
+  "AllocatedBytes": 1187772,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12308283.75,
+  "ErrorNs": 75858.74909885971,
+  "AllocatedBytes": 2276832,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 770111.4583333333,
+  "ErrorNs": 7598.177002112106,
+  "AllocatedBytes": 9562,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1126850.46875,
+  "ErrorNs": 3742.25793090037,
+  "AllocatedBytes": 17617,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 823006.1363636364,
+  "ErrorNs": 8977.801702266379,
+  "AllocatedBytes": 10580,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1176779.609375,
+  "ErrorNs": 2248.569811842734,
+  "AllocatedBytes": 18631,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1757780,
+  "ErrorNs": 26852.456654715043,
+  "AllocatedBytes": 5200,
+  "Note": "GPU calls per operation: 6"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 45597955,
+  "ErrorNs": 1741014.314692013,
+  "AllocatedBytes": 548580,
+  "Note": "GPU calls per operation: 5"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 480960.5263157895,
+  "ErrorNs": 11172.164740881826,
+  "AllocatedBytes": 4143,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 227997.28658536583,
+  "ErrorNs": 1156.3741677303992,
+  "AllocatedBytes": 183,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 462797.0238095239,
+  "ErrorNs": 3910.7727139670187,
+  "AllocatedBytes": 4142,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 230268.56707317074,
+  "ErrorNs": 1578.0074684118658,
+  "AllocatedBytes": 183,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1115639.6739130435,
+  "ErrorNs": 5070.07776116438,
+  "AllocatedBytes": 8944,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3399372.9166666665,
+  "ErrorNs": 6975.874378935884,
+  "AllocatedBytes": 10794,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2927014.6341463416,
+  "ErrorNs": 13007.658888823762,
+  "AllocatedBytes": 9074,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 14104187.272727272,
+  "ErrorNs": 61153.36962530292,
+  "AllocatedBytes": 11385,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1030655.1388888888,
+  "ErrorNs": 15240.737717031174,
+  "AllocatedBytes": 5605,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3256923.75,
+  "ErrorNs": 5352.99827556428,
+  "AllocatedBytes": 40332,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3032651.666666667,
+  "ErrorNs": 16109.139990472419,
+  "AllocatedBytes": 5679,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12508168.333333332,
+  "ErrorNs": 4469.422657222143,
+  "AllocatedBytes": 137867,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1004222.5,
+  "ErrorNs": 19471.58408262826,
+  "AllocatedBytes": 5616,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3176643.1250000005,
+  "ErrorNs": 30537.5355991401,
+  "AllocatedBytes": 40310,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3260533.75,
+  "ErrorNs": 47897.339414663504,
+  "AllocatedBytes": 5679,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 13214194.545454545,
+  "ErrorNs": 325359.24734269455,
+  "AllocatedBytes": 137896,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1257763.8983050848,
+  "ErrorNs": 1281.7340543784353,
+  "AllocatedBytes": 6373,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3358936.4583333335,
+  "ErrorNs": 1977.1250434658907,
+  "AllocatedBytes": 41065,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2740256.25,
+  "ErrorNs": 621.5408178722054,
+  "AllocatedBytes": 6411,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12017578.333333332,
+  "ErrorNs": 15922.949152786443,
+  "AllocatedBytes": 138593,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2462285.7142857146,
+  "ErrorNs": 7824.846502591324,
+  "AllocatedBytes": 13824,
+  "Note": "GPU calls per operation: 9"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5994736.190476191,
+  "ErrorNs": 20971.604579513263,
+  "AllocatedBytes": 62933,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 117392.75316455695,
+  "ErrorNs": 1017.0884887025071,
+  "AllocatedBytes": 336,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 113387.453125,
+  "ErrorNs": 803.7727919317775,
+  "AllocatedBytes": 515,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1581925.0000000002,
+  "ErrorNs": 37942.39798803763,
+  "AllocatedBytes": 73107,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1699942.6666666665,
+  "ErrorNs": 15576.340639842028,
+  "AllocatedBytes": 71254,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 753093.7499999999,
+  "ErrorNs": 2915.9884993667783,
+  "AllocatedBytes": 98595,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 9727628,
+  "ErrorNs": 209105.82738465752,
+  "AllocatedBytes": 99189,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 765877.1153846154,
+  "ErrorNs": 2982.039767216698,
+  "AllocatedBytes": 76587,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8088485,
+  "ErrorNs": 259198.94804956284,
+  "AllocatedBytes": 77159,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3311762.5,
+  "ErrorNs": 13884.987480672698,
+  "AllocatedBytes": 348254,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5429615.384615384,
+  "ErrorNs": 61317.81626669347,
+  "AllocatedBytes": 385028,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 992002.5225225225,
+  "ErrorNs": 3486.0213438351934,
+  "AllocatedBytes": 7083,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 1446222.9910714286,
+  "ErrorNs": 8344.867639729931,
+  "AllocatedBytes": 15115,
+  "Note": "GPU calls per operation: 1"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2582982.5,
+  "ErrorNs": 32495.116908801338,
+  "AllocatedBytes": 97830,
+  "Note": "GPU calls per operation: 6"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5183681.428571428,
+  "ErrorNs": 10939.025019047584,
+  "AllocatedBytes": 150528,
+  "Note": "GPU calls per operation: 5"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 29916475,
+  "ErrorNs": 163649.38130038866,
+  "AllocatedBytes": 447116,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 29874910,
+  "ErrorNs": 157658.03571337555,
+  "AllocatedBytes": 447116,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3532068.6666666665,
+  "ErrorNs": 51612.80177759515,
+  "AllocatedBytes": 125144,
+  "Note": "GPU calls per operation: 40"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6815953.684210526,
+  "ErrorNs": 232718.905497979,
+  "AllocatedBytes": 160066,
+  "Note": "GPU calls per operation: 39"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2153645.5,
+  "ErrorNs": 18386.203925260103,
+  "AllocatedBytes": 88983,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4551485,
+  "ErrorNs": 5320.561356487413,
+  "AllocatedBytes": 141718,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2464887.1875,
+  "ErrorNs": 7557.9376798605745,
+  "AllocatedBytes": 89003,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12416638,
+  "ErrorNs": 13580.078203014884,
+  "AllocatedBytes": 239120,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2818405.8333333335,
+  "ErrorNs": 33520.48026797697,
+  "AllocatedBytes": 73621,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 13235570.454545457,
+  "ErrorNs": 12879.871634436335,
+  "AllocatedBytes": 223688,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4712917.5,
+  "ErrorNs": 39068.92015490462,
+  "AllocatedBytes": 696150,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8287178.823529412,
+  "ErrorNs": 15055.808131000753,
+  "AllocatedBytes": 770408,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 1589805.25,
+  "ErrorNs": 10523.413340915107,
+  "AllocatedBytes": 14139,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 2257930.625,
+  "ErrorNs": 3182.084193489092,
+  "AllocatedBytes": 30239,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4082248.4375,
+  "ErrorNs": 55024.18293072605,
+  "AllocatedBytes": 195158,
+  "Note": "GPU calls per operation: 10"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 9080806.666666666,
+  "ErrorNs": 50253.07327252071,
+  "AllocatedBytes": 300658,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 30740750,
+  "ErrorNs": 89129.73444647975,
+  "AllocatedBytes": 892676,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 31437450,
+  "ErrorNs": 59254.53920727649,
+  "AllocatedBytes": 892676,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 5567007.777777778,
+  "ErrorNs": 19939.81938016442,
+  "AllocatedBytes": 250240,
+  "Note": "GPU calls per operation: 80"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 9887016.666666666,
+  "ErrorNs": 10693.273933057475,
+  "AllocatedBytes": 367508,
+  "Note": "GPU calls per operation: 78"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3557701.6666666665,
+  "ErrorNs": 76456.49665255363,
+  "AllocatedBytes": 177556,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 7358908.125,
+  "ErrorNs": 75355.78684439238,
+  "AllocatedBytes": 282840,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3884163.75,
+  "ErrorNs": 10377.33796134936,
+  "AllocatedBytes": 177622,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 21457207.14285714,
+  "ErrorNs": 11180.459295933904,
+  "AllocatedBytes": 477598,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4575581.25,
+  "ErrorNs": 34708.99753328558,
+  "AllocatedBytes": 146806,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 22280671.42857143,
+  "ErrorNs": 348220.46451172524,
+  "AllocatedBytes": 446787,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4843215.625,
+  "ErrorNs": 29575.68154967192,
+  "AllocatedBytes": 1436320,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 13650308,
+  "ErrorNs": 145760.24202092967,
+  "AllocatedBytes": 4986998,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2666675.416666667,
+  "ErrorNs": 9961.771664963091,
+  "AllocatedBytes": 72461,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 3947824.479166667,
+  "ErrorNs": 6148.088591328512,
+  "AllocatedBytes": 665352,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7408963.529411765,
+  "ErrorNs": 293897.7498933728,
+  "AllocatedBytes": 434481,
+  "Note": "GPU calls per operation: 20"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 15371437.77777778,
+  "ErrorNs": 151993.33889725505,
+  "AllocatedBytes": 4206936,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 32534437.5,
+  "ErrorNs": 99599.1620091097,
+  "AllocatedBytes": 1783852,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 32897468.75,
+  "ErrorNs": 55467.93121461415,
+  "AllocatedBytes": 1783810,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 9990323.333333334,
+  "ErrorNs": 44475.95476043018,
+  "AllocatedBytes": 529789,
+  "Note": "GPU calls per operation: 160"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 17712827.5,
+  "ErrorNs": 79128.71677684404,
+  "AllocatedBytes": 717229,
+  "Note": "GPU calls per operation: 156"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 4670177.8125,
+  "ErrorNs": 34893.370338141416,
+  "AllocatedBytes": 399244,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12623427.272727272,
+  "ErrorNs": 178001.29052833316,
+  "AllocatedBytes": 4171695,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 6317930.909090908,
+  "ErrorNs": 33763.02428215944,
+  "AllocatedBytes": 399329,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 39160600,
+  "ErrorNs": 53733.55853188954,
+  "AllocatedBytes": 4560796,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7451753.333333334,
+  "ErrorNs": 14795.147618579405,
+  "AllocatedBytes": 337924,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 40320540,
+  "ErrorNs": 401724.66485143773,
+  "AllocatedBytes": 4376556,
+  "Note": "GPU calls per operation: 4"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 7592691.666666667,
+  "ErrorNs": 61134.45583150967,
+  "AllocatedBytes": 2908933,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 24389883.333333332,
+  "ErrorNs": 516880.1652973132,
+  "AllocatedBytes": 14818523,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 14210240.74074074,
+  "ErrorNs": 122403.62990753353,
+  "AllocatedBytes": 906019,
+  "Note": "GPU calls per operation: 40"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 28721733.333333332,
+  "ErrorNs": 843393.6902396835,
+  "AllocatedBytes": 12019662,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 19976044.444444444,
+  "ErrorNs": 189536.00491857462,
+  "AllocatedBytes": 1095133,
+  "Note": "GPU calls per operation: 320"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 33358583.333333332,
+  "ErrorNs": 179709.840978296,
+  "AllocatedBytes": 1473844,
+  "Note": "GPU calls per operation: 312"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 8096720,
+  "ErrorNs": 251123.61376937933,
+  "AllocatedBytes": 842888,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 22620066.666666668,
+  "ErrorNs": 76894.29432669241,
+  "AllocatedBytes": 11949219,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 11041737.037037037,
+  "ErrorNs": 72790.64357110222,
+  "AllocatedBytes": 843195,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 75348066.66666667,
+  "ErrorNs": 68052.22463503877,
+  "AllocatedBytes": 12727704,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 13917061.904761905,
+  "ErrorNs": 289397.326186038,
+  "AllocatedBytes": 720160,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 76452083.33333333,
+  "ErrorNs": 669647.3327638794,
+  "AllocatedBytes": 12236756,
+  "Note": "GPU calls per operation: 8"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 14326000,
+  "ErrorNs": 27942.112172365443,
+  "AllocatedBytes": 5849526,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 48139350,
+  "ErrorNs": 562842.7157815346,
+  "AllocatedBytes": 30278162,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 23677700,
+  "ErrorNs": 1398235.024057115,
+  "AllocatedBytes": 1816462,
+  "Note": "GPU calls per operation: 80"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 56560333.333333336,
+  "ErrorNs": 894797.5066941745,
+  "AllocatedBytes": 27646732,
+  "Note": "GPU calls per operation: 64"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 44225075,
+  "ErrorNs": 294269.0361302052,
+  "AllocatedBytes": 2209966,
+  "Note": "GPU calls per operation: 640"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 83364966.66666667,
+  "ErrorNs": 168712.678177361,
+  "AllocatedBytes": 2990488,
+  "Note": "GPU calls per operation: 624"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 21146238.095238093,
+  "ErrorNs": 81832.39230793025,
+  "AllocatedBytes": 1730770,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 43857366.666666664,
+  "ErrorNs": 88610.45406409136,
+  "AllocatedBytes": 27500554,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 31493083.333333332,
+  "ErrorNs": 833325.079917462,
+  "AllocatedBytes": 1731502,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 192962433.33333334,
+  "ErrorNs": 6763720.527030799,
+  "AllocatedBytes": 29031472,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 38594216.666666664,
+  "ErrorNs": 2496269.183548944,
+  "AllocatedBytes": 1485026,
+  "Note": "GPU calls per operation: 32"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 190567333.33333334,
+  "ErrorNs": 7462311.847842091,
+  "AllocatedBytes": 27935432,
+  "Note": "GPU calls per operation: 16"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2625694,
+  "ErrorNs": 77297.0005789358,
+  "AllocatedBytes": 90470,
+  "Note": "worst frame 5.22 ms, p99 5.14 ms, over 181 frames; GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4532165.625,
+  "ErrorNs": 4847.962046324637,
+  "AllocatedBytes": 143240,
+  "Note": "worst frame 5.35 ms, p99 4.91 ms, over 300 frames; GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3096453.7777777775,
+  "ErrorNs": 42086.23580984612,
+  "AllocatedBytes": 348407,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5337538.461538462,
+  "ErrorNs": 53098.48254999782,
+  "AllocatedBytes": 384993,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 646070.4166666667,
+  "ErrorNs": 3151.9740149582935,
+  "AllocatedBytes": 26880,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 183134.0909090909,
+  "ErrorNs": 1101.5270916678635,
+  "AllocatedBytes": 22623,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2449502.403846154,
+  "ErrorNs": 35838.90497864607,
+  "AllocatedBytes": 97781,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels; GPU calls per operation: 6"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 5154117.24137931,
+  "ErrorNs": 8539.36586183273,
+  "AllocatedBytes": 150496,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels; GPU calls per operation: 5"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 3422432.142857143,
+  "ErrorNs": 18928.088493390045,
+  "AllocatedBytes": 125146,
+  "Note": "GPU calls per operation: 40"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6750139,
+  "ErrorNs": 228362.15526220627,
+  "AllocatedBytes": 160015,
+  "Note": "GPU calls per operation: 39"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2025502.8125,
+  "ErrorNs": 30633.246328380446,
+  "AllocatedBytes": 88992,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 4522989.696969697,
+  "ErrorNs": 14035.858759957448,
+  "AllocatedBytes": 141758,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2364029.0625,
+  "ErrorNs": 15030.567865564097,
+  "AllocatedBytes": 88992,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 12293084.090909092,
+  "ErrorNs": 5462.8426476870345,
+  "AllocatedBytes": 239070,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2406525,
+  "ErrorNs": 68163.83671703293,
+  "AllocatedBytes": 93408,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 6309596.875000001,
+  "ErrorNs": 7129.066289109253,
+  "AllocatedBytes": 164857,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2372901.171875,
+  "ErrorNs": 11361.027386104755,
+  "AllocatedBytes": 93480,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 8275143.529411765,
+  "ErrorNs": 18597.503143793034,
+  "AllocatedBytes": 187019,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM Full",
+  "Run": "SDM Full",
+  "MeanNs": 2772560.833333333,
+  "ErrorNs": 30986.702971182825,
+  "AllocatedBytes": 73614,
+  "Note": "GPU calls per operation: 3"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM Full Readback",
+  "Run": "SDM Full",
+  "MeanNs": 13130658.181818182,
+  "ErrorNs": 11848.006980985903,
+  "AllocatedBytes": 223569,
+  "Note": "GPU calls per operation: 2"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3535871.951219512,
+  "ErrorNs": 16580.858680376703,
+  "AllocatedBytes": 10528,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 14015425,
+  "ErrorNs": 73394.76318416717,
+  "AllocatedBytes": 11342,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 5605801.875,
+  "ErrorNs": 11259.225496856456,
+  "AllocatedBytes": 1916647,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 24756666.666666664,
+  "ErrorNs": 38771.24972909104,
+  "AllocatedBytes": 3673067,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 7045015.238095237,
+  "ErrorNs": 6840.44783114468,
+  "AllocatedBytes": 411578,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 28656030,
+  "ErrorNs": 17823.385971806816,
+  "AllocatedBytes": 694372,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 6940568.333333333,
+  "ErrorNs": 8599.898524379903,
+  "AllocatedBytes": 13347,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 29261037.5,
+  "ErrorNs": 64418.6086113063,
+  "AllocatedBytes": 14492,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 487698300,
+  "ErrorNs": 579854.984457321,
+  "AllocatedBytes": 127723216,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 123075.02604166666,
+  "ErrorNs": 401.6962446945,
+  "AllocatedBytes": 336,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2363378,
+  "ErrorNs": 11568.844886158688,
+  "AllocatedBytes": 1762077,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 9603160,
+  "ErrorNs": 57132.55693754837,
+  "AllocatedBytes": 472500,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 7312634.375,
+  "ErrorNs": 11771.140058688028,
+  "AllocatedBytes": 468666,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2712934.375,
+  "ErrorNs": 24723.517851651643,
+  "AllocatedBytes": 326776,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3181210.8695652173,
+  "ErrorNs": 17306.491177980304,
+  "AllocatedBytes": 0,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 4582656,
+  "ErrorNs": 9991.106765519022,
+  "AllocatedBytes": 139842,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 29713737.5,
+  "ErrorNs": 61801.1802914529,
+  "AllocatedBytes": 447304,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 7959325,
+  "ErrorNs": 26311.507599575823,
+  "AllocatedBytes": 103712,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2852978.125,
+  "ErrorNs": 31894.085500942118,
+  "AllocatedBytes": 119379,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 8916489.411764707,
+  "ErrorNs": 59666.70770458608,
+  "AllocatedBytes": 119653,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 10615952.857142856,
+  "ErrorNs": 70093.82264114986,
+  "AllocatedBytes": 64853,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3850816.6666666665,
+  "ErrorNs": 10646.42019745761,
+  "AllocatedBytes": 653532,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3278933.333333333,
+  "ErrorNs": 27304.100698073828,
+  "AllocatedBytes": 0,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 6882610.15625,
+  "ErrorNs": 15230.974106239393,
+  "AllocatedBytes": 272146,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 31867480,
+  "ErrorNs": 388799.86138436286,
+  "AllocatedBytes": 892760,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 10001314.285714285,
+  "ErrorNs": 63418.9647245578,
+  "AllocatedBytes": 206725,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3832938.0208333335,
+  "ErrorNs": 16185.038453604153,
+  "AllocatedBytes": 238692,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 13292936.363636363,
+  "ErrorNs": 50988.1921997794,
+  "AllocatedBytes": 239136,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 15603313.333333334,
+  "ErrorNs": 62140.30534321643,
+  "AllocatedBytes": 129504,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 6578799.375,
+  "ErrorNs": 18713.559390936964,
+  "AllocatedBytes": 1307304,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 3381175.8333333335,
+  "ErrorNs": 8813.875202982525,
+  "AllocatedBytes": 0,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 11076276.923076924,
+  "ErrorNs": 30974.755993804527,
+  "AllocatedBytes": 532942,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 32416210,
+  "ErrorNs": 49895.04521994143,
+  "AllocatedBytes": 1783908,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 14413561.11111111,
+  "ErrorNs": 14509.429671172313,
+  "AllocatedBytes": 413248,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 7376299.21875,
+  "ErrorNs": 16029.498989361298,
+  "AllocatedBytes": 477318,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 26245346.666666664,
+  "ErrorNs": 65372.923251484324,
+  "AllocatedBytes": 478176,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 29968730,
+  "ErrorNs": 74423.21941101446,
+  "AllocatedBytes": 259184,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 14797393.333333334,
+  "ErrorNs": 43829.60427737298,
+  "AllocatedBytes": 2615418,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 20581947.61904762,
+  "ErrorNs": 133766.6310680721,
+  "AllocatedBytes": 1040336,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 29746033.333333332,
+  "ErrorNs": 89295.73680255465,
+  "AllocatedBytes": 826672,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 15189160,
+  "ErrorNs": 63702.241718796686,
+  "AllocatedBytes": 954874,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 53499725,
+  "ErrorNs": 129162.05986408445,
+  "AllocatedBytes": 955824,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 61151466.666666664,
+  "ErrorNs": 99848.09434558301,
+  "AllocatedBytes": 518368,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 29214350,
+  "ErrorNs": 117868.09629836226,
+  "AllocatedBytes": 5231152,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 40829150,
+  "ErrorNs": 126710.58805403755,
+  "AllocatedBytes": 2032222,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 60810783.333333336,
+  "ErrorNs": 466257.0770985085,
+  "AllocatedBytes": 1653344,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 32000516.666666668,
+  "ErrorNs": 110624.56622639377,
+  "AllocatedBytes": 1910064,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 110612800,
+  "ErrorNs": 261382.9629745086,
+  "AllocatedBytes": 1914816,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 126427833.33333333,
+  "ErrorNs": 401673.3388104198,
+  "AllocatedBytes": 1036736,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2669459.375,
+  "ErrorNs": 26374.335947653497,
+  "AllocatedBytes": 120856,
+  "Note": "worst frame 4.49 ms, p99 3.37 ms, over 289 frames; CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2534526.953125,
+  "ErrorNs": 12767.033680420402,
+  "AllocatedBytes": 326831,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 181234.28571428574,
+  "ErrorNs": 1589.1874301144082,
+  "AllocatedBytes": 22448,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 4546484.827586207,
+  "ErrorNs": 39192.96899683862,
+  "AllocatedBytes": 139886,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels; CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 7959506.666666667,
+  "ErrorNs": 86457.87949278476,
+  "AllocatedBytes": 103664,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 2669843.4375,
+  "ErrorNs": 21073.200693088173,
+  "AllocatedBytes": 119379,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 8694900.000000002,
+  "ErrorNs": 42046.88501889773,
+  "AllocatedBytes": 119653,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 4408356.25,
+  "ErrorNs": 33072.82014913738,
+  "AllocatedBytes": 123886,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 6064701.666666667,
+  "ErrorNs": 38679.37900764013,
+  "AllocatedBytes": 123992,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM GPU",
+  "Run": "SDM GPU",
+  "MeanNs": 10415945.714285716,
+  "ErrorNs": 74526.82685737115,
+  "AllocatedBytes": 64853,
+  "Note": "CPU"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3278306.25,
+  "ErrorNs": 20579.228591326315,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 604366.5625,
+  "ErrorNs": 5010.095686312861,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6385831.25,
+  "ErrorNs": 23351.934329174157,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2765623.7500000005,
+  "ErrorNs": 22172.28426429102,
+  "AllocatedBytes": 2576,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 627364.25,
+  "ErrorNs": 3924.273755462595,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 204252.77173913043,
+  "ErrorNs": 1868.4522287039367,
+  "AllocatedBytes": 413,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 379144.73214285716,
+  "ErrorNs": 3168.7532183345156,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 12571242.857142858,
+  "ErrorNs": 86394.77044673587,
+  "AllocatedBytes": 2277105,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 342113.9285714286,
+  "ErrorNs": 2855.6443803472685,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 341386.29464285716,
+  "ErrorNs": 2079.5979878753146,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 17035651.428571425,
+  "ErrorNs": 104616.36530579718,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 222064.30232558143,
+  "ErrorNs": 1036.9486708874733,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 229586.58536585365,
+  "ErrorNs": 1572.288661592802,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 154552760,
+  "ErrorNs": 877752.835142103,
+  "AllocatedBytes": 10940664,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7437091.57894737,
+  "ErrorNs": 53138.05775258861,
+  "AllocatedBytes": 5159588,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8450110.15625,
+  "ErrorNs": 13597.1584792305,
+  "AllocatedBytes": 5160012,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 9851825.333333334,
+  "ErrorNs": 63198.7889968366,
+  "AllocatedBytes": 5159606,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7903295,
+  "ErrorNs": 43060.044804827376,
+  "AllocatedBytes": 5159676,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 9755086.25,
+  "ErrorNs": 153061.42522591216,
+  "AllocatedBytes": 5159520,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 13330625.454545453,
+  "ErrorNs": 64728.54150952571,
+  "AllocatedBytes": 5159945,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 46884825,
+  "ErrorNs": 293629.9806942404,
+  "AllocatedBytes": 32078232,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 55373540,
+  "ErrorNs": 181276.18648763548,
+  "AllocatedBytes": 32078232,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 70008960,
+  "ErrorNs": 457852.203609418,
+  "AllocatedBytes": 32079480,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 89551730,
+  "ErrorNs": 397944.3122473294,
+  "AllocatedBytes": 63129744,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 105293000,
+  "ErrorNs": 416075.60811307677,
+  "AllocatedBytes": 63132240,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 139622320,
+  "ErrorNs": 981148.7692495976,
+  "AllocatedBytes": 63132168,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 11542580,
+  "ErrorNs": 212510.51740906262,
+  "AllocatedBytes": 8504688,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 13082756.363636363,
+  "ErrorNs": 87272.42705440808,
+  "AllocatedBytes": 8504500,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 16835742.22222222,
+  "ErrorNs": 235339.63881490714,
+  "AllocatedBytes": 8503493,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1531087.2767857143,
+  "ErrorNs": 11302.038512335108,
+  "AllocatedBytes": 935787,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1900890.5,
+  "ErrorNs": 15290.405987088767,
+  "AllocatedBytes": 935770,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2746296.5625,
+  "ErrorNs": 15915.73883077053,
+  "AllocatedBytes": 935676,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7826521.09375,
+  "ErrorNs": 88136.44493292778,
+  "AllocatedBytes": 5159676,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8653920.3125,
+  "ErrorNs": 19566.98166931056,
+  "AllocatedBytes": 5159676,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 11303791.666666666,
+  "ErrorNs": 84244.91280387995,
+  "AllocatedBytes": 5159832,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3438756.0975609757,
+  "ErrorNs": 14918.176626279324,
+  "AllocatedBytes": 10293,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 13953294.545454547,
+  "ErrorNs": 90044.27334363601,
+  "AllocatedBytes": 10868,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 5584582.5,
+  "ErrorNs": 9391.267064156598,
+  "AllocatedBytes": 1911928,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 24852776.666666664,
+  "ErrorNs": 57577.73672754694,
+  "AllocatedBytes": 3673088,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7032565.476190476,
+  "ErrorNs": 4228.177880567568,
+  "AllocatedBytes": 412591,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 28655325,
+  "ErrorNs": 31877.757723842496,
+  "AllocatedBytes": 694404,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6877851.388888889,
+  "ErrorNs": 7425.986437016752,
+  "AllocatedBytes": 13244,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 28775610,
+  "ErrorNs": 78862.46516879876,
+  "AllocatedBytes": 14524,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 489165900,
+  "ErrorNs": 138462.1308035763,
+  "AllocatedBytes": 127723472,
+  "Note": null
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 11607271.42857143,
+  "ErrorNs": 108772.10636210463,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 117485.09375,
+  "ErrorNs": 328.19869931257915,
+  "AllocatedBytes": 336,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2302708.8235294116,
+  "ErrorNs": 15475.98633632596,
+  "AllocatedBytes": 1762104,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 9672042.5,
+  "ErrorNs": 86845.85456248041,
+  "AllocatedBytes": 471894,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7172231.875,
+  "ErrorNs": 12387.128936167977,
+  "AllocatedBytes": 469554,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2647168.75,
+  "ErrorNs": 26295.77366974824,
+  "AllocatedBytes": 326776,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3201233.913043478,
+  "ErrorNs": 30643.419838443057,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4594918.125,
+  "ErrorNs": 10653.997351713228,
+  "AllocatedBytes": 139468,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 31352350,
+  "ErrorNs": 289918.6620847306,
+  "AllocatedBytes": 447408,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7945187.272727273,
+  "ErrorNs": 43049.35478154639,
+  "AllocatedBytes": 103712,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2838126.5625,
+  "ErrorNs": 17797.502286739124,
+  "AllocatedBytes": 119379,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8977883.999999998,
+  "ErrorNs": 35710.09123483174,
+  "AllocatedBytes": 119702,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10632437.142857142,
+  "ErrorNs": 91865.6692721298,
+  "AllocatedBytes": 64853,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3837130.7291666665,
+  "ErrorNs": 4066.6502460641955,
+  "AllocatedBytes": 653532,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3214990.8333333335,
+  "ErrorNs": 9571.55681763394,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6875605,
+  "ErrorNs": 10910.730481889721,
+  "AllocatedBytes": 271852,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 31178460,
+  "ErrorNs": 176537.02189625753,
+  "AllocatedBytes": 892760,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 9840825,
+  "ErrorNs": 26689.88250489312,
+  "AllocatedBytes": 206272,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3913214.583333333,
+  "ErrorNs": 22596.403707304213,
+  "AllocatedBytes": 238692,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 13364248.88888889,
+  "ErrorNs": 69963.4174778876,
+  "AllocatedBytes": 239152,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 15734675.555555556,
+  "ErrorNs": 90219.92939067975,
+  "AllocatedBytes": 129392,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6605836.71875,
+  "ErrorNs": 22352.79389284661,
+  "AllocatedBytes": 1307304,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3320222.916666667,
+  "ErrorNs": 11989.719681385166,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 11143366.153846154,
+  "ErrorNs": 54242.712847362454,
+  "AllocatedBytes": 533257,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 32724980,
+  "ErrorNs": 127396.28021453385,
+  "AllocatedBytes": 1783894,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 14403102,
+  "ErrorNs": 56413.72611342031,
+  "AllocatedBytes": 413077,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7937893.75,
+  "ErrorNs": 182310.89055629584,
+  "AllocatedBytes": 477318,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 26344303.333333336,
+  "ErrorNs": 82392.9990283691,
+  "AllocatedBytes": 478008,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 30367415,
+  "ErrorNs": 127310.71086126256,
+  "AllocatedBytes": 259184,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 14820936.666666666,
+  "ErrorNs": 124818.97643298385,
+  "AllocatedBytes": 2615418,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 20761919.04761905,
+  "ErrorNs": 70532.2024844088,
+  "AllocatedBytes": 1039758,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 29644866.666666668,
+  "ErrorNs": 33148.31674124311,
+  "AllocatedBytes": 826672,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 15351540,
+  "ErrorNs": 20207.566239736378,
+  "AllocatedBytes": 954874,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 54937233.333333336,
+  "ErrorNs": 65823.93867566554,
+  "AllocatedBytes": 955824,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 62768633.333333336,
+  "ErrorNs": 108241.47900771706,
+  "AllocatedBytes": 518368,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 30138641.666666668,
+  "ErrorNs": 368996.4973674472,
+  "AllocatedBytes": 5231152,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 40427075,
+  "ErrorNs": 100104.6462874393,
+  "AllocatedBytes": 2016864,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 61528766.666666664,
+  "ErrorNs": 742071.0356458097,
+  "AllocatedBytes": 1653344,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 32730958.333333332,
+  "ErrorNs": 36656.29304013889,
+  "AllocatedBytes": 1910064,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 110370166.66666667,
+  "ErrorNs": 463531.3917213279,
+  "AllocatedBytes": 1913808,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 126826100,
+  "ErrorNs": 273075.67327268113,
+  "AllocatedBytes": 1036736,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2640616.875,
+  "ErrorNs": 20764.284865522393,
+  "AllocatedBytes": 120856,
+  "Note": "worst frame 4.60 ms, p99 3.41 ms, over 289 frames"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2535117.1875,
+  "ErrorNs": 17438.109168346993,
+  "AllocatedBytes": 326831,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 179414.2216981132,
+  "ErrorNs": 1391.9201582443015,
+  "AllocatedBytes": 22440,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4427902.5,
+  "ErrorNs": 5931.556128188934,
+  "AllocatedBytes": 139564,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7828640,
+  "ErrorNs": 64841.78578149542,
+  "AllocatedBytes": 103664,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2626729.6875,
+  "ErrorNs": 6268.675061605506,
+  "AllocatedBytes": 119379,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8548275.294117646,
+  "ErrorNs": 24576.23893957805,
+  "AllocatedBytes": 119653,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4301531.25,
+  "ErrorNs": 41258.12842498812,
+  "AllocatedBytes": 123886,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6058692.708333333,
+  "ErrorNs": 17515.542566793258,
+  "AllocatedBytes": 123992,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10186867.142857144,
+  "ErrorNs": 56470.80546980156,
+  "AllocatedBytes": 64853,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 13941461.818181818,
+  "ErrorNs": 327320.13335192297,
+  "AllocatedBytes": 16800,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 15924368,
+  "ErrorNs": 459151.88673684,
+  "AllocatedBytes": 17198,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2580835.5263157897,
+  "ErrorNs": 15447.957495218658,
+  "AllocatedBytes": 7270,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4027590,
+  "ErrorNs": 62509.86886294956,
+  "AllocatedBytes": 7305,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 846937.6811594203,
+  "ErrorNs": 27693.96528660215,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2170297.333333333,
+  "ErrorNs": 5362.333580830159,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 259935.04840940525,
+  "ErrorNs": 7146.907399466758,
+  "AllocatedBytes": 838,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1998170.4672897197,
+  "ErrorNs": 78554.57105617436,
+  "AllocatedBytes": 869,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1155722.857142857,
+  "ErrorNs": 51247.17494128549,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2919686.734693878,
+  "ErrorNs": 22204.045704190168,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 281430.1684532926,
+  "ErrorNs": 10000.062530027832,
+  "AllocatedBytes": 198,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1976023.2954545454,
+  "ErrorNs": 33009.90734250624,
+  "AllocatedBytes": 237,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1118219.3103448276,
+  "ErrorNs": 27400.471402074196,
+  "AllocatedBytes": 4160,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2067066.7605633803,
+  "ErrorNs": 24823.109000452045,
+  "AllocatedBytes": 4207,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 16920505.555555556,
+  "ErrorNs": 43873.8925387533,
+  "AllocatedBytes": 2656,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 19204234.285714287,
+  "ErrorNs": 47352.90146919212,
+  "AllocatedBytes": 2761,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 404444.99999999994,
+  "ErrorNs": 4001.16670299293,
+  "AllocatedBytes": 4170,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1834241.5789473683,
+  "ErrorNs": 20639.721660300616,
+  "AllocatedBytes": 4204,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1044234.109589041,
+  "ErrorNs": 4150.083676330886,
+  "AllocatedBytes": 4183,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2584597.413793104,
+  "ErrorNs": 3557.596313234889,
+  "AllocatedBytes": 4217,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1378262.5925925926,
+  "ErrorNs": 5863.179397808968,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 112463600,
+  "ErrorNs": 195255.33283370265,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 231517.92656587475,
+  "ErrorNs": 6305.515103009619,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4073534.2105263155,
+  "ErrorNs": 4265.063062494492,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 988046.4968152868,
+  "ErrorNs": 15434.74765290736,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4048317.105263158,
+  "ErrorNs": 24082.48815161096,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1638174.285714286,
+  "ErrorNs": 69768.5711599377,
+  "AllocatedBytes": 296,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7752801.052631579,
+  "ErrorNs": 118926.59051640198,
+  "AllocatedBytes": 506,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3582456,
+  "ErrorNs": 102082.34905321398,
+  "AllocatedBytes": 429,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 24327115,
+  "ErrorNs": 870059.2051550284,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1958190.909090909,
+  "ErrorNs": 12083.03508587516,
+  "AllocatedBytes": 164,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6896678.409090909,
+  "ErrorNs": 8140.209725598028,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5713854.074074074,
+  "ErrorNs": 16445.880551239225,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 23528150,
+  "ErrorNs": 28631.02738580414,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1880518.064516129,
+  "ErrorNs": 8968.923996706026,
+  "AllocatedBytes": 176,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7371014.285714285,
+  "ErrorNs": 85943.23154047132,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5770272,
+  "ErrorNs": 48444.8268548872,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 24409925,
+  "ErrorNs": 447183.21629674337,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1604148.831168831,
+  "ErrorNs": 27568.2677091443,
+  "AllocatedBytes": 164,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7061003.636363636,
+  "ErrorNs": 10401.787970113934,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3326563.3333333335,
+  "ErrorNs": 12892.442359770317,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 23033937.5,
+  "ErrorNs": 13022.962492587212,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 11371601.666666668,
+  "ErrorNs": 56327.46933236836,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 24617040.000000004,
+  "ErrorNs": 70594.14785314053,
+  "AllocatedBytes": 0,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1076178.5815602834,
+  "ErrorNs": 89075.05894847169,
+  "AllocatedBytes": 1792,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3157016.981132075,
+  "ErrorNs": 75608.33193475817,
+  "AllocatedBytes": 1854,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1143792.0895522388,
+  "ErrorNs": 24226.492344329767,
+  "AllocatedBytes": 1817,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1407274.8148148146,
+  "ErrorNs": 4976.998261412369,
+  "AllocatedBytes": 1823,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1258477.355371901,
+  "ErrorNs": 18124.437845725057,
+  "AllocatedBytes": 1851,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 19146673.333333336,
+  "ErrorNs": 96133.82516440655,
+  "AllocatedBytes": 2192,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1231047.4157303371,
+  "ErrorNs": 37033.49249010136,
+  "AllocatedBytes": 1861,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 14796569.09090909,
+  "ErrorNs": 563377.4352293672,
+  "AllocatedBytes": 2125,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3857762.4242424234,
+  "ErrorNs": 21807.25708392346,
+  "AllocatedBytes": 83200,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10462281.42857143,
+  "ErrorNs": 440597.9808829849,
+  "AllocatedBytes": 83557,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4145763.888888889,
+  "ErrorNs": 28721.417510576895,
+  "AllocatedBytes": 8591,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5147573.333333334,
+  "ErrorNs": 50957.8096293612,
+  "AllocatedBytes": 8613,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3090803.5,
+  "ErrorNs": 21967.143822507995,
+  "AllocatedBytes": 17504,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9057311.764705881,
+  "ErrorNs": 365967.2063465622,
+  "AllocatedBytes": 17740,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3331980.7142857146,
+  "ErrorNs": 8120.88433700214,
+  "AllocatedBytes": 5903,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9772822.666666668,
+  "ErrorNs": 273801.4058611745,
+  "AllocatedBytes": 6093,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2589760.3174603176,
+  "ErrorNs": 28485.89888211699,
+  "AllocatedBytes": 17599,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8197745.333333333,
+  "ErrorNs": 359235.13684493594,
+  "AllocatedBytes": 17853,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3072187.1875,
+  "ErrorNs": 19197.798223771002,
+  "AllocatedBytes": 17598,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 26453205,
+  "ErrorNs": 1398823.7697571127,
+  "AllocatedBytes": 18516,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2689188.333333333,
+  "ErrorNs": 26468.171879754933,
+  "AllocatedBytes": 17624,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 26939815,
+  "ErrorNs": 836605.8239472756,
+  "AllocatedBytes": 18516,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 11329041.53846154,
+  "ErrorNs": 166669.28080277285,
+  "AllocatedBytes": 166706,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 25498123.333333332,
+  "ErrorNs": 240290.77683784143,
+  "AllocatedBytes": 167064,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4617754.375,
+  "ErrorNs": 35082.85493723216,
+  "AllocatedBytes": 17084,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6389235.833333333,
+  "ErrorNs": 63815.733085471256,
+  "AllocatedBytes": 17126,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5199030,
+  "ErrorNs": 194358.48661415666,
+  "AllocatedBytes": 35042,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 12298281.666666668,
+  "ErrorNs": 358245.70183705253,
+  "AllocatedBytes": 35313,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5002009.47368421,
+  "ErrorNs": 16784.7834069023,
+  "AllocatedBytes": 11783,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 12927768,
+  "ErrorNs": 378664.1934933907,
+  "AllocatedBytes": 11918,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3854753.8095238097,
+  "ErrorNs": 129952.79146011695,
+  "AllocatedBytes": 35159,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 11873380,
+  "ErrorNs": 891185.4891302728,
+  "AllocatedBytes": 35494,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4429686.25,
+  "ErrorNs": 73427.98990683194,
+  "AllocatedBytes": 35196,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 33856587.5,
+  "ErrorNs": 24009.799431690386,
+  "AllocatedBytes": 36288,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 4391979.047619048,
+  "ErrorNs": 41033.334068314485,
+  "AllocatedBytes": 35230,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 33094240,
+  "ErrorNs": 104022.6401438644,
+  "AllocatedBytes": 36288,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 65050500,
+  "ErrorNs": 1087968.7960828664,
+  "AllocatedBytes": 334792,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 69946510,
+  "ErrorNs": 1525778.7258806566,
+  "AllocatedBytes": 334792,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 5182661.71875,
+  "ErrorNs": 11587.058264725487,
+  "AllocatedBytes": 34044,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7516301.25,
+  "ErrorNs": 28300.43999492322,
+  "AllocatedBytes": 34169,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 23610466.666666668,
+  "ErrorNs": 67782.35717680826,
+  "AllocatedBytes": 70493,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 33887590,
+  "ErrorNs": 892743.6335743313,
+  "AllocatedBytes": 70860,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 10519913.333333334,
+  "ErrorNs": 54334.22441895967,
+  "AllocatedBytes": 23595,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 24239830,
+  "ErrorNs": 665457.7989249205,
+  "AllocatedBytes": 24036,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 19788665,
+  "ErrorNs": 85974.07116392709,
+  "AllocatedBytes": 70578,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 32753730,
+  "ErrorNs": 830944.0851149372,
+  "AllocatedBytes": 71076,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 27305062.5,
+  "ErrorNs": 60406.17126271467,
+  "AllocatedBytes": 70744,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 62540730,
+  "ErrorNs": 342918.02030514524,
+  "AllocatedBytes": 72072,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 27917080,
+  "ErrorNs": 1335851.6035988054,
+  "AllocatedBytes": 71076,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 64691010,
+  "ErrorNs": 521487.04283999105,
+  "AllocatedBytes": 72072,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 136232666.66666666,
+  "ErrorNs": 746447.368837512,
+  "AllocatedBytes": 669584,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 148986433.33333334,
+  "ErrorNs": 608404.937338429,
+  "AllocatedBytes": 669584,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 44781166.666666664,
+  "ErrorNs": 71326.51057714174,
+  "AllocatedBytes": 140724,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 58942091.666666664,
+  "ErrorNs": 281974.6251635262,
+  "AllocatedBytes": 140724,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 22655575,
+  "ErrorNs": 527334.5607470967,
+  "AllocatedBytes": 47328,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 41878975,
+  "ErrorNs": 1178638.5857561824,
+  "AllocatedBytes": 47328,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 41723250,
+  "ErrorNs": 112018.7075150099,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 56809183.333333336,
+  "ErrorNs": 747168.5873925049,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 50988800,
+  "ErrorNs": 62720.46615738758,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 124176066.66666667,
+  "ErrorNs": 1102971.2784615562,
+  "AllocatedBytes": 144144,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 57481216.666666664,
+  "ErrorNs": 259703.62528488337,
+  "AllocatedBytes": 141156,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 133616966.66666667,
+  "ErrorNs": 957017.3288806061,
+  "AllocatedBytes": 144144,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 269513066.6666667,
+  "ErrorNs": 2241710.1584380637,
+  "AllocatedBytes": 1335184,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 308441233.3333333,
+  "ErrorNs": 2167355.5732992017,
+  "AllocatedBytes": 1335184,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 83422950,
+  "ErrorNs": 56899.7144105311,
+  "AllocatedBytes": 282368,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 114340000,
+  "ErrorNs": 2074310.4404436029,
+  "AllocatedBytes": 285696,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 44967966.666666664,
+  "ErrorNs": 89034.62497503117,
+  "AllocatedBytes": 94656,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 94148433.33333333,
+  "ErrorNs": 5685952.685151169,
+  "AllocatedBytes": 97152,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 76668216.66666667,
+  "ErrorNs": 270682.0433850593,
+  "AllocatedBytes": 282312,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 111408700,
+  "ErrorNs": 798904.2245475987,
+  "AllocatedBytes": 284304,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 96036366.66666667,
+  "ErrorNs": 384982.52160902636,
+  "AllocatedBytes": 282816,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 251368800,
+  "ErrorNs": 417180.564424264,
+  "AllocatedBytes": 285312,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 108230200,
+  "ErrorNs": 526405.4615978068,
+  "AllocatedBytes": 284304,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 267382466.66666666,
+  "ErrorNs": 3271098.4425894483,
+  "AllocatedBytes": 284304,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2398675.25,
+  "ErrorNs": 48125.8992795849,
+  "AllocatedBytes": 17520,
+  "Note": "worst frame 3.36 ms, p99 3.08 ms, over 697 frames; device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7628394.736842105,
+  "ErrorNs": 193402.39603542592,
+  "AllocatedBytes": 17730,
+  "Note": "worst frame 12.77 ms, p99 12.61 ms, over 192 frames; device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3294073.0434782607,
+  "ErrorNs": 8815.870924147483,
+  "AllocatedBytes": 83287,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9865025.714285713,
+  "ErrorNs": 475454.82303575304,
+  "AllocatedBytes": 83485,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 840946.2146892656,
+  "ErrorNs": 5588.444321105537,
+  "AllocatedBytes": 2903,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 6895546.666666667,
+  "ErrorNs": 196908.28322065846,
+  "AllocatedBytes": 3070,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2352155.46875,
+  "ErrorNs": 29701.29393425167,
+  "AllocatedBytes": 17504,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop); device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 8197256.470588235,
+  "ErrorNs": 160511.1342449769,
+  "AllocatedBytes": 17680,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop); device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 3296513.939393939,
+  "ErrorNs": 22083.257323014866,
+  "AllocatedBytes": 5881,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 9412560,
+  "ErrorNs": 223313.24485109662,
+  "AllocatedBytes": 6026,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 1853914.7727272727,
+  "ErrorNs": 39561.79815907696,
+  "AllocatedBytes": 17565,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 7460413.684210527,
+  "ErrorNs": 232175.2327081906,
+  "AllocatedBytes": 17730,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2902126.5625,
+  "ErrorNs": 7246.901431850424,
+  "AllocatedBytes": 17582,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 25352640,
+  "ErrorNs": 1183426.8393760365,
+  "AllocatedBytes": 18184,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2298830.810810811,
+  "ErrorNs": 111641.61045206944,
+  "AllocatedBytes": 17574,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 11771158.333333334,
+  "ErrorNs": 623642.1744533834,
+  "AllocatedBytes": 17852,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2135148.571428572,
+  "ErrorNs": 3385.222491030026,
+  "AllocatedBytes": 17591,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 15493170.90909091,
+  "ErrorNs": 398709.2875602183,
+  "AllocatedBytes": 17882,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp GPU",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 2593134.583333333,
+  "ErrorNs": 6101.706650203573,
+  "AllocatedBytes": 17603,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp GPU Readback",
+  "Run": "SkiaSharp GPU",
+  "MeanNs": 25987525,
+  "ErrorNs": 1391853.3376625928,
+  "AllocatedBytes": 18516,
+  "Note": "device: GPU (AMD Radeon Pro WX 2100), Direct3D 12"
+ }
+]
