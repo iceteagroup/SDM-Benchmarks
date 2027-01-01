@@ -1,0 +1,2042 @@
+[
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2609421.22265625,
+  "ErrorNs": 478.68408375631833,
+  "AllocatedBytes": 16800,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 608398.60234375,
+  "ErrorNs": 589.4930363178589,
+  "AllocatedBytes": 7214,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6959333.0078125,
+  "ErrorNs": 4199.532505611313,
+  "AllocatedBytes": 114,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1568977.2541666667,
+  "ErrorNs": 181.9957429485539,
+  "AllocatedBytes": 870,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 556509.7637867647,
+  "ErrorNs": 57.25841050834779,
+  "AllocatedBytes": 13,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 359114.7230769231,
+  "ErrorNs": 269.0062891464419,
+  "AllocatedBytes": 201,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 237705.03092105262,
+  "ErrorNs": 122.39417018877161,
+  "AllocatedBytes": 4160,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8206522.909375,
+  "ErrorNs": 2583.048790302989,
+  "AllocatedBytes": 2402,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 190518.886,
+  "ErrorNs": 112.60656013125428,
+  "AllocatedBytes": 4165,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 181603.21454326925,
+  "ErrorNs": 6.256443426067831,
+  "AllocatedBytes": 4164,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 15093246.66,
+  "ErrorNs": 3856.4444678483696,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 169701.25931818184,
+  "ErrorNs": 150.4835310166258,
+  "AllocatedBytes": 5,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 134069.53125,
+  "ErrorNs": 83.64349531772001,
+  "AllocatedBytes": 4,
+  "Note": null
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 108902225.2,
+  "ErrorNs": 120956.593097028,
+  "AllocatedBytes": 1584,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6407644.8515625,
+  "ErrorNs": 866.9171424822125,
+  "AllocatedBytes": 344,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 7968522.1015625,
+  "ErrorNs": 1761.2088818896373,
+  "AllocatedBytes": 479,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10985389.271428572,
+  "ErrorNs": 4079.802653627999,
+  "AllocatedBytes": 653,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 7895356.240625,
+  "ErrorNs": 2930.185973383514,
+  "AllocatedBytes": 479,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10189919.660714285,
+  "ErrorNs": 3076.505989188092,
+  "AllocatedBytes": 653,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 18617942.725,
+  "ErrorNs": 3753.5338731071147,
+  "AllocatedBytes": 884,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 44049179.625,
+  "ErrorNs": 18570.454675062258,
+  "AllocatedBytes": 1424,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 59706133.4,
+  "ErrorNs": 18729.215537596603,
+  "AllocatedBytes": 1424,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 82709670.8,
+  "ErrorNs": 30232.4370286287,
+  "AllocatedBytes": 2504,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 79751505.125,
+  "ErrorNs": 19954.373018396036,
+  "AllocatedBytes": 2504,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 110258791.75,
+  "ErrorNs": 12048.443595025044,
+  "AllocatedBytes": 5672,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 154973133.2,
+  "ErrorNs": 28679.17138691423,
+  "AllocatedBytes": 4664,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10194841.683333334,
+  "ErrorNs": 609.5997474815115,
+  "AllocatedBytes": 632,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13000879.866666669,
+  "ErrorNs": 1710.7236033165564,
+  "AllocatedBytes": 788,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 18197241.65,
+  "ErrorNs": 2207.354096041797,
+  "AllocatedBytes": 884,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1523034.3767857144,
+  "ErrorNs": 1465.3334999632086,
+  "AllocatedBytes": 383,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2020672.3875000004,
+  "ErrorNs": 1169.6868097313038,
+  "AllocatedBytes": 398,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3287921.65625,
+  "ErrorNs": 1436.1011693766236,
+  "AllocatedBytes": 434,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6453762.0234375,
+  "ErrorNs": 382.66717019751337,
+  "AllocatedBytes": 510,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8110180.45625,
+  "ErrorNs": 2606.1868439329287,
+  "AllocatedBytes": 510,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13024861.116666667,
+  "ErrorNs": 4090.006842360537,
+  "AllocatedBytes": 704,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 49198156.25,
+  "ErrorNs": 25028.3027840483,
+  "AllocatedBytes": 296,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 199011052,
+  "ErrorNs": 375328.1261145595,
+  "AllocatedBytes": 3944,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 31235507.8125,
+  "ErrorNs": 6048.683388397257,
+  "AllocatedBytes": 1192,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 125286677.5,
+  "ErrorNs": 7024.708315414545,
+  "AllocatedBytes": 4432,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 30075552.05,
+  "ErrorNs": 16672.446292161207,
+  "AllocatedBytes": 1024,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 122508866.8,
+  "ErrorNs": 287639.5452051751,
+  "AllocatedBytes": 4432,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 43678600,
+  "ErrorNs": 23181.823011656135,
+  "AllocatedBytes": 1192,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 184530816.6,
+  "ErrorNs": 2105859.7018968426,
+  "AllocatedBytes": 4432,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 455299125,
+  "ErrorNs": 68587.73450236322,
+  "AllocatedBytes": 19176,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SkiaSharp TargetSize",
+  "Run": "Comparators",
+  "MeanNs": 368339010.75,
+  "ErrorNs": 79525.48608609171,
+  "AllocatedBytes": 22824,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 1806525583.2,
+  "ErrorNs": 1007677.1654335231,
+  "AllocatedBytes": 119776,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "Magick SizeHint",
+  "Run": "Comparators",
+  "MeanNs": 381274533.2,
+  "ErrorNs": 124943.0235849125,
+  "AllocatedBytes": 130400,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 406120183.2,
+  "ErrorNs": 107385.21709779238,
+  "AllocatedBytes": 66216,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "NetVips FullDecode",
+  "Run": "Comparators",
+  "MeanNs": 521638108.2,
+  "ErrorNs": 95616.6027483853,
+  "AllocatedBytes": 85688,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "MagicScaler",
+  "Run": "Comparators",
+  "MeanNs": null,
+  "ErrorNs": null,
+  "AllocatedBytes": null,
+  "Note": "failed: no result"
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 19618783.342857145,
+  "ErrorNs": 60309.09746042508,
+  "AllocatedBytes": 88,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 253872.4662162162,
+  "ErrorNs": 87.15939674208772,
+  "AllocatedBytes": 184,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 2931065.26171875,
+  "ErrorNs": 1276.5806529585577,
+  "AllocatedBytes": 2268,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 197834.27391304346,
+  "ErrorNs": 158.77351145853845,
+  "AllocatedBytes": 2134,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2552419.44140625,
+  "ErrorNs": 397.92942342125616,
+  "AllocatedBytes": 260,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 33358833.4,
+  "ErrorNs": 153474.14128067746,
+  "AllocatedBytes": 3032,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 5538405.265625,
+  "ErrorNs": 6127.00861733052,
+  "AllocatedBytes": 2326,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 8765525.011764707,
+  "ErrorNs": 4491.45669349595,
+  "AllocatedBytes": 526,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 593510017,
+  "ErrorNs": 672400.6101482954,
+  "AllocatedBytes": 6056,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 28096595.8,
+  "ErrorNs": 27418.606258045827,
+  "AllocatedBytes": 2960,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 7472662.48125,
+  "ErrorNs": 4022.746695217923,
+  "AllocatedBytes": 407,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "Magick",
+  "Run": "Comparators",
+  "MeanNs": 587694875,
+  "ErrorNs": 26990.789410463713,
+  "AllocatedBytes": 6056,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "NetVips",
+  "Run": "Comparators",
+  "MeanNs": 25433280.56666667,
+  "ErrorNs": 56152.63393660477,
+  "AllocatedBytes": 2613,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1492078.11875,
+  "ErrorNs": 4947.631245818841,
+  "AllocatedBytes": 83200,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3024237.2375,
+  "ErrorNs": 2069.7212592464143,
+  "AllocatedBytes": 8553,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13973159.072727274,
+  "ErrorNs": 13772.081659707506,
+  "AllocatedBytes": 17873,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 26027555.566666666,
+  "ErrorNs": 11345.445655220414,
+  "AllocatedBytes": 3169,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 5509715.85625,
+  "ErrorNs": 15538.92931244015,
+  "AllocatedBytes": 5906,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2833850.421875,
+  "ErrorNs": 928.5578613001059,
+  "AllocatedBytes": 17593,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 11008384.678571427,
+  "ErrorNs": 6662.623029297584,
+  "AllocatedBytes": 17853,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 12528472.933333334,
+  "ErrorNs": 9517.689344036358,
+  "AllocatedBytes": 17908,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3633656.575,
+  "ErrorNs": 19205.871423961944,
+  "AllocatedBytes": 166497,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3131324.65,
+  "ErrorNs": 1191.9435705272226,
+  "AllocatedBytes": 17057,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 15347604.16,
+  "ErrorNs": 86571.27163756241,
+  "AllocatedBytes": 35366,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 28174255.1875,
+  "ErrorNs": 2904.943255281633,
+  "AllocatedBytes": 5942,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6159725.24375,
+  "ErrorNs": 13714.971443322524,
+  "AllocatedBytes": 11666,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3502638.1916666673,
+  "ErrorNs": 4832.929198811905,
+  "AllocatedBytes": 35137,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 14144184.872727271,
+  "ErrorNs": 105431.57291363648,
+  "AllocatedBytes": 35463,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 16128199.083333332,
+  "ErrorNs": 7522.741227427855,
+  "AllocatedBytes": 35557,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 16084687.955555554,
+  "ErrorNs": 27954.811129233396,
+  "AllocatedBytes": 333317,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 3419760.7666666666,
+  "ErrorNs": 6740.900517125933,
+  "AllocatedBytes": 34017,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 19639312.525,
+  "ErrorNs": 51605.60331485029,
+  "AllocatedBytes": 70394,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 30397410.4,
+  "ErrorNs": 34750.124180947176,
+  "AllocatedBytes": 10694,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 9669348.814285714,
+  "ErrorNs": 19249.064469456218,
+  "AllocatedBytes": 23373,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 7704067.089999999,
+  "ErrorNs": 69566.94932073602,
+  "AllocatedBytes": 70313,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 20954773.75,
+  "ErrorNs": 80102.61150957807,
+  "AllocatedBytes": 70745,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 23405219.466666665,
+  "ErrorNs": 48835.25598534208,
+  "AllocatedBytes": 70856,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 32831920,
+  "ErrorNs": 46389.213222426864,
+  "AllocatedBytes": 666764,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 33463201.416666668,
+  "ErrorNs": 538241.9518924615,
+  "AllocatedBytes": 140892,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 17831842,
+  "ErrorNs": 171373.59595656308,
+  "AllocatedBytes": 46662,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 15903651.222222224,
+  "ErrorNs": 2164.9456251074644,
+  "AllocatedBytes": 140677,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 40543097.25,
+  "ErrorNs": 129810.09600670832,
+  "AllocatedBytes": 141324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 45908638.833333336,
+  "ErrorNs": 263757.6005390387,
+  "AllocatedBytes": 141324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 65509381.833333336,
+  "ErrorNs": 17134.64763846456,
+  "AllocatedBytes": 1333528,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 67805472.16666667,
+  "ErrorNs": 1546113.6333237912,
+  "AllocatedBytes": 282200,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 34987600.583333336,
+  "ErrorNs": 562669.8263644188,
+  "AllocatedBytes": 93324,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 31863993,
+  "ErrorNs": 83624.04285899605,
+  "AllocatedBytes": 281484,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 79346506.83333333,
+  "ErrorNs": 376293.22605353635,
+  "AllocatedBytes": 282648,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 91615881.83333333,
+  "ErrorNs": 462458.2780572691,
+  "AllocatedBytes": 282648,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2850907.676,
+  "ErrorNs": 1558.7737922277677,
+  "AllocatedBytes": 17520,
+  "Note": "worst frame 3.05 ms, p99 2.92 ms, over 428 frames"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 1466238.6270833334,
+  "ErrorNs": 1043.2527823525263,
+  "AllocatedBytes": 83200,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 93889.01456185567,
+  "ErrorNs": 35.076457329294584,
+  "AllocatedBytes": 2883,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 13917539.727272727,
+  "ErrorNs": 1636.8341162875747,
+  "AllocatedBytes": 17842,
+  "Note": "different implementations: Skia drop-shadow image filter and backdrop blur (SaveLayer backdrop)"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 5418291,
+  "ErrorNs": 969.1634300101352,
+  "AllocatedBytes": 5895,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 2813285.415625,
+  "ErrorNs": 1030.4288044238322,
+  "AllocatedBytes": 17588,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 10971817.871428572,
+  "ErrorNs": 7840.211368142027,
+  "AllocatedBytes": 17829,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 4760933.9140625,
+  "ErrorNs": 426.89616650316464,
+  "AllocatedBytes": 17655,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 6495455.703125,
+  "ErrorNs": 10545.864427645834,
+  "AllocatedBytes": 17655,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SkiaSharp",
+  "Run": "Comparators",
+  "MeanNs": 12416515.625,
+  "ErrorNs": 3452.746692701053,
+  "AllocatedBytes": 17880,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawBeziers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2283054.765151515,
+  "ErrorNs": 3051.473092733901,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=DrawPolygon",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 460932.00531250006,
+  "ErrorNs": 237.14792650641382,
+  "AllocatedBytes": 11,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=EllipseStressTest",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4249235.075,
+  "ErrorNs": 1632.3804186092257,
+  "AllocatedBytes": 76,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillPathGradientBrush",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1739296.0333333332,
+  "ErrorNs": 4083.767462340527,
+  "AllocatedBytes": 2619,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillRectangle",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 473994.8317307693,
+  "ErrorNs": 162.80547813339442,
+  "AllocatedBytes": 18,
+  "Note": null
+ },
+ {
+  "Suite": "DrawShapes",
+  "Case": "Case=FillWithPattern",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 123156.59950657895,
+  "ErrorNs": 232.64248098993303,
+  "AllocatedBytes": 411,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Decorated",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 204871.7775956284,
+  "ErrorNs": 153.85836182553396,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Outlined",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6782477.777777779,
+  "ErrorNs": 2273.4300384014873,
+  "AllocatedBytes": 2276861,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=Plain",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 185124.18976683938,
+  "ErrorNs": 18.319961982050394,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "DrawText",
+  "Case": "Case=RepeatedGlyphs",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 180904.84783653848,
+  "ErrorNs": 849.4073857061886,
+  "AllocatedBytes": 5,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=all-states",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8717744.727272728,
+  "ErrorNs": 5148.341073179348,
+  "AllocatedBytes": 0,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=mississippi",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 142970.95028409088,
+  "ErrorNs": 162.42434993667024,
+  "AllocatedBytes": 4,
+  "Note": null
+ },
+ {
+  "Suite": "FillPolygon",
+  "Case": "Case=utah",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 147366.7232421875,
+  "ErrorNs": 226.64804372361883,
+  "AllocatedBytes": 4,
+  "Note": null
+ },
+ {
+  "Suite": "JpegDecode",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 127970239.75,
+  "ErrorNs": 157064.68654738838,
+  "AllocatedBytes": 10940840,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6753796.652173912,
+  "ErrorNs": 2789.347809087771,
+  "AllocatedBytes": 5160022,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8838052.859375,
+  "ErrorNs": 5649.592674018563,
+  "AllocatedBytes": 5159942,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=adobergb-icc.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 9513608.09375,
+  "ErrorNs": 6339.40727759188,
+  "AllocatedBytes": 5159652,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7518045.81875,
+  "ErrorNs": 18365.77759083071,
+  "AllocatedBytes": 5159847,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 8970160.9625,
+  "ErrorNs": 4380.2787816441405,
+  "AllocatedBytes": 5159670,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=cmyk.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 12662695.850000001,
+  "ErrorNs": 18977.188232563894,
+  "AllocatedBytes": 5159772,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 44214559.875,
+  "ErrorNs": 26879.950549755325,
+  "AllocatedBytes": 32078424,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 52218172.9,
+  "ErrorNs": 11389.487346507305,
+  "AllocatedBytes": 32078172,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large-badrst-progressive.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 64175343.75,
+  "ErrorNs": 18769.639382856396,
+  "AllocatedBytes": 32079336,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 84279683.3,
+  "ErrorNs": 96366.537693797,
+  "AllocatedBytes": 63130136,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 104360783.2,
+  "ErrorNs": 129230.92660481855,
+  "AllocatedBytes": 63131960,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=large.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 127255666.8,
+  "ErrorNs": 52052.558614731584,
+  "AllocatedBytes": 63131888,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10508013.685714286,
+  "ErrorNs": 6442.043596466689,
+  "AllocatedBytes": 8505272,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 12665570.15,
+  "ErrorNs": 6097.672024212395,
+  "AllocatedBytes": 8504380,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=mid-420-exif.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 15547504.14,
+  "ErrorNs": 6901.877534453913,
+  "AllocatedBytes": 8503371,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1442311.6107142854,
+  "ErrorNs": 624.6474876071678,
+  "AllocatedBytes": 935973,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1787563.1510416667,
+  "ErrorNs": 257.56249545363977,
+  "AllocatedBytes": 935724,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=small-444.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2584610.546875,
+  "ErrorNs": 2260.974538435174,
+  "AllocatedBytes": 935626,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=75",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6700469.2625,
+  "ErrorNs": 4385.267079422995,
+  "AllocatedBytes": 5159626,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=90",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7788899.225,
+  "ErrorNs": 5377.760240775487,
+  "AllocatedBytes": 5159502,
+  "Note": null
+ },
+ {
+  "Suite": "JpegEncode",
+  "Case": "Image=ycck.jpg, Quality=100",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10882912.19642857,
+  "ErrorNs": 2439.7807202496865,
+  "AllocatedBytes": 5159606,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3745184.833333333,
+  "ErrorNs": 4582.313116057157,
+  "AllocatedBytes": 8259,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Blur-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 18193688.8125,
+  "ErrorNs": 13012.223375071626,
+  "AllocatedBytes": 8947,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2984103.8249999997,
+  "ErrorNs": 9130.54774812304,
+  "AllocatedBytes": 1304503,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Enlarge-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10502143.607142856,
+  "ErrorNs": 13380.55957129246,
+  "AllocatedBytes": 2505878,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7983361.842105264,
+  "ErrorNs": 11664.007352734838,
+  "AllocatedBytes": 301065,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Rotate-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 31957348.875,
+  "ErrorNs": 64515.68119913537,
+  "AllocatedBytes": 498156,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4884374.038461538,
+  "ErrorNs": 6353.835271537981,
+  "AllocatedBytes": 10794,
+  "Note": null
+ },
+ {
+  "Suite": "LargeImages",
+  "Case": "Case=Shadow-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 22009515.42857143,
+  "ErrorNs": 16396.97871554249,
+  "AllocatedBytes": 11306,
+  "Note": null
+ },
+ {
+  "Suite": "LoadResizeSave",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 370359416.8,
+  "ErrorNs": 235203.7571448211,
+  "AllocatedBytes": 127490896,
+  "Note": null
+ },
+ {
+  "Suite": "MapRender",
+  "Case": "",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7638740.927272727,
+  "ErrorNs": 9315.005813885859,
+  "AllocatedBytes": 56,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Crop",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 73213.97412109375,
+  "ErrorNs": 19.699587227802212,
+  "AllocatedBytes": 336,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Resize",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2446064.5857142857,
+  "ErrorNs": 16176.774487866627,
+  "AllocatedBytes": 1179647,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Rotate",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3987072.0743243243,
+  "ErrorNs": 2621.7161090610607,
+  "AllocatedBytes": 376137,
+  "Note": null
+ },
+ {
+  "Suite": "Processing",
+  "Case": "Case=Skew",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3331456.0666666664,
+  "ErrorNs": 2895.812589834261,
+  "AllocatedBytes": 304555,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1557831.03125,
+  "ErrorNs": 3096.115465243681,
+  "AllocatedBytes": 326776,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1921174.2125000001,
+  "ErrorNs": 8142.338209697147,
+  "AllocatedBytes": 62,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2703241.9545454546,
+  "ErrorNs": 3537.849032306984,
+  "AllocatedBytes": 139153,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 24191255.533333335,
+  "ErrorNs": 22138.858617033547,
+  "AllocatedBytes": 446613,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4518550.986842105,
+  "ErrorNs": 2879.8063219873748,
+  "AllocatedBytes": 103452,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1422946.6138392857,
+  "ErrorNs": 406.7482976073805,
+  "AllocatedBytes": 119334,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4007240.45,
+  "ErrorNs": 1203.2250081198547,
+  "AllocatedBytes": 119405,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=1, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 5147643.73125,
+  "ErrorNs": 1519.4509376141125,
+  "AllocatedBytes": 64588,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1809956.4869791665,
+  "ErrorNs": 921.9271933433505,
+  "AllocatedBytes": 653515,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1978871.6649999998,
+  "ErrorNs": 497.57705058804436,
+  "AllocatedBytes": 75,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4301486.629166666,
+  "ErrorNs": 1424.2558476593429,
+  "AllocatedBytes": 267829,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 25014368.041666664,
+  "ErrorNs": 8340.764040513004,
+  "AllocatedBytes": 892525,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 5646666.1625,
+  "ErrorNs": 2606.9306793120295,
+  "AllocatedBytes": 206460,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1684695.4833333336,
+  "ErrorNs": 1148.3984120077405,
+  "AllocatedBytes": 238622,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 5543577.4609375,
+  "ErrorNs": 3089.6667168356903,
+  "AllocatedBytes": 238748,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=2, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7313885.75,
+  "ErrorNs": 3081.1363162027474,
+  "AllocatedBytes": 128988,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2989434.890625,
+  "ErrorNs": 2977.962401757984,
+  "AllocatedBytes": 1307044,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=DrawScene",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2199917.325,
+  "ErrorNs": 7240.867796378795,
+  "AllocatedBytes": 75,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6377902.85,
+  "ErrorNs": 5444.541473689998,
+  "AllocatedBytes": 514242,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=LoadResizeSave",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 26630065.333333336,
+  "ErrorNs": 24622.39833425119,
+  "AllocatedBytes": 1784051,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7582086.852631579,
+  "ErrorNs": 3804.99514770676,
+  "AllocatedBytes": 412860,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3065594.2421875,
+  "ErrorNs": 1757.1745202270943,
+  "AllocatedBytes": 477214,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 10455196.666666666,
+  "ErrorNs": 79411.3109999352,
+  "AllocatedBytes": 477520,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=4, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 12995602.272727273,
+  "ErrorNs": 6010.4020239067095,
+  "AllocatedBytes": 258145,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 6924318.338541667,
+  "ErrorNs": 7056.278635587686,
+  "AllocatedBytes": 2614380,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 12699005.777777776,
+  "ErrorNs": 69194.76934233346,
+  "AllocatedBytes": 1025429,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 15309216,
+  "ErrorNs": 13334.82769048696,
+  "AllocatedBytes": 825755,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 7634811.645833333,
+  "ErrorNs": 34335.91270529221,
+  "AllocatedBytes": 954428,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 23651625,
+  "ErrorNs": 106370.90618135541,
+  "AllocatedBytes": 955240,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=8, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 28613406.25,
+  "ErrorNs": 197557.7473797746,
+  "AllocatedBytes": 516700,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 13460025.272727273,
+  "ErrorNs": 109905.36115388744,
+  "AllocatedBytes": 5226669,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 23684338,
+  "ErrorNs": 113876.82887668311,
+  "AllocatedBytes": 2029471,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 30070454.75,
+  "ErrorNs": 129904.67626646791,
+  "AllocatedBytes": 1651676,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 15484256.933333332,
+  "ErrorNs": 70820.5152615711,
+  "AllocatedBytes": 1909080,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrame4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 49158607.666666664,
+  "ErrorNs": 391099.85902634077,
+  "AllocatedBytes": 1909980,
+  "Note": null
+ },
+ {
+  "Suite": "Throughput",
+  "Case": "Workers=16, Workload=WindowFrameZoom2",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 60735170.083333336,
+  "ErrorNs": 454115.7659009414,
+  "AllocatedBytes": 1031900,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=AnimationTick",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1511366.8291666666,
+  "ErrorNs": 4208.149093447419,
+  "AllocatedBytes": 120829,
+  "Note": "worst frame 1.75 ms, p99 1.69 ms, over 425 frames"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DataGrid",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1600658.203125,
+  "ErrorNs": 5439.517396889884,
+  "AllocatedBytes": 326776,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=DirtyRegion",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 98594.71321614583,
+  "ErrorNs": 110.46381412973322,
+  "AllocatedBytes": 22444,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=Effects",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2671582.8538461537,
+  "ErrorNs": 1880.5078151715788,
+  "AllocatedBytes": 138546,
+  "Note": "different implementations: SDM's ImageEffects (DropShadow, GaussianBlur) where the SDM build has them, else the managed 3-pass box blur on LockBits pixels"
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=OpacityLayers",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4503201.315789474,
+  "ErrorNs": 16829.61555125508,
+  "AllocatedBytes": 103452,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-1080p",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 1427904.9803571429,
+  "ErrorNs": 981.5702069280677,
+  "AllocatedBytes": 119334,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrame-4K",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 4003806.079166667,
+  "ErrorNs": 1886.5294182539308,
+  "AllocatedBytes": 119405,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.25",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 2205164.42875,
+  "ErrorNs": 7898.7874629525895,
+  "AllocatedBytes": 123763,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-1.5",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 3037019.79375,
+  "ErrorNs": 11456.4139555015,
+  "AllocatedBytes": 123822,
+  "Note": null
+ },
+ {
+  "Suite": "UiFrame",
+  "Case": "Case=WindowFrameZoom-2.0",
+  "Impl": "SDM new",
+  "Run": "SDM new",
+  "MeanNs": 5310670.875,
+  "ErrorNs": 3300.561417161788,
+  "AllocatedBytes": 64588,
+  "Note": null
+ }
+]
